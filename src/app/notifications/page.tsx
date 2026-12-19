@@ -42,14 +42,14 @@ export default async function NotificationsPage() {
       subtitle={n.subtitle}
       userRole={user?.role ?? ""}
     >
-      <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+      <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
         <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
-          <h2 className="font-bold text-emerald-950">
-            {n.title} {unread > 0 && <span className="ml-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] text-white">{unread}</span>}
+          <h2 className="font-bold text-brand-950">
+            {n.title} {unread > 0 && <span className="ml-2 rounded-full bg-brand-600 px-2 py-0.5 text-[11px] text-white">{unread}</span>}
           </h2>
           {unread > 0 && (
             <form action={markAllNotificationsRead}>
-              <button className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-50">
+              <button className="inline-flex items-center gap-1.5 rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-50">
                 <CheckCheck className="h-3.5 w-3.5" />
                 {n.markAllRead}
               </button>
@@ -59,7 +59,7 @@ export default async function NotificationsPage() {
         <div className="divide-y divide-stone-100">
           {notifications.map((x) => (
             <div key={x.id} className={`flex items-start gap-3 px-5 py-4 ${x.read ? "opacity-60" : ""}`}>
-              <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${x.read ? "bg-stone-100 text-stone-400" : "bg-emerald-100 text-emerald-700"}`}>
+              <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${x.read ? "bg-stone-100 text-stone-400" : "bg-brand-100 text-brand-700"}`}>
                 <Bell className="h-4 w-4" />
               </span>
               <div className="min-w-0 flex-1">
@@ -68,7 +68,7 @@ export default async function NotificationsPage() {
                   {x.createdAt.toLocaleString()}
                 </p>
               </div>
-              {!x.read && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-emerald-500" />}
+              {!x.read && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-500" />}
             </div>
           ))}
           {notifications.length === 0 && (

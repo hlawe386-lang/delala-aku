@@ -16,10 +16,10 @@ import { getSessionUser } from "@/lib/auth";
 import { getBrokersForContract, getContractableApplications, getManagedContracts } from "@/lib/queries";
 
 const statusStyle: Record<string, string> = {
-  SIGNED: "bg-emerald-800 text-white",
+  SIGNED: "bg-brand-800 text-white",
   ISSUED: "bg-sky-100 text-sky-700",
-  PENDING_SIGNATURE: "bg-amber-100 text-amber-700",
-  AWAITING_SIGNATURE: "bg-amber-100 text-amber-700",
+  PENDING_SIGNATURE: "bg-gold-100 text-gold-700",
+  AWAITING_SIGNATURE: "bg-gold-100 text-gold-700",
   DRAFT: "bg-stone-100 text-stone-600",
   EXPIRED: "bg-stone-200 text-stone-600",
   DISPUTED: "bg-orange-100 text-orange-700",
@@ -95,12 +95,12 @@ export default async function AgreementsPage() {
         {statCards.map(({ icon: Icon, value, label }) => (
           <div
             key={label}
-            className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
               <Icon className="h-4.5 w-4.5" />
             </span>
-            <p className="mt-3 text-2xl font-extrabold text-emerald-950">
+            <p className="mt-3 text-2xl font-extrabold text-brand-950">
               {value}
             </p>
             <p className="text-xs font-medium text-stone-500">{label}</p>
@@ -111,7 +111,7 @@ export default async function AgreementsPage() {
       {/* Prepare new contract */}
       {canManage && (
         <section className="mt-6">
-          <h2 className="mb-3 font-bold text-emerald-950">{a.prepare}</h2>
+          <h2 className="mb-3 font-bold text-brand-950">{a.prepare}</h2>
           <PrepareContractForm
             a={a}
             applications={contractable.map((app) => ({
@@ -124,14 +124,14 @@ export default async function AgreementsPage() {
       )}
 
       {/* Contracts table */}
-      <section className="mt-6 rounded-2xl border border-emerald-100 bg-white shadow-sm">
+      <section className="mt-6 rounded-2xl border border-brand-100 bg-white shadow-sm">
         <div className="border-b border-stone-100 px-5 py-4">
-          <h2 className="font-bold text-emerald-950">{a.listTitle}</h2>
+          <h2 className="font-bold text-brand-950">{a.listTitle}</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[960px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3">#</th>
                 <th className="px-5 py-3">{a.contractNo}</th>
                 <th className="px-5 py-3">{a.worker}</th>
@@ -147,12 +147,12 @@ export default async function AgreementsPage() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {contracts.map((c, i) => (
-                <tr key={c.id} className="transition hover:bg-emerald-50/40">
+                <tr key={c.id} className="transition hover:bg-brand-50/40">
                   <td className="px-5 py-4 text-stone-400">{i + 1}</td>
-                  <td className="px-5 py-4 font-mono text-xs font-bold text-emerald-800">
+                  <td className="px-5 py-4 font-mono text-xs font-bold text-brand-800">
                     {c.contractNumber}
                   </td>
-                  <td className="px-5 py-4 font-semibold text-emerald-950">
+                  <td className="px-5 py-4 font-semibold text-brand-950">
                     {c.worker}
                     <span className="block text-[10px] font-normal text-stone-400">
                       {c.jobLocation}
@@ -161,7 +161,7 @@ export default async function AgreementsPage() {
                   <td className="px-5 py-4 text-stone-600">{c.jobTitle}</td>
                   <td className="px-5 py-4 text-stone-600">{c.employer}</td>
                   <td className="px-5 py-4 text-stone-600">{c.brokerName ?? "—"}</td>
-                  <td className="px-5 py-4 font-semibold text-emerald-800">
+                  <td className="px-5 py-4 font-semibold text-brand-800">
                     {c.salary}
                     <span className="block text-[10px] font-normal text-stone-400">
                       {c.salaryType}
@@ -179,14 +179,14 @@ export default async function AgreementsPage() {
                     <div className="flex flex-col gap-1 text-[11px] font-semibold">
                       <span
                         className={
-                          c.workerSigned ? "text-emerald-700" : "text-stone-400"
+                          c.workerSigned ? "text-brand-700" : "text-stone-400"
                         }
                       >
                         {c.workerSigned ? "✓" : "○"} {a.workerSigned}
                       </span>
                       <span
                         className={
-                          c.employerSigned ? "text-emerald-700" : "text-stone-400"
+                          c.employerSigned ? "text-brand-700" : "text-stone-400"
                         }
                       >
                         {c.employerSigned ? "✓" : "○"} {a.employerSigned}
@@ -241,11 +241,11 @@ export default async function AgreementsPage() {
           {contracts.slice(0, 6).map((c) => (
             <div
               key={`d-${c.id}`}
-              className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm"
+              className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <h3 className="font-bold text-emerald-950">
-                  <span className="mr-2 font-mono text-xs text-emerald-600">
+                <h3 className="font-bold text-brand-950">
+                  <span className="mr-2 font-mono text-xs text-brand-600">
                     {c.contractNumber}
                   </span>
                   {c.worker} — {c.jobTitle}

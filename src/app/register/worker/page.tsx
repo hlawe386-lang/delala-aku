@@ -27,9 +27,9 @@ export default async function WorkerRegisterPage() {
       backHref="/register"
       backLabel={t.nav.home}
       side={
-        <aside className="h-fit rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
-          <h3 className="flex items-center gap-2 font-bold text-emerald-950">
-            <ShieldCheck className="h-5 w-5 text-emerald-600" />
+        <aside className="h-fit rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
+          <h3 className="flex items-center gap-2 font-bold text-brand-950">
+            <ShieldCheck className="h-5 w-5 text-brand-600" />
             {r.workerBenefits}
           </h3>
           <ul className="mt-4 space-y-3">
@@ -38,12 +38,12 @@ export default async function WorkerRegisterPage() {
                 key={b}
                 className="flex items-center gap-2 text-sm text-stone-600"
               >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-500" />
                 {r[b]}
               </li>
             ))}
           </ul>
-          <p className="mt-5 rounded-xl bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-800">
+          <p className="mt-5 rounded-xl bg-brand-50 p-3 text-xs leading-relaxed text-brand-800">
             {r.required}
           </p>
         </aside>

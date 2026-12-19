@@ -42,14 +42,14 @@ export default async function ReportsPrintPage({
 
   return (
     <div className="mx-auto max-w-4xl bg-white p-8 text-stone-800 print:p-0">
-      <div className="mb-6 flex items-start justify-between border-b-2 border-emerald-800 pb-4 print:hidden">
+      <div className="mb-6 flex items-start justify-between border-b-2 border-brand-800 pb-4 print:hidden">
         <p className="text-sm text-stone-500">{r.title}</p>
         <PrintButton label={r.print} />
       </div>
 
       <header className="mb-8 text-center">
-        <h1 className="text-2xl font-extrabold tracking-tight text-emerald-950">DELALA–AXUM</h1>
-        <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-emerald-700">{r.title}</p>
+        <h1 className="text-2xl font-extrabold tracking-tight text-brand-950">DELALA–AXUM</h1>
+        <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-brand-700">{r.title}</p>
         <p className="mt-1 text-xs text-stone-500">
           {sp.from || sp.to || brokerName
             ? `${sp.from ?? "…"} → ${sp.to ?? "…"}${brokerName ? ` · ${brokerName}` : ""}`
@@ -72,7 +72,7 @@ export default async function ReportsPrintPage({
 
       {d.statusGroups.length > 0 && (
         <section className="mb-6">
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-emerald-800">{r.applicationsByStatus}</h2>
+          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-brand-800">{r.applicationsByStatus}</h2>
           <table className="w-full border-collapse text-sm">
             <tbody>
               {d.statusGroups.map((g) => (
@@ -88,7 +88,7 @@ export default async function ReportsPrintPage({
 
       {d.monthlyTrend.length > 0 && (
         <section className="mb-6">
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-emerald-800">{r.monthlyTrend}</h2>
+          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-brand-800">{r.monthlyTrend}</h2>
           <table className="w-full border-collapse text-sm">
             <tbody>
               {d.monthlyTrend.map((m) => (
@@ -104,7 +104,7 @@ export default async function ReportsPrintPage({
 
       {d.referralsDetail.length > 0 && (
         <section className="mb-6">
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-emerald-800">{r.referralsDetail}</h2>
+          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-brand-800">{r.referralsDetail}</h2>
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-stone-300 text-left text-xs font-bold uppercase">
@@ -136,7 +136,7 @@ export default async function ReportsPrintPage({
 
       {d.topJobs.length > 0 && (
         <section className="mb-6">
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-emerald-800">{r.topJobs}</h2>
+          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-brand-800">{r.topJobs}</h2>
           <table className="w-full border-collapse text-sm">
             <tbody>
               {d.topJobs.map((j) => (
@@ -153,7 +153,7 @@ export default async function ReportsPrintPage({
 
       {d.recentPayments.length > 0 && (
         <section className="mb-6">
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-emerald-800">{r.recentPayments}</h2>
+          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-brand-800">{r.recentPayments}</h2>
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-stone-300 text-left text-xs font-bold uppercase">

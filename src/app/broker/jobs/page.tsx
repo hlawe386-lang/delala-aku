@@ -28,10 +28,10 @@ export default async function Page() {
       {jobs.length === 0 ? (
         <EmptyState title={b.findJobs} message={t.worker.comingSoon} />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-brand-100 bg-white shadow-sm">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3">#</th>
                 <th className="px-5 py-3">{b.jobTitle}</th>
                 <th className="px-5 py-3">{b.employer}</th>
@@ -42,9 +42,9 @@ export default async function Page() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {jobs.map((job, i) => (
-                <tr key={job.id} className="transition hover:bg-emerald-50/40">
+                <tr key={job.id} className="transition hover:bg-brand-50/40">
                   <td className="px-5 py-4 text-stone-400">{i + 1}</td>
-                  <td className="px-5 py-4 font-semibold text-emerald-950">
+                  <td className="px-5 py-4 font-semibold text-brand-950">
                     {job.title}
                     <span className="ml-2 rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold text-stone-500">
                       {job.category ?? job.profession ?? "General"}
@@ -57,7 +57,7 @@ export default async function Page() {
                       {job.location ?? "Axum"}
                     </span>
                   </td>
-                  <td className="px-5 py-4 font-semibold text-emerald-800">
+                  <td className="px-5 py-4 font-semibold text-brand-800">
                     {job.displaySalary}
                   </td>
                   <td className="px-5 py-4 text-stone-500">{job.displayDate}</td>
@@ -68,7 +68,7 @@ export default async function Page() {
         </div>
       )}
       <p className="mt-4 text-xs text-stone-400">
-        <Link href="/broker/referrals" className="font-bold text-emerald-700">
+        <Link href="/broker/referrals" className="font-bold text-brand-700">
           {b.submitReferral}
         </Link>{" "}
         — {b.myReferrals}

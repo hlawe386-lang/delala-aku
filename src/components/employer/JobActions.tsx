@@ -29,7 +29,7 @@ export default function JobActions({
   return (
     <div className="flex flex-wrap justify-end gap-1.5">
       {status === "DRAFT" && (
-        <button type="button" disabled={pending} onClick={() => run("PUBLISH")} className={`${btn} bg-emerald-600 text-white hover:bg-emerald-500`}>
+        <button type="button" disabled={pending} onClick={() => run("PUBLISH")} className={`${btn} bg-brand-600 text-white hover:bg-brand-500`}>
           {f.publish}
         </button>
       )}
@@ -38,7 +38,7 @@ export default function JobActions({
           <button type="button" disabled={pending} onClick={() => run("CLOSE")} className={`${btn} bg-stone-100 text-stone-600 hover:bg-stone-200`}>
             {f.close}
           </button>
-          <button type="button" disabled={pending} onClick={() => run("FILL")} className={`${btn} bg-emerald-100 text-emerald-700 hover:bg-emerald-200`}>
+          <button type="button" disabled={pending} onClick={() => run("FILL")} className={`${btn} bg-brand-100 text-brand-700 hover:bg-brand-200`}>
             {f.fill}
           </button>
         </>

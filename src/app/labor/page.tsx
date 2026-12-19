@@ -22,11 +22,11 @@ function shellFor(user: { role: string } | null, lang: Lang) {
 function Bar({ label, value, max, suffix }: { label: string; value: number; max: number; suffix?: string }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="w-40 truncate text-sm font-semibold text-emerald-950">{label}</span>
+      <span className="w-40 truncate text-sm font-semibold text-brand-950">{label}</span>
       <div className="h-3 flex-1 rounded-full bg-stone-100">
-        <div className="h-3 rounded-full bg-emerald-600" style={{ width: `${(value / max) * 100}%` }} />
+        <div className="h-3 rounded-full bg-brand-600" style={{ width: `${(value / max) * 100}%` }} />
       </div>
-      <span className="w-16 text-right text-xs font-bold text-emerald-800">
+      <span className="w-16 text-right text-xs font-bold text-brand-800">
         {value}{suffix ?? ""}
       </span>
     </div>
@@ -34,7 +34,7 @@ function Bar({ label, value, max, suffix }: { label: string; value: number; max:
 }
 
 const inputCls =
-  "rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-500";
+  "rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500";
 
 export default async function LaborPage({
   searchParams,
@@ -71,7 +71,7 @@ export default async function LaborPage({
       userRole={user?.role ?? ""}
     >
       {/* Period filter + export */}
-      <form method="get" className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
+      <form method="get" className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
         <label className="block">
           <span className="mb-1 block text-xs font-semibold text-stone-500">{l.fromDate}</span>
           <input type="date" name="from" defaultValue={sp.from} className={inputCls} />
@@ -80,19 +80,19 @@ export default async function LaborPage({
           <span className="mb-1 block text-xs font-semibold text-stone-500">{l.toDate}</span>
           <input type="date" name="to" defaultValue={sp.to} className={inputCls} />
         </label>
-        <button type="submit" className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-600">
+        <button type="submit" className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-bold text-white hover:bg-brand-600">
           {l.applyFilters}
         </button>
         <a
           href={`/labor/export${query}`}
-          className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-50"
+          className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-brand-200 px-3 py-2 text-xs font-bold text-brand-700 hover:bg-brand-50"
         >
           <Download className="h-3.5 w-3.5" /> {l.exportCsv}
         </a>
       </form>
 
       {/* Overview */}
-      <h2 className="mb-3 font-bold text-emerald-950">{l.overview}</h2>
+      <h2 className="mb-3 font-bold text-brand-950">{l.overview}</h2>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
         {[
           [l.workers, d.totals.workers],
@@ -102,8 +102,8 @@ export default async function LaborPage({
           [l.applications, d.totals.applications],
           [l.signedContracts, d.totals.signedContracts],
         ].map(([label, value]) => (
-          <div key={label as string} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-            <p className="text-xl font-extrabold text-emerald-950">{value}</p>
+          <div key={label as string} className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
+            <p className="text-xl font-extrabold text-brand-950">{value}</p>
             <p className="text-xs font-medium text-stone-500">{label}</p>
           </div>
         ))}
@@ -111,9 +111,9 @@ export default async function LaborPage({
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         {/* Job market by location */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-            <MapPin className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="flex items-center gap-2 font-bold text-brand-950">
+            <MapPin className="h-4 w-4 text-brand-600" />
             {l.jobMarket}
           </h2>
           <div className="mt-4 space-y-2.5">
@@ -132,9 +132,9 @@ export default async function LaborPage({
         </section>
 
         {/* Top occupations */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-            <TrendingUp className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="flex items-center gap-2 font-bold text-brand-950">
+            <TrendingUp className="h-4 w-4 text-brand-600" />
             {l.employmentStats}
           </h2>
           <div className="mt-4 space-y-2.5">
@@ -146,15 +146,15 @@ export default async function LaborPage({
         </section>
 
         {/* Demand vs supply */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm lg:col-span-2">
-          <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-            <TrendingUp className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm lg:col-span-2">
+          <h2 className="flex items-center gap-2 font-bold text-brand-950">
+            <TrendingUp className="h-4 w-4 text-brand-600" />
             {l.demandVsSupply}
           </h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
-                <tr className="border-b border-emerald-100 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                <tr className="border-b border-brand-100 text-xs font-bold uppercase tracking-wide text-brand-800">
                   <th className="py-2 pr-4">{l.profession}</th>
                   <th className="py-2 pr-4">{l.demand}</th>
                   <th className="py-2 pr-4">{l.supply}</th>
@@ -164,10 +164,10 @@ export default async function LaborPage({
               <tbody className="divide-y divide-stone-100">
                 {d.demandVsSupply.map((x) => (
                   <tr key={x.profession}>
-                    <td className="py-2.5 pr-4 font-semibold text-emerald-950">{x.profession}</td>
+                    <td className="py-2.5 pr-4 font-semibold text-brand-950">{x.profession}</td>
                     <td className="py-2.5 pr-4 text-stone-700">{x.demand}</td>
                     <td className="py-2.5 pr-4 text-stone-700">{x.supply}</td>
-                    <td className={`py-2.5 font-bold ${x.gap > 0 ? "text-red-600" : x.gap < 0 ? "text-emerald-700" : "text-stone-500"}`}>
+                    <td className={`py-2.5 font-bold ${x.gap > 0 ? "text-red-600" : x.gap < 0 ? "text-brand-700" : "text-stone-500"}`}>
                       {x.gap > 0 ? `+${x.gap} ${l.shortage}` : x.gap}
                     </td>
                   </tr>
@@ -181,8 +181,8 @@ export default async function LaborPage({
         </section>
 
         {/* Sector demand detail */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="font-bold text-emerald-950">{l.sectorDemand}</h2>
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="font-bold text-brand-950">{l.sectorDemand}</h2>
           <div className="mt-4 space-y-2.5">
             {d.jobsByProfession.map((j) => (
               <Bar key={j.profession} label={j.profession} value={j.count} max={Math.max(1, ...d.jobsByProfession.map((x) => x.count))} suffix={` ${l.jobs}`} />
@@ -192,15 +192,15 @@ export default async function LaborPage({
         </section>
 
         {/* Monthly trend */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="font-bold text-emerald-950">{l.monthlyTrend}</h2>
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="font-bold text-brand-950">{l.monthlyTrend}</h2>
           <div className="mt-4 flex items-end gap-2">
             {d.monthlyTrend.map((m) => {
               const max = Math.max(1, ...d.monthlyTrend.map((x) => x.count));
               return (
                 <div key={m.month} className="flex flex-1 flex-col items-center gap-1">
-                  <span className="text-xs font-bold text-emerald-800">{m.count}</span>
-                  <div className="w-full rounded-t-lg bg-emerald-600" style={{ height: `${Math.max(4, (m.count / max) * 100)}px` }} />
+                  <span className="text-xs font-bold text-brand-800">{m.count}</span>
+                  <div className="w-full rounded-t-lg bg-brand-600" style={{ height: `${Math.max(4, (m.count / max) * 100)}px` }} />
                   <span className="text-[10px] text-stone-400">{m.month.slice(5)}</span>
                 </div>
               );
@@ -209,9 +209,9 @@ export default async function LaborPage({
         </section>
 
         {/* Broker performance */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-            <UserCheck className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="flex items-center gap-2 font-bold text-brand-950">
+            <UserCheck className="h-4 w-4 text-brand-600" />
             {l.brokerPerformance}
           </h2>
           <div className="mt-4 space-y-2.5">
@@ -226,8 +226,8 @@ export default async function LaborPage({
         </section>
 
         {/* Compliance */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="font-bold text-emerald-950">{l.compliance}</h2>
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="font-bold text-brand-950">{l.compliance}</h2>
           <div className="mt-4 space-y-2.5">
             {d.compliance.map((c) => (
               <Bar key={c.status} label={c.status} value={c.count} max={Math.max(1, ...d.compliance.map((x) => x.count))} />

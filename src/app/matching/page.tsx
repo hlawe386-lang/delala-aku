@@ -40,7 +40,7 @@ const activityIcon = {
 
 const activityStyle = {
   shortlisted: "bg-violet-100 text-violet-700",
-  job: "bg-emerald-100 text-emerald-700",
+  job: "bg-brand-100 text-brand-700",
   hired: "bg-sky-100 text-sky-700",
 } as const;
 
@@ -99,9 +99,9 @@ export default async function MatchingPage({
     100 - (outcomes.matched + outcomes.hired + outcomes.pending + outcomes.rejected)
   );
   const outcomeBars = [
-    { key: "matched", pct: outcomes.matched, cls: "bg-emerald-500" },
+    { key: "matched", pct: outcomes.matched, cls: "bg-brand-500" },
     { key: "hired", pct: outcomes.hired, cls: "bg-sky-400" },
-    { key: "pending", pct: outcomes.pending, cls: "bg-amber-400" },
+    { key: "pending", pct: outcomes.pending, cls: "bg-gold-400" },
     { key: "rejected", pct: outcomes.rejected, cls: "bg-red-400" },
     { key: "others", pct: others, cls: "bg-stone-300" },
   ];
@@ -123,12 +123,12 @@ export default async function MatchingPage({
           return (
             <div
               key={key}
-              className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+              className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                 <Icon className="h-4.5 w-4.5" />
               </span>
-              <p className="mt-3 text-2xl font-extrabold text-emerald-950">
+              <p className="mt-3 text-2xl font-extrabold text-brand-950">
                 {statValues[i]}
               </p>
               <p className="text-xs font-medium text-stone-500">{m.stats[key]}</p>
@@ -140,9 +140,9 @@ export default async function MatchingPage({
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           {/* Find the Perfect Match */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">
+              <h2 className="font-bold text-brand-950">
                 {m.findPerfectMatch}
               </h2>
             </div>
@@ -151,43 +151,43 @@ export default async function MatchingPage({
                 <span className="mb-1 block text-xs font-semibold text-stone-500">
                   {m.workerNameSearch}
                 </span>
-                <input name="name" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={filters.name} />
+                <input name="name" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={filters.name} />
               </label>
               <label className="block">
                 <span className="mb-1 block text-xs font-semibold text-stone-500">
                   {m.jobTitle}
                 </span>
-                <input name="profession" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={filters.profession} placeholder="Construction" />
+                <input name="profession" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={filters.profession} placeholder="Construction" />
               </label>
               <label className="block">
                 <span className="mb-1 block text-xs font-semibold text-stone-500">
                   {m.skillsSearch}
                 </span>
-                <input name="skills" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={filters.skills} placeholder="Masonry, Welding" />
+                <input name="skills" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={filters.skills} placeholder="Masonry, Welding" />
               </label>
               <label className="block">
                 <span className="mb-1 block text-xs font-semibold text-stone-500">
                   {m.location}
                 </span>
-                <input name="location" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={filters.location} placeholder="Axum" />
+                <input name="location" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={filters.location} placeholder="Axum" />
               </label>
               <label className="block">
                 <span className="mb-1 block text-xs font-semibold text-stone-500">
                   {m.minExperience}
                 </span>
-                <input name="minExp" type="number" min={0} className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={filters.minExperience ?? ""} />
+                <input name="minExp" type="number" min={0} className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={filters.minExperience ?? ""} />
               </label>
               <label className="block">
                 <span className="mb-1 block text-xs font-semibold text-stone-500">
                   {m.maxExperience}
                 </span>
-                <input name="maxExp" type="number" min={0} className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={filters.maxExperience ?? ""} />
+                <input name="maxExp" type="number" min={0} className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={filters.maxExperience ?? ""} />
               </label>
               <label className="block">
                 <span className="mb-1 block text-xs font-semibold text-stone-500">
                   {m.availability}
                 </span>
-                <select name="availability" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={filters.availability ?? ""}>
+                <select name="availability" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={filters.availability ?? ""}>
                   <option value="">{m.all}</option>
                   <option value="IMMEDIATE">{m.immediate}</option>
                   <option value="FULL_TIME">{m.fullTime}</option>
@@ -199,7 +199,7 @@ export default async function MatchingPage({
                 <span className="mb-1 block text-xs font-semibold text-stone-500">
                   {m.employmentType}
                 </span>
-                <select name="employmentType" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={filters.employmentType ?? ""}>
+                <select name="employmentType" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={filters.employmentType ?? ""}>
                   <option value="">{m.all}</option>
                   <option value="FULL_TIME">{m.fullTime}</option>
                   <option value="PART_TIME">{m.partTime}</option>
@@ -207,11 +207,11 @@ export default async function MatchingPage({
                 </select>
               </label>
               <label className="flex items-end gap-2 pb-2 text-sm font-semibold text-stone-600">
-                <input type="checkbox" name="verified" value="1" defaultChecked={filters.verifiedOnly} className="accent-emerald-700" />
+                <input type="checkbox" name="verified" value="1" defaultChecked={filters.verifiedOnly} className="accent-brand-700" />
                 {m.verifiedOnly}
               </label>
               <div className="flex items-end">
-                <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-600">
+                <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600">
                   <Search className="h-4 w-4" />
                   {m.findMatches}
                 </button>
@@ -221,16 +221,16 @@ export default async function MatchingPage({
 
           {/* Match results */}
           {searched && (
-            <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+            <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
               <div className="border-b border-stone-100 px-5 py-4">
-                <h2 className="font-bold text-emerald-950">
+                <h2 className="font-bold text-brand-950">
                   {m.matchedCandidates} ({results.length})
                 </h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[980px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                    <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                       <th className="px-5 py-3">#</th>
                       <th className="px-5 py-3">{m.workerName}</th>
                       <th className="px-5 py-3">{m.occupation}</th>
@@ -244,14 +244,14 @@ export default async function MatchingPage({
                   </thead>
                   <tbody className="divide-y divide-stone-100">
                     {results.map((w, i) => (
-                      <tr key={w.id} className="transition hover:bg-emerald-50/40">
+                      <tr key={w.id} className="transition hover:bg-brand-50/40">
                         <td className="px-5 py-4 text-stone-400">{i + 1}</td>
-                        <td className="px-5 py-4 font-semibold text-emerald-950">
-                          <Link href={`/workers/${w.userId}`} className="hover:text-emerald-600 hover:underline">
+                        <td className="px-5 py-4 font-semibold text-brand-950">
+                          <Link href={`/workers/${w.userId}`} className="hover:text-brand-600 hover:underline">
                             {w.name}
                           </Link>
                           {w.verified && (
-                            <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                            <span className="ml-2 rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">
                               Verified
                             </span>
                           )}
@@ -265,7 +265,7 @@ export default async function MatchingPage({
                           {w.expectedSalary ? `${w.expectedSalary.toLocaleString()} ETB` : "—"}
                         </td>
                         <td className="px-5 py-4">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2.5 py-1 text-xs font-bold text-brand-700">
                             <Zap className="h-3 w-3" />
                             {w.score}%
                           </span>
@@ -286,9 +286,9 @@ export default async function MatchingPage({
           )}
 
           {/* Suitable workers for a selected job */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">{m.workersForJob}</h2>
+              <h2 className="font-bold text-brand-950">{m.workersForJob}</h2>
             </div>
             <form method="get" action="/matching" className="flex flex-wrap items-end gap-3 p-5">
               <label className="block min-w-[240px] flex-1">
@@ -302,18 +302,18 @@ export default async function MatchingPage({
                   ))}
                 </select>
               </label>
-              <button type="submit" className="rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-bold text-white hover:bg-emerald-600">
+              <button type="submit" className="rounded-xl bg-brand-700 px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-600">
                 {m.findMatches}
               </button>
             </form>
             {matchData.job && (
               <div className="overflow-x-auto border-t border-stone-100">
-                <p className="px-5 pt-4 text-xs font-bold text-emerald-800">
+                <p className="px-5 pt-4 text-xs font-bold text-brand-800">
                   {matchData.job.jobNumber ?? ""} {matchData.job.title} — {matchData.candidates.length} {m.matchedCandidates.toLowerCase()}
                 </p>
                 <table className="mt-2 w-full min-w-[860px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                    <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                       <th className="px-5 py-3">#</th>
                       <th className="px-5 py-3">{m.workerName}</th>
                       <th className="px-5 py-3">{m.occupation}</th>
@@ -327,10 +327,10 @@ export default async function MatchingPage({
                   </thead>
                   <tbody className="divide-y divide-stone-100">
                     {matchData.candidates.map((c, i) => (
-                      <tr key={c.userId} className="transition hover:bg-emerald-50/40">
+                      <tr key={c.userId} className="transition hover:bg-brand-50/40">
                         <td className="px-5 py-4 text-stone-400">{i + 1}</td>
-                        <td className="px-5 py-4 font-semibold text-emerald-950">
-                          <Link href={`/workers/${c.userId}`} className="hover:text-emerald-600 hover:underline">{c.name}</Link>
+                        <td className="px-5 py-4 font-semibold text-brand-950">
+                          <Link href={`/workers/${c.userId}`} className="hover:text-brand-600 hover:underline">{c.name}</Link>
                         </td>
                         <td className="px-5 py-4 text-stone-600">{c.occupation}</td>
                         <td className="px-5 py-4 text-stone-600">{c.location}</td>
@@ -340,7 +340,7 @@ export default async function MatchingPage({
                         </td>
                         <td className="px-5 py-4 text-[11px] text-stone-500">{c.reasons.join(", ")}</td>
                         <td className="px-5 py-4">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2.5 py-1 text-xs font-bold text-brand-700">
                             <Zap className="h-3 w-3" />{c.score}%
                           </span>
                         </td>
@@ -350,13 +350,13 @@ export default async function MatchingPage({
                               <span className="rounded-lg bg-stone-100 px-3 py-1.5 text-[11px] font-bold text-stone-500">{m.nominated}</span>
                             ) : (
                               <form action={nominateCandidate.bind(null, matchData.job!.id, c.userId)}>
-                                <button type="submit" className="rounded-lg bg-emerald-700 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-600">
+                                <button type="submit" className="rounded-lg bg-brand-700 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-brand-600">
                                   {m.nominate}
                                 </button>
                               </form>
                             )
                           ) : (
-                            <Link href={`/workers/${c.userId}`} className="rounded-lg bg-emerald-700 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-600">
+                            <Link href={`/workers/${c.userId}`} className="rounded-lg bg-brand-700 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-brand-600">
                               {m.viewProfile}
                             </Link>
                           )}
@@ -374,14 +374,14 @@ export default async function MatchingPage({
 
           {/* Jobs matched to the logged-in worker */}
           {user?.role === "WORKER" && workerJobs.length > 0 && (
-            <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+            <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
               <div className="border-b border-stone-100 px-5 py-4">
-                <h2 className="font-bold text-emerald-950">{m.jobsForYou}</h2>
+                <h2 className="font-bold text-brand-950">{m.jobsForYou}</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[760px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                    <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                       <th className="px-5 py-3">#</th>
                       <th className="px-5 py-3">{m.jobTitle}</th>
                       <th className="px-5 py-3">{t.broker.employer}</th>
@@ -392,9 +392,9 @@ export default async function MatchingPage({
                   </thead>
                   <tbody className="divide-y divide-stone-100">
                     {workerJobs.map((j, i) => (
-                      <tr key={j.id} className="transition hover:bg-emerald-50/40">
+                      <tr key={j.id} className="transition hover:bg-brand-50/40">
                         <td className="px-5 py-4 text-stone-400">{i + 1}</td>
-                        <td className="px-5 py-4 font-semibold text-emerald-950">
+                        <td className="px-5 py-4 font-semibold text-brand-950">
                           {j.jobNumber && <span className="mr-1.5 font-mono text-[10px] text-stone-400">{j.jobNumber}</span>}
                           {j.title}
                         </td>
@@ -402,7 +402,7 @@ export default async function MatchingPage({
                         <td className="px-5 py-4 text-stone-600">{j.location}</td>
                         <td className="px-5 py-4 text-[11px] text-stone-500">{j.reasons.join(", ")}</td>
                         <td className="px-5 py-4">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2.5 py-1 text-xs font-bold text-brand-700">
                             <Zap className="h-3 w-3" />{j.score}%
                           </span>
                         </td>
@@ -415,15 +415,15 @@ export default async function MatchingPage({
           )}
 
           {/* Matching funnel */}
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-emerald-950">{m.matchingFunnel}</h2>
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-brand-950">{m.matchingFunnel}</h2>
             <div className="mt-4 grid grid-cols-3 gap-3">
               {funnel.map((s, i) => (
                 <div
                   key={s.key}
                   className="rounded-xl border border-stone-100 bg-stone-50/60 p-3 text-center"
                 >
-                  <p className="text-xl font-extrabold text-emerald-800">
+                  <p className="text-xl font-extrabold text-brand-800">
                     {s.count}
                   </p>
                   <p className="text-[10px] font-semibold text-stone-500">
@@ -433,7 +433,7 @@ export default async function MatchingPage({
                   <div className="mx-auto mt-2 h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
                     <div
                       className={`h-full rounded-full ${
-                        i === 0 ? "bg-amber-400" : i === 1 ? "bg-sky-400" : "bg-emerald-500"
+                        i === 0 ? "bg-gold-400" : i === 1 ? "bg-sky-400" : "bg-brand-500"
                       }`}
                       style={{ width: `${Math.max(s.pct, 8)}%` }}
                     />
@@ -444,14 +444,14 @@ export default async function MatchingPage({
           </section>
 
           {/* Matched candidates */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">
+              <h2 className="font-bold text-brand-950">
                 {m.matchedCandidates}
               </h2>
               <Link
                 href="/broker/workers"
-                className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700"
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand-700"
               >
                 {t.broker.viewAll}
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -460,7 +460,7 @@ export default async function MatchingPage({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[480px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                  <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                     <th className="px-5 py-3">#</th>
                     <th className="px-5 py-3">{m.workerName}</th>
                     <th className="px-5 py-3">{m.skills}</th>
@@ -470,14 +470,14 @@ export default async function MatchingPage({
                 </thead>
                 <tbody className="divide-y divide-stone-100">
                   {candidates.map((c) => (
-                    <tr key={c.id} className="transition hover:bg-emerald-50/40">
+                    <tr key={c.id} className="transition hover:bg-brand-50/40">
                       <td className="px-5 py-4 text-stone-400">{c.id}</td>
-                      <td className="px-5 py-4 font-semibold text-emerald-950">
+                      <td className="px-5 py-4 font-semibold text-brand-950">
                         {c.name}
                       </td>
                       <td className="px-5 py-4 text-stone-600">{c.skills}</td>
                       <td className="px-5 py-4">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2.5 py-1 text-xs font-bold text-brand-700">
                           <Zap className="h-3 w-3" />
                           {c.score}%
                         </span>
@@ -485,7 +485,7 @@ export default async function MatchingPage({
                       <td className="px-5 py-4 text-right">
                         <Link
                           href={`/workers/${c.userId}`}
-                          className="rounded-lg bg-emerald-700 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-emerald-600"
+                          className="rounded-lg bg-brand-700 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-brand-600"
                         >
                           {m.viewProfile}
                         </Link>
@@ -507,8 +507,8 @@ export default async function MatchingPage({
 
         {/* Right rail */}
         <div className="space-y-6">
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-emerald-950">{m.matchingStats}</h2>
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-brand-950">{m.matchingStats}</h2>
             <h3 className="mt-4 text-xs font-bold text-stone-500">
               {m.skillsInDemand}
             </h3>
@@ -517,12 +517,12 @@ export default async function MatchingPage({
                 <div key={s.skill}>
                   <div className="flex items-center justify-between text-[11px] font-semibold">
                     <span className="text-stone-600">{s.skill}</span>
-                    <span className="text-emerald-700">{s.pct}%</span>
+                    <span className="text-brand-700">{s.pct}%</span>
                   </div>
                   <div className="mt-1 h-2 overflow-hidden rounded-full bg-stone-100">
                     <div
                       className={`h-full rounded-full ${
-                        i === 0 ? "bg-emerald-600" : i === 1 ? "bg-amber-400" : "bg-sky-400"
+                        i === 0 ? "bg-brand-600" : i === 1 ? "bg-gold-400" : "bg-sky-400"
                       }`}
                       style={{ width: `${Math.max(s.pct, 4)}%` }}
                     />
@@ -533,9 +533,9 @@ export default async function MatchingPage({
 
             {/* Outcome legend */}
             <div className="mt-5 grid grid-cols-5 gap-1 text-center text-[9px] font-bold text-stone-500">
-              <span className="text-emerald-700">{m.matched}</span>
+              <span className="text-brand-700">{m.matched}</span>
               <span className="text-sky-700">{m.hired}</span>
-              <span className="text-amber-600">{m.pending}</span>
+              <span className="text-gold-600">{m.pending}</span>
               <span className="text-red-500">{m.rejected}</span>
               <span>{m.others}</span>
             </div>
@@ -548,14 +548,14 @@ export default async function MatchingPage({
             </div>
           </section>
 
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <h2 className="font-bold text-emerald-950">
+              <h2 className="font-bold text-brand-950">
                 {m.recentActivity}
               </h2>
               <Link
                 href="/broker/reports"
-                className="text-xs font-bold text-emerald-700"
+                className="text-xs font-bold text-brand-700"
               >
                 {t.broker.viewAll}
               </Link>

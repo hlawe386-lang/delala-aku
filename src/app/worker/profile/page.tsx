@@ -30,18 +30,18 @@ export default async function WorkerProfilePage() {
       {!user || !p ? (
         <EmptyState title={w.myProfile} message={w.comingSoon} />
       ) : (
-        <div className="max-w-2xl rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+        <div className="max-w-2xl rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
           <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-700 text-xl font-extrabold text-white">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-700 text-xl font-extrabold text-white">
               {user.fullName.charAt(0)}
             </span>
             <div>
-              <h2 className="text-lg font-extrabold text-emerald-950">
+              <h2 className="text-lg font-extrabold text-brand-950">
                 {user.fullName}
               </h2>
               <p className="text-sm text-stone-500">{user.phone}</p>
               {p.verified && (
-                <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-bold text-brand-700">
                   <BadgeCheck className="h-3 w-3" />
                   Verified
                 </span>
@@ -50,7 +50,7 @@ export default async function WorkerProfilePage() {
                 {p.status}
               </span>
               {p.cvUrl && (
-                <a href={p.cvUrl} target="_blank" rel="noreferrer" className="ml-2 mt-1 inline-block text-[11px] font-bold text-emerald-700 underline">
+                <a href={p.cvUrl} target="_blank" rel="noreferrer" className="ml-2 mt-1 inline-block text-[11px] font-bold text-brand-700 underline">
                   CV
                 </a>
               )}

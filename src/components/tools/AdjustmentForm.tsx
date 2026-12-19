@@ -62,12 +62,12 @@ export default function AdjustmentForm({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600 disabled:opacity-60"
+          className="rounded-xl bg-brand-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600 disabled:opacity-60"
         >
           {pending ? "..." : c.record}
         </button>
         {state.error && <p className="text-sm font-semibold text-red-600">{state.error}</p>}
-        {state.ok && <p className="text-sm font-semibold text-emerald-700">✓</p>}
+        {state.ok && <p className="text-sm font-semibold text-brand-700">✓</p>}
       </div>
     </form>
   );

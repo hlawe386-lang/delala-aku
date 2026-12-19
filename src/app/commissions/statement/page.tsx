@@ -27,9 +27,9 @@ export default async function StatementPage({
 
   return (
     <div className="mx-auto max-w-3xl bg-white p-8 text-stone-800 print:p-0">
-      <div className="flex items-start justify-between border-b-2 border-emerald-800 pb-4">
+      <div className="flex items-start justify-between border-b-2 border-brand-800 pb-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-emerald-950">DELALA–AXUM</h1>
+          <h1 className="text-2xl font-extrabold text-brand-950">DELALA–AXUM</h1>
           <p className="text-xs text-stone-500">{t.tagline}</p>
         </div>
         <div className="text-right">
@@ -57,13 +57,13 @@ export default async function StatementPage({
           { label: c.pendingPayment, value: etb(s.totalPending) },
         ].map((k) => (
           <div key={k.label} className="rounded-lg border border-stone-200 p-3">
-            <p className="text-lg font-extrabold text-emerald-900">{k.value}</p>
+            <p className="text-lg font-extrabold text-brand-900">{k.value}</p>
             <p className="text-[10px] font-semibold text-stone-500">{k.label}</p>
           </div>
         ))}
       </div>
 
-      <h3 className="mt-6 font-bold text-emerald-950">{c.ledger}</h3>
+      <h3 className="mt-6 font-bold text-brand-950">{c.ledger}</h3>
       <table className="mt-2 w-full text-left text-xs">
         <thead>
           <tr className="border-b border-stone-300 text-[10px] font-bold uppercase text-stone-500">

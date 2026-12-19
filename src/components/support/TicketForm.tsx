@@ -18,7 +18,7 @@ export default function TicketForm({ s }: { s: Dict["support"] }) {
     : s.categories.technical;
 
   return (
-    <form action={formAction} className="grid gap-4 rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm sm:grid-cols-2">
+    <form action={formAction} className="grid gap-4 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm sm:grid-cols-2">
       <label className="block sm:col-span-2">
         <span className="mb-1 block text-xs font-semibold text-stone-500">{s.subject} *</span>
         <input name="subject" required className={inputCls} />
@@ -43,10 +43,10 @@ export default function TicketForm({ s }: { s: Dict["support"] }) {
         <p className="sm:col-span-2 rounded-lg bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600">{state.error}</p>
       )}
       {state.ok && !state.error && (
-        <p className="sm:col-span-2 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700">{s.submitTicket} ✓</p>
+        <p className="sm:col-span-2 rounded-lg bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700">{s.submitTicket} ✓</p>
       )}
       <div className="sm:col-span-2">
-        <button type="submit" disabled={pending} className="rounded-xl bg-emerald-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60">
+        <button type="submit" disabled={pending} className="rounded-xl bg-brand-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 disabled:opacity-60">
           {pending ? "..." : s.submitTicket}
         </button>
       </div>

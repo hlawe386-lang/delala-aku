@@ -24,9 +24,9 @@ export default function ReferralForm({
   return (
     <form
       action={formAction}
-      className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm"
+      className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm"
     >
-      <h3 className="font-bold text-emerald-950">{b.submitReferral}</h3>
+      <h3 className="font-bold text-brand-950">{b.submitReferral}</h3>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         <label className="block">
           <span className="mb-1 block text-xs font-semibold text-stone-500">
@@ -79,7 +79,7 @@ export default function ReferralForm({
       <button
         type="submit"
         disabled={pending}
-        className="mt-4 rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600 disabled:opacity-60"
+        className="mt-4 rounded-xl bg-brand-700 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600 disabled:opacity-60"
       >
         {pending ? "..." : b.submitReferral}
       </button>

@@ -28,15 +28,15 @@ export default async function Page() {
       {!p || !user ? (
         <EmptyState title={e.companyProfile} message={t.worker.comingSoon} />
       ) : (
-        <div className="max-w-2xl rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+        <div className="max-w-2xl rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
           <div className="mb-4 flex items-center gap-2">
-            <h2 className="font-bold text-emerald-950">{p.companyName}</h2>
+            <h2 className="font-bold text-brand-950">{p.companyName}</h2>
             {p.verified ? (
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+              <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-bold text-brand-700">
                 Verified
               </span>
             ) : (
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">
+              <span className="rounded-full bg-gold-100 px-2.5 py-0.5 text-[11px] font-bold text-gold-700">
                 Pending verification
               </span>
             )}

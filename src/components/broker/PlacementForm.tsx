@@ -34,7 +34,7 @@ export default function PlacementForm({
       <input type="datetime-local" name="interviewAt" className="rounded-lg border border-stone-200 px-2 py-1 text-[11px]" />
       <button
         type="submit"
-        className="rounded-lg bg-emerald-700 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-emerald-600"
+        className="rounded-lg bg-brand-700 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-brand-600"
       >
         {b.updatePlacement}
       </button>

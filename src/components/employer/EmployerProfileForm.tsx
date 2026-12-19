@@ -62,11 +62,11 @@ export default function EmployerProfileForm({
         <p className="sm:col-span-2 rounded-lg bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600">{state.error}</p>
       )}
       {state.ok && !state.error && (
-        <p className="sm:col-span-2 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700">{f.saveChanges}</p>
+        <p className="sm:col-span-2 rounded-lg bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700">{f.saveChanges}</p>
       )}
 
       <div className="sm:col-span-2">
-        <button type="submit" disabled={pending} className="rounded-xl bg-emerald-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60">
+        <button type="submit" disabled={pending} className="rounded-xl bg-brand-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 disabled:opacity-60">
           {pending ? "..." : f.saveChanges}
         </button>
       </div>

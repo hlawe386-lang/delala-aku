@@ -5,7 +5,7 @@ export default function PrintButton({ label = "Print / Save PDF" }: { label?: st
     <button
       type="button"
       onClick={() => window.print()}
-      className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-600"
+      className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-bold text-white hover:bg-brand-600"
     >
       {label}
     </button>

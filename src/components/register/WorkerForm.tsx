@@ -25,10 +25,10 @@ export default function WorkerForm({ t }: { t: Dict }) {
   const [state, formAction, pending] = useActionState(registerWorker, initial);
 
   const uploadCls =
-    "flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed border-stone-200 bg-stone-50 px-4 py-3 text-sm font-medium text-stone-500 transition hover:border-emerald-400 hover:text-emerald-700";
+    "flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed border-stone-200 bg-stone-50 px-4 py-3 text-sm font-medium text-stone-500 transition hover:border-brand-400 hover:text-brand-700";
 
   return (
-    <form action={formAction} className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8">
+    <form action={formAction} className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={r.fullName} required>
           <input name="fullName" required className={inputCls} placeholder="e.g. Fitsum Tesfay" />
@@ -159,13 +159,13 @@ export default function WorkerForm({ t }: { t: Dict }) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-xl bg-emerald-700 px-8 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-600 disabled:opacity-60"
+          className="rounded-xl bg-brand-700 px-8 py-3 text-sm font-bold text-white shadow-md transition hover:bg-brand-600 disabled:opacity-60"
         >
           {pending ? "..." : r.submit}
         </button>
         <p className="text-xs text-stone-400">
           {r.haveAccount}{" "}
-          <Link href="/login" className="font-semibold text-emerald-700">
+          <Link href="/login" className="font-semibold text-brand-700">
             {r.login}
           </Link>
         </p>

@@ -64,8 +64,8 @@ export default async function SettingsPage() {
       {user ? (
         <div className="space-y-6">
           <AccountSettings user={user} lang={lang} verified={verified} />
-          <section className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
-            <h2 className="font-bold text-emerald-950">{s.phoneVerify}</h2>
+          <section className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
+            <h2 className="font-bold text-brand-950">{s.phoneVerify}</h2>
             <p className="mt-1 text-xs text-stone-500">{s.phoneVerifyDesc}</p>
             <div className="mt-4">
               <PhoneVerify
@@ -84,8 +84,8 @@ export default async function SettingsPage() {
             </div>
           </section>
           {user.role !== "OFFICER" && (
-            <section className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
-              <h2 className="font-bold text-emerald-950">{s.verificationDocs}</h2>
+            <section className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
+              <h2 className="font-bold text-brand-950">{s.verificationDocs}</h2>
               <p className="mt-1 text-xs text-stone-500">{s.verificationDocsDesc}</p>
               <div className="mt-4">
                 <VerificationUpload
@@ -106,7 +106,7 @@ export default async function SettingsPage() {
           )}
         </div>
       ) : (
-        <div className="rounded-2xl border border-emerald-100 bg-white p-10 text-center text-sm text-stone-400">
+        <div className="rounded-2xl border border-brand-100 bg-white p-10 text-center text-sm text-stone-400">
           Please log in.
         </div>
       )}

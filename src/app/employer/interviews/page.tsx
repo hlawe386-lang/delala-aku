@@ -12,11 +12,11 @@ import type { ApplicationStatus } from "@/lib/worker-data";
 
 const statusStyle: Record<ApplicationStatus, string> = {
   applied: "bg-stone-100 text-stone-600",
-  active: "bg-emerald-100 text-emerald-700",
+  active: "bg-brand-100 text-brand-700",
   interview: "bg-sky-100 text-sky-700",
-  pending: "bg-amber-100 text-amber-700",
+  pending: "bg-gold-100 text-gold-700",
   shortlisted: "bg-violet-100 text-violet-700",
-  hired: "bg-emerald-600 text-white",
+  hired: "bg-brand-600 text-white",
   rejected: "bg-red-100 text-red-700",
 };
 
@@ -43,10 +43,10 @@ export default async function Page() {
       {applicants.length === 0 ? (
         <EmptyState title={e.interview} message="No candidates at interview stage." />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-brand-100 bg-white shadow-sm">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3.5">#</th>
                 <th className="px-5 py-3.5">{e.applicant}</th>
                 <th className="px-5 py-3.5">{e.postJobForm.jobTitle}</th>
@@ -57,10 +57,10 @@ export default async function Page() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {applicants.map((a) => (
-                <tr key={a.appId} className="transition hover:bg-emerald-50/40">
+                <tr key={a.appId} className="transition hover:bg-brand-50/40">
                   <td className="px-5 py-4 text-stone-400">{a.id}</td>
                   <td className="px-5 py-4">
-                    <p className="font-semibold text-emerald-950">{a.name}</p>
+                    <p className="font-semibold text-brand-950">{a.name}</p>
                     <p className="text-xs text-stone-400">{a.profession}</p>
                   </td>
                   <td className="px-5 py-4 text-stone-600">{a.jobTitle}</td>

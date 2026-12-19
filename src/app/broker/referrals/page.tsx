@@ -11,11 +11,11 @@ import { getSessionUser } from "@/lib/auth";
 import { getBrokerReferrals, getOpenJobs, getReferralWorkerOptions } from "@/lib/queries";
 
 const statusStyle: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-700",
+  pending: "bg-gold-100 text-gold-700",
   inProcess: "bg-sky-100 text-sky-700",
-  placed: "bg-emerald-100 text-emerald-700",
-  hired: "bg-emerald-600 text-white",
-  paid: "bg-emerald-800 text-white",
+  placed: "bg-brand-100 text-brand-700",
+  hired: "bg-brand-600 text-white",
+  paid: "bg-brand-800 text-white",
 };
 
 export default async function Page() {
@@ -49,10 +49,10 @@ export default async function Page() {
         {referrals.length === 0 ? (
           <EmptyState title={b.myReferrals} message={b.noReferrals} />
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-2xl border border-brand-100 bg-white shadow-sm">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
-                <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                   <th className="px-5 py-3.5">#</th>
                   <th className="px-5 py-3.5">{b.refCode}</th>
                   <th className="px-5 py-3.5">{b.worker}</th>
@@ -66,17 +66,17 @@ export default async function Page() {
               </thead>
               <tbody className="divide-y divide-stone-100">
                 {referrals.map((r) => (
-                  <tr key={r.refId} className="transition hover:bg-emerald-50/40">
+                  <tr key={r.refId} className="transition hover:bg-brand-50/40">
                     <td className="px-5 py-4 text-stone-400">{r.id}</td>
                     <td className="px-5 py-4 font-mono text-xs font-bold text-stone-500">
                       {r.refCode}
                     </td>
-                    <td className="px-5 py-4 font-semibold text-emerald-950">
+                    <td className="px-5 py-4 font-semibold text-brand-950">
                       {r.worker}
                     </td>
                     <td className="px-5 py-4 text-stone-700">{r.jobTitle}</td>
                     <td className="px-5 py-4 text-stone-600">{r.employer}</td>
-                    <td className="px-5 py-4 font-bold text-emerald-700">
+                    <td className="px-5 py-4 font-bold text-brand-700">
                       ETB {r.commission.toLocaleString("en-US")}
                     </td>
                     <td className="px-5 py-4">
@@ -95,7 +95,7 @@ export default async function Page() {
                           </p>
                         )}
                         {r.placedAt && (
-                          <p className="text-[10px] font-semibold text-emerald-600">
+                          <p className="text-[10px] font-semibold text-brand-600">
                             {b.placedOn}: {r.placedAt}
                           </p>
                         )}

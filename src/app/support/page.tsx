@@ -26,10 +26,10 @@ function shellFor(user: { role: string } | null, lang: Lang) {
 }
 
 const statusStyle: Record<string, string> = {
-  OPEN: "bg-amber-100 text-amber-700",
+  OPEN: "bg-gold-100 text-gold-700",
   IN_PROGRESS: "bg-sky-100 text-sky-700",
   WAITING_USER: "bg-stone-200 text-stone-600",
-  RESOLVED: "bg-emerald-100 text-emerald-700",
+  RESOLVED: "bg-brand-100 text-brand-700",
   CLOSED: "bg-stone-100 text-stone-500",
 };
 const statusLabel: Record<string, string> = {
@@ -81,20 +81,20 @@ export default async function SupportPage() {
     >
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-          <p className="text-2xl font-extrabold text-emerald-950">{tickets.length}</p>
+        <div className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
+          <p className="text-2xl font-extrabold text-brand-950">{tickets.length}</p>
           <p className="text-xs font-medium text-stone-500">{s.tickets}</p>
         </div>
-        <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-          <p className="text-2xl font-extrabold text-amber-600">{openTickets}</p>
+        <div className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
+          <p className="text-2xl font-extrabold text-gold-600">{openTickets}</p>
           <p className="text-xs font-medium text-stone-500">{s.open}</p>
         </div>
-        <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-          <p className="text-2xl font-extrabold text-emerald-700">{stats.count}</p>
+        <div className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
+          <p className="text-2xl font-extrabold text-brand-700">{stats.count}</p>
           <p className="text-xs font-medium text-stone-500">{s.feedback}</p>
         </div>
-        <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-          <p className="text-2xl font-extrabold text-emerald-700">
+        <div className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
+          <p className="text-2xl font-extrabold text-brand-700">
             {stats.avgRating ? stats.avgRating.toFixed(1) : "—"} ★
           </p>
           <p className="text-xs font-medium text-stone-500">{s.rating}</p>
@@ -103,19 +103,19 @@ export default async function SupportPage() {
 
       {/* New ticket */}
       <section className="mt-6">
-        <h2 className="mb-3 font-bold text-emerald-950">{s.newTicket}</h2>
+        <h2 className="mb-3 font-bold text-brand-950">{s.newTicket}</h2>
         <TicketForm s={s} />
       </section>
 
       {/* Tickets table */}
-      <section className="mt-6 rounded-2xl border border-emerald-100 bg-white shadow-sm">
+      <section className="mt-6 rounded-2xl border border-brand-100 bg-white shadow-sm">
         <div className="border-b border-stone-100 px-5 py-4">
-          <h2 className="font-bold text-emerald-950">{s.tickets}</h2>
+          <h2 className="font-bold text-brand-950">{s.tickets}</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3">{s.ticketCode}</th>
                 <th className="px-5 py-3">{s.subject}</th>
                 {isManager && <th className="px-5 py-3">User</th>}
@@ -129,11 +129,11 @@ export default async function SupportPage() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {tickets.map((x) => (
-                <tr key={x.id} className="transition hover:bg-emerald-50/40">
-                  <td className="px-5 py-4 font-mono text-xs font-bold text-emerald-800">
+                <tr key={x.id} className="transition hover:bg-brand-50/40">
+                  <td className="px-5 py-4 font-mono text-xs font-bold text-brand-800">
                     {x.ticketCode ?? "—"}
                   </td>
-                  <td className="px-5 py-4 font-semibold text-emerald-950">
+                  <td className="px-5 py-4 font-semibold text-brand-950">
                     {x.subject}
                     {x.response && (
                       <span className="block max-w-[200px] truncate text-[10px] font-normal text-sky-600">
@@ -177,28 +177,28 @@ export default async function SupportPage() {
 
       {/* FAQs + complaints link */}
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="mb-4 flex items-center gap-2 font-bold text-emerald-950">
-            <LifeBuoy className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="mb-4 flex items-center gap-2 font-bold text-brand-950">
+            <LifeBuoy className="h-4 w-4 text-brand-600" />
             {s.faqs}
           </h2>
           <div className="space-y-4">
             {faqs.map((f) => (
               <div key={f.q}>
-                <p className="text-sm font-semibold text-emerald-900">{f.q}</p>
+                <p className="text-sm font-semibold text-brand-900">{f.q}</p>
                 <p className="mt-1 text-sm text-stone-500">{f.a}</p>
               </div>
             ))}
           </div>
-          <Link href="/complaints" className="mt-5 inline-block text-sm font-bold text-emerald-700 hover:underline">
+          <Link href="/complaints" className="mt-5 inline-block text-sm font-bold text-brand-700 hover:underline">
             {s.complaintsLink} →
           </Link>
         </section>
 
         {/* Feedback */}
         <section>
-          <h2 className="mb-3 flex items-center gap-2 font-bold text-emerald-950">
-            <Star className="h-4 w-4 text-amber-500" />
+          <h2 className="mb-3 flex items-center gap-2 font-bold text-brand-950">
+            <Star className="h-4 w-4 text-gold-500" />
             {s.feedback}
           </h2>
           <FeedbackForm s={s} />
@@ -206,7 +206,7 @@ export default async function SupportPage() {
             <div className="mt-4 space-y-2">
               {feedback.map((f) => (
                 <div key={f.id} className="rounded-xl border border-stone-100 bg-white px-4 py-3 text-sm shadow-sm">
-                  <p className="font-semibold text-amber-500">{"★".repeat(f.rating)}{"☆".repeat(5 - f.rating)}</p>
+                  <p className="font-semibold text-gold-500">{"★".repeat(f.rating)}{"☆".repeat(5 - f.rating)}</p>
                   {f.comment && <p className="mt-1 text-stone-600">{f.comment}</p>}
                   <p className="mt-1 text-[11px] text-stone-400">
                     {f.user?.fullName ?? "User"} • {f.createdAt.toLocaleDateString()}

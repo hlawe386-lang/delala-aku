@@ -30,11 +30,11 @@ import {
 } from "@/lib/queries";
 
 const statusStyle: Record<string, string> = {
-  placed: "bg-emerald-100 text-emerald-700",
-  hired: "bg-emerald-600 text-white",
+  placed: "bg-brand-100 text-brand-700",
+  hired: "bg-brand-600 text-white",
   inProcess: "bg-sky-100 text-sky-700",
-  pending: "bg-amber-100 text-amber-700",
-  paid: "bg-emerald-800 text-white",
+  pending: "bg-gold-100 text-gold-700",
+  paid: "bg-brand-800 text-white",
 };
 
 const feedIcon = {
@@ -80,12 +80,12 @@ export default async function BrokerDashboard() {
         {statCards.map(({ icon: Icon, value, key }) => (
           <div
             key={key}
-            className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
               <Icon className="h-4.5 w-4.5" />
             </span>
-            <p className="mt-3 text-2xl font-extrabold text-emerald-950">
+            <p className="mt-3 text-2xl font-extrabold text-brand-950">
               {value}
             </p>
             <p className="text-xs font-medium text-stone-500">
@@ -98,14 +98,14 @@ export default async function BrokerDashboard() {
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           {/* Available Jobs */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">
+              <h2 className="font-bold text-brand-950">
                 {b.availableJobs}
               </h2>
               <Link
                 href="/broker/jobs"
-                className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-600"
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-600"
               >
                 {b.viewAll}
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -120,10 +120,10 @@ export default async function BrokerDashboard() {
               {jobs.map((job) => (
                 <div
                   key={job.id}
-                  className="flex items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-emerald-50/40"
+                  className="flex items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-brand-50/40"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-emerald-950">
+                    <p className="truncate text-sm font-bold text-brand-950">
                       {job.title}
                     </p>
                     <p className="truncate text-xs text-stone-500">
@@ -134,7 +134,7 @@ export default async function BrokerDashboard() {
                     <span className="hidden text-xs text-stone-400 sm:inline">
                       {job.displayDate}
                     </span>
-                    <button className="rounded-lg bg-amber-400 px-4 py-1.5 text-xs font-bold text-emerald-950 transition hover:bg-amber-300">
+                    <button className="rounded-lg bg-gold-400 px-4 py-1.5 text-xs font-bold text-brand-950 transition hover:bg-gold-300">
                       {b.apply}
                     </button>
                   </div>
@@ -144,12 +144,12 @@ export default async function BrokerDashboard() {
           </section>
 
           {/* Referrals & Placements */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">{b.referralsTitle}</h2>
+              <h2 className="font-bold text-brand-950">{b.referralsTitle}</h2>
               <Link
                 href="/broker/referrals"
-                className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-600"
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-600"
               >
                 {b.viewAll}
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -158,7 +158,7 @@ export default async function BrokerDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                  <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                     <th className="px-5 py-3">#</th>
                     <th className="px-5 py-3">{b.jobTitle}</th>
                     <th className="px-5 py-3">{b.employer}</th>
@@ -175,9 +175,9 @@ export default async function BrokerDashboard() {
                     </tr>
                   )}
                   {referrals.map((r) => (
-                    <tr key={r.refId} className="transition hover:bg-emerald-50/40">
+                    <tr key={r.refId} className="transition hover:bg-brand-50/40">
                       <td className="px-5 py-4 text-stone-400">{r.id}</td>
-                      <td className="px-5 py-4 font-semibold text-emerald-950">
+                      <td className="px-5 py-4 font-semibold text-brand-950">
                         {r.jobTitle}
                       </td>
                       <td className="px-5 py-4 text-stone-600">{r.employer}</td>
@@ -200,19 +200,19 @@ export default async function BrokerDashboard() {
         {/* Right rail */}
         <div className="space-y-6">
           {/* Commission */}
-          <section className="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
-            <div className="bg-emerald-700 px-5 py-4 text-white">
+          <section className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm">
+            <div className="bg-brand-700 px-5 py-4 text-white">
               <h2 className="flex items-center gap-2 font-bold">
-                <Wallet className="h-4.5 w-4.5 text-amber-300" />
+                <Wallet className="h-4.5 w-4.5 text-gold-300" />
                 {b.commission}
               </h2>
             </div>
             <div className="space-y-3 p-5">
-              <div className="flex items-center justify-between rounded-xl bg-emerald-50 p-3">
+              <div className="flex items-center justify-between rounded-xl bg-brand-50 p-3">
                 <span className="text-xs font-semibold text-stone-600">
                   {b.totalEarnings}
                 </span>
-                <span className="text-lg font-extrabold text-emerald-800">
+                <span className="text-lg font-extrabold text-brand-800">
                   {etb(earnings.total)}
                 </span>
               </div>
@@ -220,22 +220,22 @@ export default async function BrokerDashboard() {
                 <span className="text-xs font-semibold text-stone-600">
                   {b.thisMonth}
                 </span>
-                <span className="inline-flex items-center gap-1 text-lg font-extrabold text-emerald-700">
-                  <TrendingUp className="h-4 w-4 text-emerald-500" />
+                <span className="inline-flex items-center gap-1 text-lg font-extrabold text-brand-700">
+                  <TrendingUp className="h-4 w-4 text-brand-500" />
                   {etb(earnings.thisMonth)}
                 </span>
               </div>
-              <div className="flex items-center justify-between rounded-xl bg-amber-50 p-3">
+              <div className="flex items-center justify-between rounded-xl bg-gold-50 p-3">
                 <span className="text-xs font-semibold text-stone-600">
                   {b.pending}
                 </span>
-                <span className="text-lg font-extrabold text-amber-600">
+                <span className="text-lg font-extrabold text-gold-600">
                   {etb(earnings.pending)}
                 </span>
               </div>
               <Link
                 href="/broker/earnings"
-                className="mt-1 flex items-center justify-center gap-1 rounded-xl border border-emerald-200 py-2.5 text-sm font-bold text-emerald-700 transition hover:bg-emerald-50"
+                className="mt-1 flex items-center justify-center gap-1 rounded-xl border border-brand-200 py-2.5 text-sm font-bold text-brand-700 transition hover:bg-brand-50"
               >
                 {b.viewDetails}
                 <ChevronRight className="h-4 w-4" />
@@ -244,8 +244,8 @@ export default async function BrokerDashboard() {
           </section>
 
           {/* Activity */}
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-emerald-950">{b.activity}</h2>
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-brand-950">{b.activity}</h2>
             <div className="mt-4 space-y-3">
               {activity.map((item) => {
                 const Icon = feedIcon[item.kind];
@@ -254,7 +254,7 @@ export default async function BrokerDashboard() {
                     key={item.id}
                     className="flex items-start gap-3 rounded-lg bg-stone-50 p-3"
                   >
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
                       <Icon className="h-4 w-4" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -277,9 +277,9 @@ export default async function BrokerDashboard() {
           </section>
 
           {/* Quick actions */}
-          <section className="rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-900 p-5 text-white shadow-sm">
+          <section className="rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 p-5 text-white shadow-sm">
             <h3 className="font-bold">{b.findWorkers}</h3>
-            <p className="mt-1 text-xs text-emerald-100/80">{b.subtitle}</p>
+            <p className="mt-1 text-xs text-brand-100/80">{b.subtitle}</p>
             <div className="mt-4 grid grid-cols-2 gap-2">
               {[
                 { icon: Search, label: b.findJobs },
@@ -291,7 +291,7 @@ export default async function BrokerDashboard() {
                   key={label}
                   className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2.5 text-[11px] font-bold"
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-amber-300" />
+                  <Icon className="h-4 w-4 shrink-0 text-gold-300" />
                   {label}
                 </span>
               ))}
@@ -311,9 +311,9 @@ export default async function BrokerDashboard() {
           <Link
             key={label}
             href={href}
-            className="flex items-center justify-center gap-2 rounded-xl border border-emerald-100 bg-white px-4 py-3 text-sm font-bold text-emerald-800 shadow-sm transition hover:bg-emerald-50"
+            className="flex items-center justify-center gap-2 rounded-xl border border-brand-100 bg-white px-4 py-3 text-sm font-bold text-brand-800 shadow-sm transition hover:bg-brand-50"
           >
-            <Icon className="h-4 w-4 text-amber-500" />
+            <Icon className="h-4 w-4 text-gold-500" />
             {label}
           </Link>
         ))}

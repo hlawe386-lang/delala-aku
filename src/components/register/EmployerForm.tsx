@@ -13,7 +13,7 @@ export default function EmployerForm({ t }: { t: Dict }) {
   const [state, formAction, pending] = useActionState(registerEmployer, initial);
 
   return (
-    <form action={formAction} className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8">
+    <form action={formAction} className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={r.companyName} required>
           <input name="companyName" required className={inputCls} placeholder="e.g. Axum Construction PLC" />
@@ -56,13 +56,13 @@ export default function EmployerForm({ t }: { t: Dict }) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-xl bg-amber-400 px-8 py-3 text-sm font-bold text-emerald-950 shadow-md transition hover:bg-amber-300 disabled:opacity-60"
+          className="rounded-xl bg-gold-400 px-8 py-3 text-sm font-bold text-brand-950 shadow-md transition hover:bg-gold-300 disabled:opacity-60"
         >
           {pending ? "..." : r.submit}
         </button>
         <p className="text-xs text-stone-400">
           {r.haveAccount}{" "}
-          <Link href="/login" className="font-semibold text-emerald-700">
+          <Link href="/login" className="font-semibold text-brand-700">
             {r.login}
           </Link>
         </p>

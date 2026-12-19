@@ -9,7 +9,7 @@ import EmptyState from "@/components/app/EmptyState";
 import { getBrokerContracts } from "@/lib/queries";
 
 const statusStyle: Record<string, string> = {
-  SIGNED: "bg-emerald-800 text-white",
+  SIGNED: "bg-brand-800 text-white",
   ISSUED: "bg-sky-100 text-sky-700",
   DRAFT: "bg-stone-100 text-stone-600",
 };
@@ -34,10 +34,10 @@ export default async function Page() {
       {contracts.length === 0 ? (
         <EmptyState title={b.contracts} message={b.noReferrals} />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-brand-100 bg-white shadow-sm">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3">#</th>
                 <th className="px-5 py-3">{b.workerName}</th>
                 <th className="px-5 py-3">{b.jobTitle}</th>
@@ -47,9 +47,9 @@ export default async function Page() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {contracts.map((c, i) => (
-                <tr key={c.id} className="transition hover:bg-emerald-50/40">
+                <tr key={c.id} className="transition hover:bg-brand-50/40">
                   <td className="px-5 py-4 text-stone-400">{i + 1}</td>
-                  <td className="px-5 py-4 font-semibold text-emerald-950">
+                  <td className="px-5 py-4 font-semibold text-brand-950">
                     {c.worker}
                   </td>
                   <td className="px-5 py-4 text-stone-600">{c.jobTitle}</td>

@@ -24,7 +24,7 @@ export default async function PostJobPage() {
       <Navbar t={t} />
       <main className="flex-1 bg-stone-50 py-16">
         <div className="mx-auto max-w-xl px-4 text-center">
-          <h1 className="text-3xl font-extrabold text-emerald-950">
+          <h1 className="text-3xl font-extrabold text-brand-950">
             {t.auth.postJob}
           </h1>
           <p className="mt-3 text-stone-600">
@@ -35,13 +35,13 @@ export default async function PostJobPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/register/employer"
-              className="rounded-xl bg-emerald-700 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-600"
+              className="rounded-xl bg-brand-700 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-brand-600"
             >
               {t.register.employerTitle}
             </Link>
             <Link
               href="/login"
-              className="rounded-xl border-2 border-emerald-700 px-6 py-3 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
+              className="rounded-xl border-2 border-brand-700 px-6 py-3 text-sm font-bold text-brand-800 transition hover:bg-brand-50"
             >
               {t.register.login}
             </Link>

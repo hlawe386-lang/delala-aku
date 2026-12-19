@@ -27,8 +27,8 @@ type Tab = (typeof tabs)[number];
 const roleStyle: Record<string, string> = {
   WORKER: "bg-sky-100 text-sky-700",
   EMPLOYER: "bg-violet-100 text-violet-700",
-  BROKER: "bg-amber-100 text-amber-700",
-  OFFICER: "bg-emerald-100 text-emerald-700",
+  BROKER: "bg-gold-100 text-gold-700",
+  OFFICER: "bg-brand-100 text-brand-700",
   SUPPORT_STAFF: "bg-cyan-100 text-cyan-700",
 };
 
@@ -46,7 +46,7 @@ function UsersTable({ users, a, filter, currentUserId }: { users: AdminUser[]; a
     <div className="overflow-x-auto">
       <table className="w-full min-w-[900px] text-left text-sm">
         <thead>
-          <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+          <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
             <th className="px-5 py-3">{a.name}</th>
             <th className="px-5 py-3">{a.phone}</th>
             <th className="px-5 py-3">{a.role}</th>
@@ -60,8 +60,8 @@ function UsersTable({ users, a, filter, currentUserId }: { users: AdminUser[]; a
         </thead>
         <tbody className="divide-y divide-stone-100">
           {rows.map((u) => (
-            <tr key={u.id} className="transition hover:bg-emerald-50/40">
-              <td className="px-5 py-3.5 font-semibold text-emerald-950">{u.name}</td>
+            <tr key={u.id} className="transition hover:bg-brand-50/40">
+              <td className="px-5 py-3.5 font-semibold text-brand-950">{u.name}</td>
               <td className="px-5 py-3.5 text-stone-600">{u.phone}</td>
               <td className="px-5 py-3.5">
                 <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${roleStyle[u.role] ?? "bg-stone-100 text-stone-600"}`}>
@@ -73,7 +73,7 @@ function UsersTable({ users, a, filter, currentUserId }: { users: AdminUser[]; a
                 {u.verified === null ? "—" : u.verified ? a.approved : a.pending}
               </td>
               <td className="px-5 py-3.5">
-                <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${u.isActive ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
+                <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${u.isActive ? "bg-brand-100 text-brand-700" : "bg-red-100 text-red-700"}`}>
                   {u.isActive ? a.isActive : a.suspended}
                 </span>
                 {u.lockedUntil && new Date(u.lockedUntil) > new Date() && (
@@ -105,7 +105,7 @@ function UsersTable({ users, a, filter, currentUserId }: { users: AdminUser[]; a
                         </form>
                       ) : (
                         <form action={reactivateUser.bind(null, u.id)} className="flex justify-end">
-                          <button type="submit" className="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-500">
+                          <button type="submit" className="rounded-lg bg-brand-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-brand-500">
                             {a.reactivate}
                           </button>
                         </form>
@@ -203,8 +203,8 @@ export default async function AdminPage({
             href={`/admin?tab=${tb}`}
             className={`rounded-xl px-4 py-2 text-sm font-bold transition ${
               activeTab === tb
-                ? "bg-emerald-700 text-white"
-                : "border border-emerald-100 bg-white text-emerald-800 hover:bg-emerald-50"
+                ? "bg-brand-700 text-white"
+                : "border border-brand-100 bg-white text-brand-800 hover:bg-brand-50"
             }`}
           >
             {a[tb]}
@@ -214,27 +214,27 @@ export default async function AdminPage({
 
       {/* Stats */}
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-          <p className="text-2xl font-extrabold text-emerald-950">{d.total}</p>
+        <div className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
+          <p className="text-2xl font-extrabold text-brand-950">{d.total}</p>
           <p className="text-xs font-medium text-stone-500">{a.totalUsers}</p>
         </div>
         {Object.entries(d.byRole).map(([role, count]) => (
-          <div key={role} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-            <p className="text-2xl font-extrabold text-emerald-950">{count}</p>
+          <div key={role} className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
+            <p className="text-2xl font-extrabold text-brand-950">{count}</p>
             <p className="text-xs font-medium text-stone-500">{role}</p>
           </div>
         ))}
       </div>
 
       {activeTab === "users" && (
-        <section className="mt-6 rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <section className="mt-6 rounded-2xl border border-brand-100 bg-white shadow-sm">
           <div className="p-5 pb-0">
-            <h2 className="mb-3 font-bold text-emerald-950">{a.createStaff}</h2>
+            <h2 className="mb-3 font-bold text-brand-950">{a.createStaff}</h2>
             <StaffForm a={a} />
           </div>
           <div className="flex flex-wrap items-center gap-2 border-b border-stone-100 px-5 py-4 mt-4">
-            <Users className="h-4 w-4 text-emerald-600" />
-            <h2 className="font-bold text-emerald-950">{a.users}</h2>
+            <Users className="h-4 w-4 text-brand-600" />
+            <h2 className="font-bold text-brand-950">{a.users}</h2>
             <div className="ml-auto flex flex-wrap gap-1.5">
               {roleTabs.map((rt) => (
                 <Link
@@ -242,7 +242,7 @@ export default async function AdminPage({
                   href={`/admin?tab=users${rt.key ? `&role=${rt.key}` : ""}`}
                   className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                     (role ?? "") === rt.key
-                      ? "bg-emerald-700 text-white"
+                      ? "bg-brand-700 text-white"
                       : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                   }`}
                 >
@@ -256,14 +256,14 @@ export default async function AdminPage({
       )}
 
       {activeTab === "auditLogs" && (
-        <section className="mt-6 rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <section className="mt-6 rounded-2xl border border-brand-100 bg-white shadow-sm">
           <div className="border-b border-stone-100 px-5 py-4">
-            <h2 className="font-bold text-emerald-950">{a.auditLogs}</h2>
+            <h2 className="font-bold text-brand-950">{a.auditLogs}</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead>
-                <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                   <th className="px-5 py-3">{a.time}</th>
                   <th className="px-5 py-3">{a.actor}</th>
                   <th className="px-5 py-3">{a.action}</th>
@@ -273,9 +273,9 @@ export default async function AdminPage({
               </thead>
               <tbody className="divide-y divide-stone-100">
                 {d.auditLogs.map((l) => (
-                  <tr key={l.id} className="transition hover:bg-emerald-50/40">
+                  <tr key={l.id} className="transition hover:bg-brand-50/40">
                     <td className="px-5 py-3 text-stone-500">{l.time}</td>
-                    <td className="px-5 py-3 font-semibold text-emerald-950">{l.actor}</td>
+                    <td className="px-5 py-3 font-semibold text-brand-950">{l.actor}</td>
                     <td className="px-5 py-3">
                       <span className="rounded-full bg-stone-100 px-2 py-0.5 font-mono text-[11px] text-stone-700">{l.action}</span>
                     </td>
@@ -293,10 +293,10 @@ export default async function AdminPage({
       )}
 
       {activeTab === "roles" && (
-        <section className="mt-6 rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <section className="mt-6 rounded-2xl border border-brand-100 bg-white shadow-sm">
           <div className="border-b border-stone-100 px-5 py-4">
-            <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
+            <h2 className="flex items-center gap-2 font-bold text-brand-950">
+              <ShieldCheck className="h-4 w-4 text-brand-600" />
               {a.roles}
             </h2>
           </div>
@@ -306,7 +306,7 @@ export default async function AdminPage({
                 <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${roleStyle[m.role] ?? "bg-stone-100 text-stone-600"}`}>
                   {m.role}
                 </span>
-                <p className="mt-3 text-xs font-bold uppercase tracking-wide text-emerald-700">{a.canDo}</p>
+                <p className="mt-3 text-xs font-bold uppercase tracking-wide text-brand-700">{a.canDo}</p>
                 <ul className="mt-1 space-y-1">
                   {m.can.map((c) => (
                     <li key={c} className="text-sm text-stone-600">✓ {c}</li>

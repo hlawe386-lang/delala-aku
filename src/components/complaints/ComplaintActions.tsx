@@ -20,7 +20,7 @@ export default function ComplaintActions({
     initial
   );
   const sel =
-    "rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs font-semibold text-stone-600 outline-none focus:border-emerald-500";
+    "rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs font-semibold text-stone-600 outline-none focus:border-brand-500";
 
   return (
     <form action={formAction} className="flex flex-col items-end gap-1.5">
@@ -56,17 +56,17 @@ export default function ComplaintActions({
         <input
           name="investigation"
           placeholder={c.investigationLabel}
-          className="w-32 rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-emerald-500"
+          className="w-32 rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-brand-500"
         />
         <input
           name="resolution"
           placeholder={c.resolutionLabel}
-          className="w-32 rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-emerald-500"
+          className="w-32 rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-brand-500"
         />
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-emerald-700 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-600 disabled:opacity-60"
+          className="rounded-lg bg-brand-700 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-brand-600 disabled:opacity-60"
         >
           {c.updateCase}
         </button>

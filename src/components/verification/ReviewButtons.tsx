@@ -26,7 +26,7 @@ export default function ReviewButtons({
           type="submit"
           name="decision"
           value="APPROVED"
-          className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-emerald-500"
+          className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-brand-500"
         >
           <CheckCircle2 className="h-3 w-3" />
           {approveLabel}
@@ -35,7 +35,7 @@ export default function ReviewButtons({
           type="submit"
           name="decision"
           value="REQUEST_DOCS"
-          className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[11px] font-bold text-amber-700 transition hover:bg-amber-100"
+          className="inline-flex items-center gap-1 rounded-lg border border-gold-300 bg-gold-50 px-2.5 py-1.5 text-[11px] font-bold text-gold-700 transition hover:bg-gold-100"
         >
           <FileText className="h-3 w-3" />
           Request docs

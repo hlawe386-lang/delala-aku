@@ -109,9 +109,9 @@ export default async function VerificationPage({
   ];
 
   const pendingCards = [
-    { count: s.pendingWorkers, label: d.pending.workers, cls: "border-amber-200 bg-amber-50/60", bar: "bg-amber-500", text: "text-amber-600" },
+    { count: s.pendingWorkers, label: d.pending.workers, cls: "border-gold-200 bg-gold-50/60", bar: "bg-gold-500", text: "text-gold-600" },
     { count: s.pendingEmployers, label: d.pending.employers, cls: "border-sky-200 bg-sky-50/60", bar: "bg-sky-500", text: "text-sky-600" },
-    { count: s.pendingBrokers, label: d.pending.brokers, cls: "border-emerald-200 bg-emerald-50/60", bar: "bg-emerald-500", text: "text-emerald-600" },
+    { count: s.pendingBrokers, label: d.pending.brokers, cls: "border-brand-200 bg-brand-50/60", bar: "bg-brand-500", text: "text-brand-600" },
   ];
 
   return (
@@ -128,9 +128,9 @@ export default async function VerificationPage({
       {/* Filters */}
       <form
         method="get"
-        className="mb-5 flex flex-wrap items-end gap-3 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+        className="mb-5 flex flex-wrap items-end gap-3 rounded-2xl border border-brand-100 bg-white p-4 shadow-sm"
       >
-        <p className="w-full text-xs font-bold uppercase tracking-wide text-emerald-800">
+        <p className="w-full text-xs font-bold uppercase tracking-wide text-brand-800">
           {d.filters}
         </p>
         <label className="block">
@@ -150,7 +150,7 @@ export default async function VerificationPage({
             ))}
           </select>
         </label>
-        <button type="submit" className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-600">
+        <button type="submit" className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-bold text-white hover:bg-brand-600">
           {d.apply}
         </button>
         <Link href="/verification" className="rounded-lg border border-stone-200 px-4 py-2 text-sm font-bold text-stone-600 hover:bg-stone-50">
@@ -168,12 +168,12 @@ export default async function VerificationPage({
           <Link
             key={label}
             href={href}
-            className="group rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm transition hover:shadow-md"
+            className="group rounded-2xl border border-brand-100 bg-white p-4 shadow-sm transition hover:shadow-md"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
               <Icon className="h-4.5 w-4.5" />
             </span>
-            <p className="mt-3 truncate text-2xl font-extrabold text-emerald-950">{value}</p>
+            <p className="mt-3 truncate text-2xl font-extrabold text-brand-950">{value}</p>
             <p className="flex items-center justify-between text-xs font-medium text-stone-500">
               {label}
               <ChevronRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
@@ -186,7 +186,7 @@ export default async function VerificationPage({
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {miniStats.map((st) => (
           <div key={st.label} className="rounded-xl border border-stone-100 bg-white px-3 py-3 shadow-sm">
-            <p className="text-lg font-extrabold text-emerald-950">{st.value}</p>
+            <p className="text-lg font-extrabold text-brand-950">{st.value}</p>
             <p className="text-[10px] font-semibold leading-tight text-stone-500">{st.label}</p>
           </div>
         ))}
@@ -201,7 +201,7 @@ export default async function VerificationPage({
             className={`flex items-center justify-between rounded-2xl border p-4 transition hover:shadow-sm ${p.cls}`}
           >
             <div>
-              <p className="text-sm font-bold text-emerald-950">{p.label}</p>
+              <p className="text-sm font-bold text-brand-950">{p.label}</p>
               <div className="mt-2 h-1.5 w-24 overflow-hidden rounded-full bg-stone-200">
                 <div className={`h-full rounded-full ${p.bar}`} style={{ width: `${Math.min(100, p.count * 20)}%` }} />
               </div>
@@ -215,15 +215,15 @@ export default async function VerificationPage({
 
       {/* Activity + Alerts + Jobs */}
       <div className="mt-6 grid gap-6 xl:grid-cols-3">
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-emerald-950">{d.sections.recentActivity}</h2>
-            <Link href="/admin" className="text-xs font-bold text-emerald-700">{d.sections.viewAll}</Link>
+            <h2 className="font-bold text-brand-950">{d.sections.recentActivity}</h2>
+            <Link href="/admin" className="text-xs font-bold text-brand-700">{d.sections.viewAll}</Link>
           </div>
           <div className="mt-4 space-y-2.5">
             {data.recentActivity.map((a) => (
               <div key={a.id} className="flex items-start gap-3 rounded-lg bg-stone-50 p-3">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
                   <FileText className="h-3.5 w-3.5" />
                 </span>
                 <div className="min-w-0">
@@ -243,10 +243,10 @@ export default async function VerificationPage({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-emerald-950">{d.sections.alerts}</h2>
-            <Link href="/notifications" className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+            <h2 className="font-bold text-brand-950">{d.sections.alerts}</h2>
+            <Link href="/notifications" className="inline-flex items-center gap-1 text-xs font-bold text-brand-700">
               <Bell className="h-3.5 w-3.5" /> {d.sections.viewAll}
             </Link>
           </div>
@@ -255,9 +255,9 @@ export default async function VerificationPage({
               <Link
                 key={n.id}
                 href={n.link ?? "/notifications"}
-                className="flex items-start gap-3 rounded-lg bg-amber-50/70 p-3 transition hover:bg-amber-50"
+                className="flex items-start gap-3 rounded-lg bg-gold-50/70 p-3 transition hover:bg-gold-50"
               >
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gold-100 text-gold-600">
                   <Bell className="h-3.5 w-3.5" />
                 </span>
                 <div className="min-w-0">
@@ -272,15 +272,15 @@ export default async function VerificationPage({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-emerald-950">{d.sections.recentJobs}</h2>
-            <Link href="/recruitment" className="text-xs font-bold text-emerald-700">{d.sections.viewAll}</Link>
+            <h2 className="font-bold text-brand-950">{d.sections.recentJobs}</h2>
+            <Link href="/recruitment" className="text-xs font-bold text-brand-700">{d.sections.viewAll}</Link>
           </div>
           <div className="mt-4 space-y-2.5">
             {data.recentJobs.map((j) => (
               <div key={j.id} className="rounded-lg bg-stone-50 p-3">
-                <p className="text-xs font-bold text-emerald-950">{j.title}</p>
+                <p className="text-xs font-bold text-brand-950">{j.title}</p>
                 <p className="mt-0.5 text-[11px] text-stone-500">
                   {j.employer} · {j.location} · {j.salary}
                 </p>
@@ -296,15 +296,15 @@ export default async function VerificationPage({
 
       {/* Shortcuts */}
       <section className="mt-6">
-        <h2 className="mb-3 font-bold text-emerald-950">{d.sections.shortcuts}</h2>
+        <h2 className="mb-3 font-bold text-brand-950">{d.sections.shortcuts}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {shortcutDefs.map(({ key, href, icon: Icon }) => (
             <Link
               key={key}
               href={href}
-              className="flex items-center gap-2.5 rounded-xl border border-emerald-100 bg-white px-4 py-3 text-sm font-bold text-emerald-950 shadow-sm transition hover:border-emerald-300 hover:shadow"
+              className="flex items-center gap-2.5 rounded-xl border border-brand-100 bg-white px-4 py-3 text-sm font-bold text-brand-950 shadow-sm transition hover:border-brand-300 hover:shadow"
             >
-              <Icon className="h-4 w-4 shrink-0 text-emerald-600" />
+              <Icon className="h-4 w-4 shrink-0 text-brand-600" />
               <span className="truncate">{d.shortcutsList[key]}</span>
               <ArrowRight className="ml-auto h-3.5 w-3.5 shrink-0 text-stone-300" />
             </Link>

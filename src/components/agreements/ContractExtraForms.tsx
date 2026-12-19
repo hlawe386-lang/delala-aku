@@ -28,7 +28,7 @@ export function SignedDocUpload({
       <input type="file" name="signedDoc" required className="max-w-[220px] text-xs" />
       <button
         type="submit"
-        className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-600"
+        className="inline-flex items-center gap-1 rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-600"
       >
         <FileUp className="h-3.5 w-3.5" />
         {label}
@@ -54,7 +54,7 @@ export function AmendmentForm({
       <input name="note" required placeholder={a.amendmentNote} className={`${inputCls} max-w-xs`} />
       <button
         type="submit"
-        className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50"
+        className="inline-flex items-center gap-1 rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-bold text-brand-700 hover:bg-brand-50"
       >
         <PlusCircle className="h-3.5 w-3.5" />
         {a.addAmendment}

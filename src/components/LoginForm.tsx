@@ -33,7 +33,7 @@ export default function LoginForm({ t }: { t: Dict }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-xl bg-emerald-700 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-600 disabled:opacity-60"
+        className="w-full rounded-xl bg-brand-700 py-3 text-sm font-bold text-white shadow-md transition hover:bg-brand-600 disabled:opacity-60"
       >
         {pending ? "..." : r.login}
       </button>

@@ -7,7 +7,7 @@ import { inputCls } from "@/components/register/RegisterShell";
 
 const initial: ActionResult = { ok: true };
 const sel =
-  "rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs font-semibold text-stone-600 outline-none focus:border-emerald-500";
+  "rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs font-semibold text-stone-600 outline-none focus:border-brand-500";
 const roles = ["WORKER", "EMPLOYER", "BROKER", "OFFICER", "SUPPORT_STAFF"];
 
 export function RoleSelect({ userId, role }: { userId: string; role: string }) {
@@ -51,7 +51,7 @@ export function UnlockButton({ userId, a }: { userId: string; a: Dict["admin"] }
       type="button"
       disabled={pending}
       onClick={() => start(() => unlockUser(userId))}
-      className="rounded-lg border border-amber-200 px-2 py-1 text-[10px] font-bold text-amber-700 hover:bg-amber-50"
+      className="rounded-lg border border-gold-200 px-2 py-1 text-[10px] font-bold text-gold-700 hover:bg-gold-50"
     >
       {a.unlock}
     </button>
@@ -72,11 +72,11 @@ export default function StaffForm({ a }: { a: Dict["admin"] }) {
       </select>
       <input name="password" placeholder={a.staffPassword} className={inputCls} />
       <div className="sm:col-span-2 lg:col-span-5 flex items-center gap-3">
-        <button type="submit" disabled={pending} className="rounded-xl bg-emerald-700 px-6 py-2 text-sm font-bold text-white hover:bg-emerald-600 disabled:opacity-60">
+        <button type="submit" disabled={pending} className="rounded-xl bg-brand-700 px-6 py-2 text-sm font-bold text-white hover:bg-brand-600 disabled:opacity-60">
           {pending ? "..." : a.createStaff}
         </button>
         {state.error && <span className="text-xs font-semibold text-red-600">{state.error}</span>}
-        {state.ok && !state.error && <span className="text-xs font-semibold text-emerald-700">{a.staffCreated}</span>}
+        {state.ok && !state.error && <span className="text-xs font-semibold text-brand-700">{a.staffCreated}</span>}
       </div>
     </form>
   );

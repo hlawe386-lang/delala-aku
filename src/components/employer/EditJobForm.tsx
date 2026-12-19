@@ -46,7 +46,7 @@ export default function EditJobForm({
   );
 
   return (
-    <form action={formAction} className="max-w-3xl rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8">
+    <form action={formAction} className="max-w-3xl rounded-2xl border border-brand-100 bg-white p-6 shadow-sm sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block sm:col-span-2">
           <span className="mb-1 block text-xs font-semibold text-stone-500">{f.jobTitle} *</span>
@@ -134,11 +134,11 @@ export default function EditJobForm({
         <p className="mt-4 rounded-lg bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600">{state.error}</p>
       )}
       {state.ok && !state.error && (
-        <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700">{f.saveChanges}</p>
+        <p className="mt-4 rounded-lg bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700">{f.saveChanges}</p>
       )}
 
       <div className="mt-6">
-        <button type="submit" disabled={pending} className="rounded-xl bg-emerald-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60">
+        <button type="submit" disabled={pending} className="rounded-xl bg-brand-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 disabled:opacity-60">
           {pending ? "..." : f.saveChanges}
         </button>
       </div>

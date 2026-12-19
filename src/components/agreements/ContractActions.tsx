@@ -27,7 +27,7 @@ export default function ContractActions({
       <Link
         href={`/agreements/${contractId}/print`}
         target="_blank"
-        className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 px-2.5 py-1.5 text-[11px] font-bold text-emerald-700 transition hover:bg-emerald-50"
+        className="inline-flex items-center gap-1 rounded-lg border border-brand-200 px-2.5 py-1.5 text-[11px] font-bold text-brand-700 transition hover:bg-brand-50"
       >
         <Printer className="h-3 w-3" />
         {a.print}
@@ -47,7 +47,7 @@ export default function ContractActions({
               type="submit"
               name="action"
               value="RENEW"
-              className="rounded-lg bg-amber-500 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-amber-400"
+              className="rounded-lg bg-gold-500 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-gold-400"
             >
               {a.renew}
             </button>
@@ -68,7 +68,7 @@ export default function ContractActions({
             type="submit"
             name="action"
             value="RESOLVE"
-            className="rounded-lg bg-emerald-700 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-emerald-600"
+            className="rounded-lg bg-brand-700 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-brand-600"
           >
             {a.resolve}
           </button>

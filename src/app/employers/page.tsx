@@ -20,7 +20,7 @@ export default async function EmployersPage() {
       <Navbar t={t} />
       <main className="flex-1 bg-stone-50 py-16">
         <div className="mx-auto max-w-5xl px-4">
-          <h1 className="text-3xl font-extrabold text-emerald-950">
+          <h1 className="text-3xl font-extrabold text-brand-950">
             {t.nav.employers}
           </h1>
           <p className="mt-2 text-stone-500">
@@ -28,7 +28,7 @@ export default async function EmployersPage() {
           </p>
 
           {employers.length === 0 ? (
-            <p className="mt-10 rounded-2xl border border-emerald-100 bg-white p-10 text-center text-sm text-stone-400 shadow-sm">
+            <p className="mt-10 rounded-2xl border border-brand-100 bg-white p-10 text-center text-sm text-stone-400 shadow-sm">
               No employers registered yet
             </p>
           ) : (
@@ -36,14 +36,14 @@ export default async function EmployersPage() {
               {employers.map((emp) => (
                 <div
                   key={emp.id}
-                  className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm"
+                  className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                       <Building2 className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate font-bold text-emerald-950">
+                      <p className="truncate font-bold text-brand-950">
                         {emp.name}
                       </p>
                       <p className="text-xs text-stone-500">{emp.type}</p>
@@ -55,7 +55,7 @@ export default async function EmployersPage() {
                       {emp.location}
                     </span>
                     {emp.verified && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-bold text-emerald-700">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2.5 py-0.5 font-bold text-brand-700">
                         <BadgeCheck className="h-3 w-3" />
                         Verified
                       </span>

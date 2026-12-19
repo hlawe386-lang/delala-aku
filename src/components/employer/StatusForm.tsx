@@ -30,7 +30,7 @@ export default function StatusForm({
       <select
         name="status"
         defaultValue={OPTIONS.some((o) => o.value === currentValue) ? currentValue : "APPLIED"}
-        className="rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs font-semibold text-stone-600 outline-none focus:border-emerald-500"
+        className="rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs font-semibold text-stone-600 outline-none focus:border-brand-500"
       >
         {OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>
@@ -42,11 +42,11 @@ export default function StatusForm({
         type="text"
         name="reason"
         placeholder="Reason (optional)"
-        className="w-32 rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs text-stone-600 outline-none focus:border-emerald-500"
+        className="w-32 rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs text-stone-600 outline-none focus:border-brand-500"
       />
       <button
         type="submit"
-        className="rounded-lg bg-emerald-700 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-600"
+        className="rounded-lg bg-brand-700 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-brand-600"
       >
         {updateLabel}
       </button>

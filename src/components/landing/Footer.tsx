@@ -35,37 +35,37 @@ const columns = [
 export default function Footer({ t }: { t: Dict }) {
   const f = t.footer;
   return (
-    <footer id="contact" className="bg-emerald-950 text-emerald-100">
+    <footer id="contact" className="bg-brand-950 text-brand-100">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400 text-xl font-bold text-emerald-950">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400 text-xl font-black text-brand-950 shadow-sm">
                 ደ
               </span>
               <span>
-                <span className="block text-lg font-extrabold text-white">
+                <span className="block text-lg font-black tracking-tight text-white">
                   DELALA
                 </span>
-                <span className="block text-[11px] text-emerald-300">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-300">
                   {f.tagline}
                 </span>
               </span>
             </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-emerald-200/70">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-200/70">
               {f.desc}
             </p>
-            <div className="mt-5 space-y-2 text-sm text-emerald-200/80">
+            <div className="mt-5 space-y-2 text-sm text-brand-200/80">
               <p className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-amber-400" />
+                <MapPin className="h-4 w-4 text-gold-400" />
                 Axum, Tigray, Ethiopia
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-amber-400" />
+                <Phone className="h-4 w-4 text-gold-400" />
                 +251-911-123456
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-amber-400" />
+                <Mail className="h-4 w-4 text-gold-400" />
                 info@delala.et
               </p>
             </div>
@@ -73,21 +73,21 @@ export default function Footer({ t }: { t: Dict }) {
               <a
                 href="mailto:info@delala.et"
                 aria-label="Email"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-emerald-100 transition hover:bg-amber-400 hover:text-emerald-950"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-brand-100 transition hover:bg-gold-400 hover:text-brand-950"
               >
                 <Mail className="h-4 w-4" />
               </a>
               <a
                 href="tel:+251911123456"
                 aria-label="Phone"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-emerald-100 transition hover:bg-amber-400 hover:text-emerald-950"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-brand-100 transition hover:bg-gold-400 hover:text-brand-950"
               >
                 <Phone className="h-4 w-4" />
               </a>
               <a
                 href="https://t.me/delala"
                 aria-label="Telegram"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-emerald-100 transition hover:bg-amber-400 hover:text-emerald-950"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-brand-100 transition hover:bg-gold-400 hover:text-brand-950"
               >
                 <AtSign className="h-4 w-4" />
               </a>
@@ -96,7 +96,7 @@ export default function Footer({ t }: { t: Dict }) {
 
           {columns.map((col) => (
             <div key={col.title}>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-gold-400">
                 {f[col.title]}
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -104,7 +104,7 @@ export default function Footer({ t }: { t: Dict }) {
                   <li key={key}>
                     <Link
                       href={linkHrefs[key] ?? "/"}
-                      className="text-sm text-emerald-200/75 transition hover:text-white"
+                      className="text-sm text-brand-200/75 transition hover:text-white"
                     >
                       {f[key]}
                     </Link>
@@ -115,11 +115,11 @@ export default function Footer({ t }: { t: Dict }) {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-emerald-300/70 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-brand-300/70 sm:flex-row">
           <p>
             © 2026 DELALA — {f.rights}
           </p>
-          <p className="font-medium text-emerald-200/80">{f.together}</p>
+          <p className="font-medium text-brand-200/80">{f.together}</p>
         </div>
       </div>
     </footer>

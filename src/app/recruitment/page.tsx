@@ -31,11 +31,11 @@ import type { ApplicationStatus } from "@/lib/worker-data";
 
 const statusStyle: Record<ApplicationStatus, string> = {
   applied: "bg-stone-100 text-stone-600",
-  active: "bg-emerald-100 text-emerald-700",
+  active: "bg-brand-100 text-brand-700",
   interview: "bg-sky-100 text-sky-700",
-  pending: "bg-amber-100 text-amber-700",
+  pending: "bg-gold-100 text-gold-700",
   shortlisted: "bg-violet-100 text-violet-700",
-  hired: "bg-emerald-600 text-white",
+  hired: "bg-brand-600 text-white",
   rejected: "bg-red-100 text-red-700",
 };
 
@@ -91,12 +91,12 @@ export default async function RecruitmentPage() {
           return (
             <div
               key={key}
-              className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+              className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                 <Icon className="h-4.5 w-4.5" />
               </span>
-              <p className="mt-3 text-2xl font-extrabold text-emerald-950">
+              <p className="mt-3 text-2xl font-extrabold text-brand-950">
                 {statValues[i]}
               </p>
               <p className="text-xs font-medium text-stone-500">{r.stats[key]}</p>
@@ -108,18 +108,18 @@ export default async function RecruitmentPage() {
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           {/* Post a New Job */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">{r.postNewJob}</h2>
+              <h2 className="font-bold text-brand-950">{r.postNewJob}</h2>
             </div>
             <PostJobForm f={t.employerDash.postJobForm} compact employers={employerOptions} />
           </section>
 
           {/* My Jobs table */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">{r.myJobs}</h2>
-              <Link href="/recruitment/post-job" className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-600">
+              <h2 className="font-bold text-brand-950">{r.myJobs}</h2>
+              <Link href="/recruitment/post-job" className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-600">
                 {r.postNewJob}
                 <ChevronRight className="h-3.5 w-3.5" />
               </Link>
@@ -127,7 +127,7 @@ export default async function RecruitmentPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                  <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                     <th className="px-5 py-3">#</th>
                     <th className="px-5 py-3">{r.jobTitle}</th>
                     <th className="px-5 py-3">{t.broker.employer}</th>
@@ -138,9 +138,9 @@ export default async function RecruitmentPage() {
                 </thead>
                 <tbody className="divide-y divide-stone-100">
                   {jobs.map((job, i) => (
-                    <tr key={job.id} className="transition hover:bg-emerald-50/40">
+                    <tr key={job.id} className="transition hover:bg-brand-50/40">
                       <td className="px-5 py-4 text-stone-400">{i + 1}</td>
-                      <td className="px-5 py-4 font-semibold text-emerald-950">
+                      <td className="px-5 py-4 font-semibold text-brand-950">
                         <span className="inline-flex items-center gap-1.5">
                           <MapPin className="h-3.5 w-3.5 text-stone-400" />
                           {job.title}
@@ -158,7 +158,7 @@ export default async function RecruitmentPage() {
                         <span
                           className={`rounded-full px-2.5 py-1 text-xs font-bold ${
                             job.status === "OPEN"
-                              ? "bg-emerald-100 text-emerald-700"
+                              ? "bg-brand-100 text-brand-700"
                               : "bg-stone-100 text-stone-600"
                           }`}
                         >
@@ -183,8 +183,8 @@ export default async function RecruitmentPage() {
         {/* Right rail */}
         <div className="space-y-6">
           {/* Recruitment pipeline */}
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-emerald-950">
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-brand-950">
               {r.recruitmentPipeline}
             </h2>
             <div className="mt-4 space-y-3">
@@ -194,12 +194,12 @@ export default async function RecruitmentPage() {
                     <span className="text-stone-600">
                       {t.employerDash.stages[s.key]}
                     </span>
-                    <span className="text-emerald-700">{s.count}</span>
+                    <span className="text-brand-700">{s.count}</span>
                   </div>
                   <div className="mt-1 h-2 overflow-hidden rounded-full bg-stone-100">
                     <div
                       className={`h-full rounded-full ${
-                        i === stages.length - 1 ? "bg-emerald-600" : "bg-amber-400"
+                        i === stages.length - 1 ? "bg-brand-600" : "bg-gold-400"
                       }`}
                       style={{ width: `${s.pct}%` }}
                     />
@@ -210,10 +210,10 @@ export default async function RecruitmentPage() {
           </section>
 
           {/* Recent applicants */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">{r.recentApplicants}</h2>
-              <Link href="/recruitment/applicants" className="text-xs font-bold text-emerald-700">
+              <h2 className="font-bold text-brand-950">{r.recentApplicants}</h2>
+              <Link href="/recruitment/applicants" className="text-xs font-bold text-brand-700">
                 {r.viewAll}
               </Link>
             </div>
@@ -221,7 +221,7 @@ export default async function RecruitmentPage() {
               {applicants.slice(0, 4).map((a) => (
                 <div key={a.appId} className="flex items-center justify-between px-5 py-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-emerald-950">
+                    <p className="truncate text-sm font-bold text-brand-950">
                       {a.name}
                     </p>
                     <p className="text-xs text-stone-500">
@@ -240,10 +240,10 @@ export default async function RecruitmentPage() {
           </section>
 
           {/* Hiring overview + chart */}
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <h2 className="font-bold text-emerald-950">{r.hiringOverview}</h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
+              <h2 className="font-bold text-brand-950">{r.hiringOverview}</h2>
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-bold text-brand-700">
                 <TrendingUp className="h-3 w-3" />
                 +12%
               </span>
@@ -251,7 +251,7 @@ export default async function RecruitmentPage() {
             <div className="mt-4 grid grid-cols-3 gap-2 text-center">
               {overviewItems.map((o) => (
                 <div key={o.label} className="rounded-xl bg-stone-50 p-2.5">
-                  <p className="text-base font-extrabold text-emerald-800">
+                  <p className="text-base font-extrabold text-brand-800">
                     {o.value}
                   </p>
                   <p className="text-[9px] font-semibold leading-tight text-stone-500">
@@ -264,7 +264,7 @@ export default async function RecruitmentPage() {
               {chartBars.map((h, i) => (
                 <span
                   key={i}
-                  className="flex-1 rounded-t bg-gradient-to-t from-emerald-600 to-amber-400"
+                  className="flex-1 rounded-t bg-gradient-to-t from-brand-600 to-gold-400"
                   style={{ height: `${h}%` }}
                 />
               ))}
@@ -272,22 +272,22 @@ export default async function RecruitmentPage() {
             <div className="mt-3 flex items-center justify-between text-[10px] font-semibold text-stone-400">
               <span>7d ago</span>
               <span>Today</span>
-              <span className="text-amber-600">{r.others} 10%</span>
+              <span className="text-gold-600">{r.others} 10%</span>
             </div>
           </section>
 
           {/* Platform status */}
-          <section className="flex items-center justify-between rounded-2xl border border-emerald-100 bg-white px-5 py-4 shadow-sm">
+          <section className="flex items-center justify-between rounded-2xl border border-brand-100 bg-white px-5 py-4 shadow-sm">
             <div>
               <p className="text-xs font-semibold text-stone-500">
                 {t.verification.platformStatus}
               </p>
-              <p className="flex items-center gap-1.5 text-sm font-bold text-emerald-700">
+              <p className="flex items-center gap-1.5 text-sm font-bold text-brand-700">
                 <Wifi className="h-4 w-4" />
                 {t.verification.online}
               </p>
             </div>
-            <FileText className="h-5 w-5 text-emerald-200" />
+            <FileText className="h-5 w-5 text-brand-200" />
           </section>
         </div>
       </div>

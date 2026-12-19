@@ -21,12 +21,12 @@ import {
 } from "@/lib/queries";
 
 const statusStyle: Record<string, string> = {
-  OPEN: "bg-amber-100 text-amber-700",
+  OPEN: "bg-gold-100 text-gold-700",
   UNDER_REVIEW: "bg-sky-100 text-sky-700",
   WAITING_INFO: "bg-stone-200 text-stone-600",
   ESCALATED: "bg-orange-100 text-orange-700",
-  RESOLVED: "bg-emerald-100 text-emerald-700",
-  CLOSED: "bg-emerald-800 text-white",
+  RESOLVED: "bg-brand-100 text-brand-700",
+  CLOSED: "bg-brand-800 text-white",
   REJECTED: "bg-red-100 text-red-700",
   REFERRED: "bg-violet-100 text-violet-700",
 };
@@ -34,7 +34,7 @@ const statusStyle: Record<string, string> = {
 const priorityStyle: Record<string, string> = {
   LOW: "bg-stone-100 text-stone-600",
   NORMAL: "bg-sky-100 text-sky-700",
-  HIGH: "bg-amber-100 text-amber-700",
+  HIGH: "bg-gold-100 text-gold-700",
   URGENT: "bg-red-100 text-red-700",
 };
 
@@ -112,12 +112,12 @@ export default async function ComplaintsPage() {
         {statCards.map(({ icon: Icon, value, label }) => (
           <div
             key={label}
-            className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
               <Icon className="h-4.5 w-4.5" />
             </span>
-            <p className="mt-3 text-2xl font-extrabold text-emerald-950">
+            <p className="mt-3 text-2xl font-extrabold text-brand-950">
               {value}
             </p>
             <p className="text-xs font-medium text-stone-500">{label}</p>
@@ -127,7 +127,7 @@ export default async function ComplaintsPage() {
 
       {/* Submit form */}
       <section className="mt-6">
-        <h2 className="mb-3 font-bold text-emerald-950">{c.submitComplaint}</h2>
+        <h2 className="mb-3 font-bold text-brand-950">{c.submitComplaint}</h2>
         <ComplaintForm
           c={c}
           jobs={jobs.map((j) => ({ id: j.id, label: `${j.title} — ${j.displayEmployer}` }))}
@@ -139,16 +139,16 @@ export default async function ComplaintsPage() {
       </section>
 
       {/* Complaints table */}
-      <section className="mt-6 rounded-2xl border border-emerald-100 bg-white shadow-sm">
+      <section className="mt-6 rounded-2xl border border-brand-100 bg-white shadow-sm">
         <div className="border-b border-stone-100 px-5 py-4">
-          <h2 className="font-bold text-emerald-950">
+          <h2 className="font-bold text-brand-950">
             {isManager ? c.manageTitle : c.myComplaints}
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[960px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3">{c.caseId}</th>
                 <th className="px-5 py-3">{c.category}</th>
                 <th className="px-5 py-3">{c.complainant}</th>
@@ -163,8 +163,8 @@ export default async function ComplaintsPage() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {complaints.map((x) => (
-                <tr key={x.id} className="transition hover:bg-emerald-50/40">
-                  <td className="px-5 py-4 font-mono text-xs font-bold text-emerald-800">
+                <tr key={x.id} className="transition hover:bg-brand-50/40">
+                  <td className="px-5 py-4 font-mono text-xs font-bold text-brand-800">
                     {x.caseId}
                     {x.appealedAt && (
                       <span className="block text-[9px] font-bold text-violet-600">
@@ -183,7 +183,7 @@ export default async function ComplaintsPage() {
                     )}
                   </td>
                   <td className="px-5 py-4">
-                    <p className="font-semibold text-emerald-950">{x.complainant}</p>
+                    <p className="font-semibold text-brand-950">{x.complainant}</p>
                     <p className="text-[10px] text-stone-400">
                       {x.complainantRole} → {x.respondent}
                     </p>
@@ -203,7 +203,7 @@ export default async function ComplaintsPage() {
                         href={x.evidenceUrl ?? x.evidence ?? "#"}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 inline-block text-[11px] font-bold text-emerald-700 hover:underline"
+                        className="mt-1 inline-block text-[11px] font-bold text-brand-700 hover:underline"
                       >
                         📎 View evidence
                       </a>

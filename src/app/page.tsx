@@ -6,6 +6,7 @@ import TopBar from "@/components/landing/TopBar";
 import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
 import JobBoard from "@/components/landing/JobBoard";
+import HowItWorks from "@/components/landing/HowItWorks";
 import Features from "@/components/landing/Features";
 import CtaBanner from "@/components/landing/CtaBanner";
 import Footer from "@/components/landing/Footer";
@@ -21,7 +22,8 @@ export default async function Home() {
       <Navbar t={t} />
       <main className="flex-1">
         <Hero t={t} />
-        <JobBoard t={t} />
+        <JobBoard t={t} limit={6} />
+        <HowItWorks t={t} />
         <Features t={t} />
         <CtaBanner t={t} />
       </main>

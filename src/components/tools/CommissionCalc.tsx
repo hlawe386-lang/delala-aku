@@ -33,9 +33,9 @@ export default function CommissionCalc({ c }: { c: Dict["commission"] }) {
           onChange={(e) => setRate(Number(e.target.value) || 0)}
         />
       </label>
-      <div className="rounded-xl bg-emerald-50 p-3 text-center">
+      <div className="rounded-xl bg-brand-50 p-3 text-center">
         <p className="text-[10px] font-semibold text-stone-500">{c.calculated}</p>
-        <p className="text-xl font-extrabold text-emerald-800">
+        <p className="text-xl font-extrabold text-brand-800">
           ETB {commission.toLocaleString("en-US")}
         </p>
         <p className="text-[10px] text-stone-400">({rate}%)</p>
@@ -43,13 +43,13 @@ export default function CommissionCalc({ c }: { c: Dict["commission"] }) {
       <div className="grid grid-cols-2 gap-2">
         <button
           type="button"
-          className="rounded-xl border border-emerald-200 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-50"
+          className="rounded-xl border border-brand-200 py-2.5 text-xs font-bold text-brand-700 transition hover:bg-brand-50"
         >
           {c.calculate}
         </button>
         <button
           type="button"
-          className="rounded-xl bg-emerald-700 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-600"
+          className="rounded-xl bg-brand-700 py-2.5 text-xs font-bold text-white transition hover:bg-brand-600"
         >
           {c.confirmPayment}
         </button>

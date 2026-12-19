@@ -47,28 +47,28 @@ export default async function SystemPage() {
     >
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Settings */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-            <Lock className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="flex items-center gap-2 font-bold text-brand-950">
+            <Lock className="h-4 w-4 text-brand-600" />
             {s.settings} / {s.security}
           </h2>
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between border-b border-stone-100 pb-2">
               <dt className="text-stone-500">{s.platform}</dt>
-              <dd className="font-semibold text-emerald-950">DELALA–Axum v1.0</dd>
+              <dd className="font-semibold text-brand-950">DELALA–Axum v1.0</dd>
             </div>
             <div className="flex justify-between border-b border-stone-100 pb-2">
               <dt className="text-stone-500">{s.openJobs}</dt>
-              <dd className="font-semibold text-emerald-950">{d.openJobs}</dd>
+              <dd className="font-semibold text-brand-950">{d.openJobs}</dd>
             </div>
             <div className="pt-2 text-xs text-stone-500">{s.sessionNote}</div>
           </dl>
         </section>
 
         {/* Language */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-            <Globe className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="flex items-center gap-2 font-bold text-brand-950">
+            <Globe className="h-4 w-4 text-brand-600" />
             {s.language}
           </h2>
           <p className="mt-3 text-sm text-stone-600">
@@ -80,9 +80,9 @@ export default async function SystemPage() {
         </section>
 
         {/* Backup */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-            <Database className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="flex items-center gap-2 font-bold text-brand-950">
+            <Database className="h-4 w-4 text-brand-600" />
             {s.backup} / {s.database}
           </h2>
           <p className="mt-3 text-sm text-stone-600">{s.dbNote}</p>
@@ -97,27 +97,27 @@ export default async function SystemPage() {
 
         {/* Security detail */}
         {isOfficer && sec && (
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-              <ShieldAlert className="h-4 w-4 text-emerald-600" />
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h2 className="flex items-center gap-2 font-bold text-brand-950">
+              <ShieldAlert className="h-4 w-4 text-brand-600" />
               {s.security}
             </h2>
             <dl className="mt-3 space-y-2 text-sm">
               <div className="flex justify-between border-b border-stone-100 pb-2">
                 <dt className="text-stone-500">{s.phoneVerifiedUsers}</dt>
-                <dd className="font-semibold text-emerald-950">{sec.phoneVerified}</dd>
+                <dd className="font-semibold text-brand-950">{sec.phoneVerified}</dd>
               </div>
               <div className="flex justify-between border-b border-stone-100 pb-2">
                 <dt className="text-stone-500">{s.lockedAccounts}</dt>
-                <dd className="font-semibold text-emerald-950">{sec.locked}</dd>
+                <dd className="font-semibold text-brand-950">{sec.locked}</dd>
               </div>
               <div className="flex justify-between border-b border-stone-100 pb-2">
                 <dt className="text-stone-500">{s.failedLoginUsers}</dt>
-                <dd className="font-semibold text-emerald-950">{sec.failedLogins}</dd>
+                <dd className="font-semibold text-brand-950">{sec.failedLogins}</dd>
               </div>
               <div className="flex justify-between border-b border-stone-100 pb-2">
                 <dt className="text-stone-500">{s.pendingOtps}</dt>
-                <dd className="font-semibold text-emerald-950">{sec.pendingOtps}</dd>
+                <dd className="font-semibold text-brand-950">{sec.pendingOtps}</dd>
               </div>
             </dl>
             <p className="mt-3 text-xs text-stone-500">{s.lockoutPolicy}</p>
@@ -127,9 +127,9 @@ export default async function SystemPage() {
 
         {/* Branding */}
         {isOfficer && (
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-              <Palette className="h-4 w-4 text-emerald-600" />
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h2 className="flex items-center gap-2 font-bold text-brand-950">
+              <Palette className="h-4 w-4 text-brand-600" />
               {s.branding}
             </h2>
             <BrandingForm s={s} brand={brand} />
@@ -137,9 +137,9 @@ export default async function SystemPage() {
         )}
 
         {/* Activity logs */}
-        <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 font-bold text-emerald-950">
-            <ScrollText className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h2 className="flex items-center gap-2 font-bold text-brand-950">
+            <ScrollText className="h-4 w-4 text-brand-600" />
             {s.activityLogs}
           </h2>
           <div className="mt-3 max-h-64 space-y-1.5 overflow-y-auto">
@@ -156,14 +156,14 @@ export default async function SystemPage() {
       </div>
 
       {/* DB table counts */}
-      <section className="mt-6 rounded-2xl border border-emerald-100 bg-white shadow-sm">
+      <section className="mt-6 rounded-2xl border border-brand-100 bg-white shadow-sm">
         <div className="border-b border-stone-100 px-5 py-4">
-          <h2 className="font-bold text-emerald-950">{s.database}</h2>
+          <h2 className="font-bold text-brand-950">{s.database}</h2>
         </div>
         <div className="grid grid-cols-2 gap-3 p-5 sm:grid-cols-3 lg:grid-cols-4">
           {tableEntries.map(([name, count]) => (
             <div key={name} className="rounded-xl border border-stone-100 p-3">
-              <p className="text-lg font-extrabold text-emerald-950">{count}</p>
+              <p className="text-lg font-extrabold text-brand-950">{count}</p>
               <p className="text-xs font-medium capitalize text-stone-500">{name}</p>
             </div>
           ))}

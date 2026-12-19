@@ -28,10 +28,10 @@ export default async function Page() {
       {pending.length === 0 ? (
         <EmptyState title={v.pendingReviews} message="All caught up — no pending reviews." />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-brand-100 bg-white shadow-sm">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3.5">#</th>
                 <th className="px-5 py-3.5">Ref</th>
                 <th className="px-5 py-3.5">{v.name}</th>
@@ -44,14 +44,14 @@ export default async function Page() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {pending.map((item, i) => (
-                <tr key={item.id} className="transition hover:bg-emerald-50/40">
+                <tr key={item.id} className="transition hover:bg-brand-50/40">
                   <td className="px-5 py-4 text-stone-400">{i + 1}</td>
                   <td className="px-5 py-4">
-                    <span className="font-mono text-xs font-bold text-emerald-800">
+                    <span className="font-mono text-xs font-bold text-brand-800">
                       {item.refNumber ?? "—"}
                     </span>
                     {item.status === "UNDER_REVIEW" && (
-                      <span className="ml-1 rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
+                      <span className="ml-1 rounded-full bg-gold-100 px-1.5 py-0.5 text-[9px] font-bold text-gold-700">
                         {v.underReview}
                       </span>
                     )}
@@ -65,10 +65,10 @@ export default async function Page() {
                     <div className="flex items-center gap-2.5">
                       {item.photoUrl && (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={item.photoUrl} alt="" className="h-8 w-8 rounded-full object-cover ring-1 ring-emerald-100" />
+                        <img src={item.photoUrl} alt="" className="h-8 w-8 rounded-full object-cover ring-1 ring-brand-100" />
                       )}
                       <div>
-                        <p className="font-semibold text-emerald-950">
+                        <p className="font-semibold text-brand-950">
                           {item.company ?? item.name}
                         </p>
                         {item.company && (
@@ -95,7 +95,7 @@ export default async function Page() {
                             href={d}
                             target="_blank"
                             rel="noreferrer"
-                            className="font-semibold text-emerald-700 underline"
+                            className="font-semibold text-brand-700 underline"
                           >
                             {d.split("/").pop()}
                           </a>

@@ -34,10 +34,10 @@ export default function LanguageToggle({
           onClick={() => change(l.code)}
           className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
             lang === l.code
-              ? "bg-amber-400 text-emerald-950"
+              ? "bg-gold-400 text-brand-950"
               : onDark
-                ? "text-emerald-50/80 hover:text-white"
-                : "text-stone-500 hover:text-emerald-800"
+                ? "text-brand-50/80 hover:text-white"
+                : "text-stone-500 hover:text-brand-800"
           }`}
         >
           {l.native}

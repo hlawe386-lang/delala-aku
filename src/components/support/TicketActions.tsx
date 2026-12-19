@@ -6,7 +6,7 @@ import type { Dict } from "@/lib/i18n";
 
 const initial: ActionResult = { ok: true };
 const sel =
-  "rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs font-semibold text-stone-600 outline-none focus:border-emerald-500";
+  "rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs font-semibold text-stone-600 outline-none focus:border-brand-500";
 
 export default function TicketActions({
   ticketId,
@@ -52,11 +52,11 @@ export default function TicketActions({
         <input
           name="response"
           placeholder={s.responseLabel}
-          className="w-32 rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-emerald-500"
+          className="w-32 rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-brand-500"
         />
         <button
           type="submit"
-          className="rounded-lg bg-emerald-700 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-600"
+          className="rounded-lg bg-brand-700 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-brand-600"
         >
           {s.update}
         </button>

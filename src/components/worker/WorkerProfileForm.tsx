@@ -137,11 +137,11 @@ export default function WorkerProfileForm({
 
       <label className="block sm:col-span-2">
         <span className={lbl}>{f.photo} (image, max 5MB)</span>
-        <input name="photo" type="file" accept="image/png,image/jpeg,image/webp" className="w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-emerald-700" />
+        <input name="photo" type="file" accept="image/png,image/jpeg,image/webp" className="w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-brand-700" />
       </label>
       <label className="block sm:col-span-2">
         <span className={lbl}>{f.cv} (PDF/image, max 5MB)</span>
-        <input name="cv" type="file" accept="image/*,application/pdf" className="w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-emerald-700" />
+        <input name="cv" type="file" accept="image/*,application/pdf" className="w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-brand-700" />
       </label>
 
       {state.error && (
@@ -150,7 +150,7 @@ export default function WorkerProfileForm({
         </p>
       )}
       {state.ok && !state.error && (
-        <p className="sm:col-span-2 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700">
+        <p className="sm:col-span-2 rounded-lg bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700">
           Profile updated
         </p>
       )}
@@ -159,7 +159,7 @@ export default function WorkerProfileForm({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-xl bg-emerald-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60"
+          className="rounded-xl bg-brand-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 disabled:opacity-60"
         >
           {pending ? "..." : "Save Profile"}
         </button>

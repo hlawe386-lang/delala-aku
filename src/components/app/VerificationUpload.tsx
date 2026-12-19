@@ -26,7 +26,7 @@ export default function VerificationUpload({
                 href={d}
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs font-semibold text-emerald-700 underline"
+                className="text-xs font-semibold text-brand-700 underline"
               >
                 {labels.view}: {d.split("/").pop()}
               </a>
@@ -42,7 +42,7 @@ export default function VerificationUpload({
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600 disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600 disabled:opacity-60"
         >
           <FileUp className="h-4 w-4" />
           {pending ? "..." : labels.submit}

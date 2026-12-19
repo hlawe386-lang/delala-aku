@@ -32,11 +32,11 @@ import type { ApplicationStatus } from "@/lib/worker-data";
 
 const statusStyle: Record<ApplicationStatus, string> = {
   applied: "bg-stone-100 text-stone-600",
-  active: "bg-emerald-100 text-emerald-700",
+  active: "bg-brand-100 text-brand-700",
   interview: "bg-sky-100 text-sky-700",
-  pending: "bg-amber-100 text-amber-700",
+  pending: "bg-gold-100 text-gold-700",
   shortlisted: "bg-violet-100 text-violet-700",
-  hired: "bg-emerald-600 text-white",
+  hired: "bg-brand-600 text-white",
   rejected: "bg-red-100 text-red-700",
 };
 
@@ -83,20 +83,20 @@ export default async function EmployerDashboard() {
         {statCards.map(({ icon: Icon, value, key, trend }) => (
           <div
             key={key}
-            className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm"
           >
             <div className="flex items-center justify-between">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                 <Icon className="h-4.5 w-4.5" />
               </span>
               {trend && (
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">
                   <ArrowUpRight className="h-3 w-3" />
                   {trend}
                 </span>
               )}
             </div>
-            <p className="mt-3 text-2xl font-extrabold text-emerald-950">
+            <p className="mt-3 text-2xl font-extrabold text-brand-950">
               {value}
             </p>
             <p className="text-xs font-medium text-stone-500">
@@ -109,9 +109,9 @@ export default async function EmployerDashboard() {
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.7fr_1fr]">
         <div className="space-y-6">
           {/* Post a New Job */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">{f.heading}</h2>
+              <h2 className="font-bold text-brand-950">{f.heading}</h2>
               <p className="text-xs text-stone-500">
                 {t.hero.subtitle.split(".")[0]}.
               </p>
@@ -120,14 +120,14 @@ export default async function EmployerDashboard() {
           </section>
 
           {/* Recent Applications */}
-          <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">
+              <h2 className="font-bold text-brand-950">
                 {e.recentApplications}
               </h2>
               <Link
                 href="/employer/applicants"
-                className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-600"
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-600"
               >
                 {e.viewAll}
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -136,7 +136,7 @@ export default async function EmployerDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                  <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                     <th className="px-5 py-3">#</th>
                     <th className="px-5 py-3">{f.jobTitle}</th>
                     <th className="px-5 py-3">{e.applicant}</th>
@@ -149,10 +149,10 @@ export default async function EmployerDashboard() {
                   {applicants.map((a) => (
                     <tr
                       key={a.id}
-                      className="transition hover:bg-emerald-50/40"
+                      className="transition hover:bg-brand-50/40"
                     >
                       <td className="px-5 py-4 text-stone-400">{a.id}</td>
-                      <td className="px-5 py-4 font-semibold text-emerald-950">
+                      <td className="px-5 py-4 font-semibold text-brand-950">
                         {a.jobTitle}
                       </td>
                       <td className="px-5 py-4">
@@ -190,15 +190,15 @@ export default async function EmployerDashboard() {
 
         {/* Right rail */}
         <div className="space-y-6">
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-emerald-950">{e.companyActions}</h2>
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-brand-950">{e.companyActions}</h2>
             <div className="mt-4 grid grid-cols-4 gap-1 rounded-xl bg-stone-100 p-1 text-center text-[10px] font-bold">
               {[e.tabs.candidates, e.tabs.jobs, e.tabs.contracts, e.tabs.payments].map(
                 (tab, i) => (
                   <span
                     key={tab}
                     className={`rounded-lg py-1.5 ${
-                      i === 0 ? "bg-white text-emerald-800 shadow-sm" : "text-stone-500"
+                      i === 0 ? "bg-white text-brand-800 shadow-sm" : "text-stone-500"
                     }`}
                   >
                     {tab}
@@ -217,7 +217,7 @@ export default async function EmployerDashboard() {
               {[e.search, e.manage, e.view, e.track].map((label) => (
                 <button
                   key={label}
-                  className="rounded-lg border border-stone-200 py-1.5 text-[10px] font-bold text-stone-600 transition hover:border-emerald-300 hover:text-emerald-700"
+                  className="rounded-lg border border-stone-200 py-1.5 text-[10px] font-bold text-stone-600 transition hover:border-brand-300 hover:text-brand-700"
                 >
                   {label}
                 </button>
@@ -227,10 +227,10 @@ export default async function EmployerDashboard() {
             {/* Hiring progress funnel */}
             <div className="mt-5">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-emerald-950">
+                <h3 className="text-xs font-bold text-brand-950">
                   {e.hiringProgress}
                 </h3>
-                <span className="text-[10px] font-semibold text-emerald-600">
+                <span className="text-[10px] font-semibold text-brand-600">
                   75%
                 </span>
               </div>
@@ -241,14 +241,14 @@ export default async function EmployerDashboard() {
                       <span className="text-stone-600">
                         {e.stages[s.key]}
                       </span>
-                      <span className="text-emerald-700">{s.count}</span>
+                      <span className="text-brand-700">{s.count}</span>
                     </div>
                     <div className="mt-1 h-2 overflow-hidden rounded-full bg-stone-100">
                       <div
                         className={`h-full rounded-full ${
                           i === hiringStages.length - 1
-                            ? "bg-emerald-600"
-                            : "bg-amber-400"
+                            ? "bg-brand-600"
+                            : "bg-gold-400"
                         }`}
                         style={{ width: `${s.pct}%` }}
                       />
@@ -259,12 +259,12 @@ export default async function EmployerDashboard() {
             </div>
 
             <div className="mt-5 flex items-center justify-between">
-              <h3 className="text-xs font-bold text-emerald-950">
+              <h3 className="text-xs font-bold text-brand-950">
                 {e.notifications}
               </h3>
               <Link
                 href="/employer/notifications"
-                className="text-[11px] font-bold text-emerald-700"
+                className="text-[11px] font-bold text-brand-700"
               >
                 {e.viewAll}
               </Link>
@@ -277,7 +277,7 @@ export default async function EmployerDashboard() {
                     key={item.id}
                     className="flex items-start gap-2.5 rounded-lg bg-stone-50 p-2.5"
                   >
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
@@ -298,9 +298,9 @@ export default async function EmployerDashboard() {
           </section>
 
           {/* Quick actions */}
-          <section className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-700 to-emerald-900 p-5 text-white shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-700 to-brand-900 p-5 text-white shadow-sm">
             <h3 className="font-bold">{e.hireWorkers}</h3>
-            <p className="mt-1 text-xs text-emerald-100/80">
+            <p className="mt-1 text-xs text-brand-100/80">
               {t.cta.subheading}
             </p>
             <div className="mt-4 grid grid-cols-3 gap-2 text-center">
@@ -313,14 +313,14 @@ export default async function EmployerDashboard() {
                   key={label}
                   className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 py-3 text-[10px] font-bold"
                 >
-                  <Icon className="h-4 w-4 text-amber-300" />
+                  <Icon className="h-4 w-4 text-gold-300" />
                   {label}
                 </span>
               ))}
             </div>
             <Link
               href="/employer/post-job"
-              className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 py-2.5 text-sm font-bold text-emerald-950 transition hover:bg-amber-300"
+              className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-gold-400 py-2.5 text-sm font-bold text-brand-950 transition hover:bg-gold-300"
             >
               {e.postJob}
               <ChevronRight className="h-4 w-4" />

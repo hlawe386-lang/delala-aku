@@ -46,14 +46,14 @@ export default async function WorkerJobsPage({
     >
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
         {/* Filters */}
-        <aside className="h-fit rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h3 className="text-sm font-bold text-emerald-950">{w.searchJobs}</h3>
+        <aside className="h-fit rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h3 className="text-sm font-bold text-brand-950">{w.searchJobs}</h3>
           <form method="get" action="/worker/jobs" className="mt-4 space-y-4">
             <label className="block">
               <span className="mb-1 block text-xs font-semibold text-stone-500">
                 {w.jobCategory}
               </span>
-              <select name="category" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={category}>
+              <select name="category" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={category}>
                 <option value="">{w.allCategories}</option>
                 <option>Construction</option>
                 <option>Hospitality</option>
@@ -66,14 +66,14 @@ export default async function WorkerJobsPage({
               <span className="mb-1 block text-xs font-semibold text-stone-500">
                 {w.location}
               </span>
-              <select name="location" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-emerald-500" defaultValue={location}>
+              <select name="location" className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-500" defaultValue={location}>
                 <option value="">All</option>
                 <option>Axum</option>
                 <option>Mekelle</option>
                 <option>Adigrat</option>
               </select>
             </label>
-            <button className="w-full rounded-lg bg-emerald-700 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600">
+            <button className="w-full rounded-lg bg-brand-700 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600">
               {w.search}
             </button>
           </form>
@@ -87,17 +87,17 @@ export default async function WorkerJobsPage({
           {jobs.map((job) => (
             <div
               key={job.id}
-              className="flex flex-col gap-3 rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm transition hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm transition hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-bold text-emerald-950">{job.title}</h3>
+                  <h3 className="font-bold text-brand-950">{job.title}</h3>
                   {job.jobNumber && (
                     <span className="rounded-full bg-stone-100 px-2 py-0.5 font-mono text-[10px] font-bold text-stone-500">
                       {job.jobNumber}
                     </span>
                   )}
-                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                  <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[10px] font-bold text-brand-700">
                     {job.category ?? job.profession ?? "General"}
                   </span>
                 </div>
@@ -107,17 +107,17 @@ export default async function WorkerJobsPage({
                     <MapPin className="h-3.5 w-3.5" />
                     {job.location ?? "Axum"}
                   </span>
-                  <span className="font-bold text-emerald-700">{job.displaySalary}</span>
+                  <span className="font-bold text-brand-700">{job.displaySalary}</span>
                   <span>{job.displayDate}</span>
                 </div>
               </div>
               {appliedIds.has(job.id) ? (
-                <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-emerald-100 px-6 py-2.5 text-sm font-bold text-emerald-700">
+                <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-brand-100 px-6 py-2.5 text-sm font-bold text-brand-700">
                   {w.statuses.applied}
                 </span>
               ) : (
                 <form action={applyToJob.bind(null, job.id)}>
-                  <button className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-amber-400 px-6 py-2.5 text-sm font-bold text-emerald-950 transition hover:bg-amber-300">
+                  <button className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-gold-400 px-6 py-2.5 text-sm font-bold text-brand-950 transition hover:bg-gold-300">
                     <Send className="h-3.5 w-3.5" />
                     {w.apply}
                   </button>

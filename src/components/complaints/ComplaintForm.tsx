@@ -28,7 +28,7 @@ export default function ComplaintForm({
   const [state, formAction, pending] = useActionState(submitComplaint, initial);
 
   return (
-    <form action={formAction} className="grid gap-4 rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-3">
+    <form action={formAction} className="grid gap-4 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-3">
       <label className="block">
         <span className="mb-1 block text-xs font-semibold text-stone-500">
           {c.category} *
@@ -114,7 +114,7 @@ export default function ComplaintForm({
           name="evidenceFile"
           type="file"
           accept="image/png,image/jpeg,image/webp,application/pdf"
-          className="w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-emerald-700"
+          className="w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-brand-700"
         />
       </label>
 
@@ -124,7 +124,7 @@ export default function ComplaintForm({
         </p>
       )}
       {state.ok && !state.error && (
-        <p className="sm:col-span-2 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 lg:col-span-3">
+        <p className="sm:col-span-2 rounded-lg bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700 lg:col-span-3">
           Complaint submitted
         </p>
       )}
@@ -133,7 +133,7 @@ export default function ComplaintForm({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-xl bg-emerald-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60"
+          className="rounded-xl bg-brand-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 disabled:opacity-60"
         >
           {pending ? "..." : c.submit}
         </button>

@@ -38,8 +38,8 @@ function parseDate(v: string | undefined): Date | undefined {
 }
 
 const statusStyle: Record<string, string> = {
-  PAID: "bg-emerald-100 text-emerald-700",
-  PENDING: "bg-amber-100 text-amber-700",
+  PAID: "bg-brand-100 text-brand-700",
+  PENDING: "bg-gold-100 text-gold-700",
   DUE: "bg-sky-100 text-sky-700",
   PARTIAL: "bg-violet-100 text-violet-700",
   DISPUTED: "bg-red-100 text-red-700",
@@ -107,7 +107,7 @@ export default async function CommissionsPage({
       userRole={t.recruitment.role}
     >
       {sp.paid === "1" && (
-        <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
+        <div className="mb-4 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-700">
           Payment confirmed — commission marked as paid.
         </div>
       )}
@@ -121,12 +121,12 @@ export default async function CommissionsPage({
         {statCards.map(({ icon: Icon, value, key }) => (
           <div
             key={key}
-            className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
               <Icon className="h-4.5 w-4.5" />
             </span>
-            <p className="mt-3 text-lg font-extrabold text-emerald-950">
+            <p className="mt-3 text-lg font-extrabold text-brand-950">
               {value}
             </p>
             <p className="text-[10px] font-medium leading-tight text-stone-500">
@@ -134,11 +134,11 @@ export default async function CommissionsPage({
             </p>
           </div>
         ))}
-        <div className="flex items-center justify-center rounded-2xl bg-emerald-700 p-4 text-white shadow-sm">
+        <div className="flex items-center justify-center rounded-2xl bg-brand-700 p-4 text-white shadow-sm">
           <div className="text-center">
-            <Percent className="mx-auto h-5 w-5 text-amber-300" />
+            <Percent className="mx-auto h-5 w-5 text-gold-300" />
             <p className="mt-1 text-2xl font-extrabold">10%</p>
-            <p className="text-[10px] font-medium text-emerald-100">
+            <p className="text-[10px] font-medium text-brand-100">
               {c.commissionRate}
             </p>
           </div>
@@ -148,12 +148,12 @@ export default async function CommissionsPage({
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           {/* Commission summary */}
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <h2 className="font-bold text-emerald-950">
+              <h2 className="font-bold text-brand-950">
                 {c.commissionSummary}
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-bold text-brand-700">
                 <TrendingUp className="h-3 w-3" />
                 {etb(stats.totalCommission)}
               </span>
@@ -161,11 +161,11 @@ export default async function CommissionsPage({
             <div className="mt-4 flex h-28 items-end gap-2">
               {weekly.map((v, i) => (
                 <div key={i} className="flex flex-1 flex-col items-center gap-1">
-                  <span className="text-[9px] font-bold text-emerald-700">
+                  <span className="text-[9px] font-bold text-brand-700">
                     {v > 0 ? etb(v) : ""}
                   </span>
                   <span
-                    className="w-full rounded-t bg-gradient-to-t from-emerald-600 to-amber-400"
+                    className="w-full rounded-t bg-gradient-to-t from-brand-600 to-gold-400"
                     style={{ height: `${Math.max(4, (v / maxWeek) * 100)}%` }}
                   />
                 </div>
@@ -178,14 +178,14 @@ export default async function CommissionsPage({
           </section>
 
           {/* Recent referrals & commission */}
-          <section className="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">
+              <h2 className="font-bold text-brand-950">
                 {c.recentReferrals}
               </h2>
               <Link
                 href="/broker/referrals"
-                className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700"
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand-700"
               >
                 {c.viewAll}
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -194,7 +194,7 @@ export default async function CommissionsPage({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                  <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                     <th className="px-5 py-3">#</th>
                     <th className="px-5 py-3">{c.jobTitle}</th>
                     <th className="px-5 py-3">{c.worker}</th>
@@ -212,16 +212,16 @@ export default async function CommissionsPage({
                     </tr>
                   )}
                   {referrals.map((row) => (
-                    <tr key={row.refId} className="transition hover:bg-emerald-50/40">
+                    <tr key={row.refId} className="transition hover:bg-brand-50/40">
                       <td className="px-5 py-4 text-stone-400">{row.id}</td>
-                      <td className="px-5 py-4 font-semibold text-emerald-950">
+                      <td className="px-5 py-4 font-semibold text-brand-950">
                         {row.jobTitle}
                       </td>
                       <td className="px-5 py-4 text-stone-600">{row.worker}</td>
                       <td className="px-5 py-4 text-stone-600">
                         {row.employer}
                       </td>
-                      <td className="px-5 py-4 font-bold text-emerald-800">
+                      <td className="px-5 py-4 font-bold text-brand-800">
                         {etb(row.commission)}
                       </td>
                       <td className="px-5 py-4 text-right">
@@ -229,8 +229,8 @@ export default async function CommissionsPage({
                           <span
                             className={`rounded-full px-2.5 py-1 text-xs font-bold ${
                               row.paid
-                                ? "bg-emerald-100 text-emerald-700"
-                                : "bg-amber-100 text-amber-700"
+                                ? "bg-brand-100 text-brand-700"
+                                : "bg-gold-100 text-gold-700"
                             }`}
                           >
                             {row.paid ? c.paid : c.pending}
@@ -240,7 +240,7 @@ export default async function CommissionsPage({
                           )}
                           {isOfficer && !row.paid && (
                             <details className="relative">
-                              <summary className="cursor-pointer list-none rounded-lg bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-emerald-600">
+                              <summary className="cursor-pointer list-none rounded-lg bg-brand-700 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-brand-600">
                                 {c.confirmPayment}
                               </summary>
                               <form
@@ -258,7 +258,7 @@ export default async function CommissionsPage({
                                 <input name="payerName" placeholder={c.payer} className="w-full rounded-lg border border-stone-200 px-2 py-1.5 text-xs" />
                                 <input name="amount" type="number" step="0.01" placeholder={`Amount (ETB, ≤ ${row.commission})`} className="w-full rounded-lg border border-stone-200 px-2 py-1.5 text-xs" />
                                 <input name="evidence" type="file" accept="image/*,application/pdf" className="w-full text-[10px] text-stone-500" />
-                                <button className="w-full rounded-lg bg-emerald-700 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-600">
+                                <button className="w-full rounded-lg bg-brand-700 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-brand-600">
                                   {c.confirmPayment}
                                 </button>
                               </form>
@@ -277,24 +277,24 @@ export default async function CommissionsPage({
         {/* Right rail */}
         <div className="space-y-6">
           {/* Commission calculator */}
-          <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <h2 className="font-bold text-emerald-950">
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h2 className="font-bold text-brand-950">
               {c.commissionManagement}
             </h2>
             <CommissionCalc c={c} />
           </section>
 
           {/* Payment history */}
-          <section className="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
+          <section className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm">
             <div className="border-b border-stone-100 px-5 py-4">
-              <h2 className="font-bold text-emerald-950">
+              <h2 className="font-bold text-brand-950">
                 {c.paymentHistory}
               </h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                  <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                     <th className="px-5 py-3">{c.paymentCode}</th>
                     <th className="px-5 py-3">{c.date}</th>
                     <th className="px-5 py-3">{c.description}</th>
@@ -312,19 +312,19 @@ export default async function CommissionsPage({
                     </tr>
                   )}
                   {payments.map((p) => (
-                    <tr key={p.paymentId} className="transition hover:bg-emerald-50/40">
-                      <td className="px-5 py-3.5 font-mono text-xs font-bold text-emerald-800">{p.code}</td>
+                    <tr key={p.paymentId} className="transition hover:bg-brand-50/40">
+                      <td className="px-5 py-3.5 font-mono text-xs font-bold text-brand-800">{p.code}</td>
                       <td className="px-5 py-3.5 text-stone-600">{p.date}</td>
                       <td className="px-5 py-3.5 font-medium text-stone-700">
                         {p.description}
                         {p.evidenceUrl && (
-                          <a href={p.evidenceUrl} target="_blank" rel="noreferrer" className="ml-2 text-[10px] font-bold text-emerald-700 underline">
+                          <a href={p.evidenceUrl} target="_blank" rel="noreferrer" className="ml-2 text-[10px] font-bold text-brand-700 underline">
                             {c.evidence}
                           </a>
                         )}
                       </td>
                       <td className="px-5 py-3.5 text-stone-500">{p.kind}</td>
-                      <td className="px-5 py-3.5 font-bold text-emerald-800">
+                      <td className="px-5 py-3.5 font-bold text-brand-800">
                         {p.amount}
                       </td>
                       <td className="px-5 py-3.5 text-right">
@@ -342,20 +342,20 @@ export default async function CommissionsPage({
               {weekly.map((v, i) => (
                 <span
                   key={i}
-                  className="flex-1 rounded-t bg-gradient-to-t from-emerald-600 to-amber-400"
+                  className="flex-1 rounded-t bg-gradient-to-t from-brand-600 to-gold-400"
                   style={{ height: `${Math.max(6, (v / maxWeek) * 100)}%` }}
                 />
               ))}
             </div>
           </section>
 
-          <section className="flex items-center justify-between rounded-2xl border border-emerald-100 bg-white px-5 py-4 shadow-sm">
+          <section className="flex items-center justify-between rounded-2xl border border-brand-100 bg-white px-5 py-4 shadow-sm">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                 <UserCheck className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-bold text-emerald-950">
+                <p className="text-sm font-bold text-brand-950">
                   {t.broker.myReferrals}
                 </p>
                 <p className="text-xs text-stone-500">{c.subtitle}</p>
@@ -366,9 +366,9 @@ export default async function CommissionsPage({
       </div>
 
       {/* Transaction ledger */}
-      <section className="mt-6 overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
+      <section className="mt-6 overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 px-5 py-4">
-          <h2 className="font-bold text-emerald-950">{c.ledger}</h2>
+          <h2 className="font-bold text-brand-950">{c.ledger}</h2>
           <div className="flex flex-wrap gap-2">
             {isBroker && (
               <Link href="/commissions/statement" className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-500">
@@ -377,7 +377,7 @@ export default async function CommissionsPage({
             )}
             <a
               href={`/commissions/export?${new URLSearchParams({ ...(fBroker ? { broker: fBroker } : {}), ...(fStatus ? { status: fStatus } : {}), ...(fKind ? { kind: fKind } : {}), ...(str("from") ? { from: str("from")! } : {}), ...(str("to") ? { to: str("to")! } : {}) }).toString()}`}
-              className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-600"
+              className="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-600"
             >
               {c.exportCsv}
             </a>
@@ -386,7 +386,7 @@ export default async function CommissionsPage({
 
         {/* Filters */}
         <form method="get" action="/commissions" className="flex flex-wrap items-end gap-3 border-b border-stone-100 bg-stone-50/60 px-5 py-4">
-          <p className="w-full text-xs font-bold uppercase tracking-wide text-emerald-800">{c.filters}</p>
+          <p className="w-full text-xs font-bold uppercase tracking-wide text-brand-800">{c.filters}</p>
           {isOfficer && (
             <label className="block">
               <span className="mb-1 block text-[11px] font-semibold text-stone-500">{c.broker}</span>
@@ -420,14 +420,14 @@ export default async function CommissionsPage({
               <option value="ADJUSTMENT">{c.adjustmentKind}</option>
             </select>
           </label>
-          <button type="submit" className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-600">{c.apply}</button>
+          <button type="submit" className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-bold text-white hover:bg-brand-600">{c.apply}</button>
           <Link href="/commissions" className="rounded-lg border border-stone-200 px-4 py-2 text-sm font-bold text-stone-600 hover:bg-white">{c.reset}</Link>
         </form>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[960px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3">{c.paymentCode}</th>
                 <th className="px-5 py-3">{c.date}</th>
                 {isOfficer && <th className="px-5 py-3">{c.broker}</th>}
@@ -445,20 +445,20 @@ export default async function CommissionsPage({
                 <tr><td colSpan={isOfficer ? 11 : 9} className="px-5 py-8 text-center text-sm text-stone-400">—</td></tr>
               )}
               {ledger.map((p) => (
-                <tr key={p.id} className="transition hover:bg-emerald-50/40">
-                  <td className="px-5 py-3.5 font-mono text-xs font-bold text-emerald-800">{p.code}</td>
+                <tr key={p.id} className="transition hover:bg-brand-50/40">
+                  <td className="px-5 py-3.5 font-mono text-xs font-bold text-brand-800">{p.code}</td>
                   <td className="px-5 py-3.5 text-stone-600">{p.date}</td>
                   {isOfficer && <td className="px-5 py-3.5 text-stone-600">{p.broker}</td>}
                   <td className="px-5 py-3.5 font-medium text-stone-700">
                     {p.description}
                     {p.evidenceUrl && (
-                      <a href={p.evidenceUrl} target="_blank" rel="noreferrer" className="ml-2 text-[10px] font-bold text-emerald-700 underline">{c.evidence}</a>
+                      <a href={p.evidenceUrl} target="_blank" rel="noreferrer" className="ml-2 text-[10px] font-bold text-brand-700 underline">{c.evidence}</a>
                     )}
                   </td>
                   <td className="px-5 py-3.5 text-stone-500">{p.kind}</td>
                   <td className="px-5 py-3.5 text-stone-500">{p.method}</td>
                   <td className="px-5 py-3.5 font-mono text-xs text-stone-500">{p.txnRef}</td>
-                  <td className={`px-5 py-3.5 font-bold ${p.amount < 0 ? "text-red-600" : "text-emerald-800"}`}>
+                  <td className={`px-5 py-3.5 font-bold ${p.amount < 0 ? "text-red-600" : "text-brand-800"}`}>
                     {etb(p.amount)}
                   </td>
                   <td className="px-5 py-3.5 text-right">
@@ -485,8 +485,8 @@ export default async function CommissionsPage({
 
       {/* Officer adjustment / refund */}
       {isOfficer && (
-        <section className="mt-6 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
-          <h2 className="font-bold text-emerald-950">{c.adjust}</h2>
+        <section className="mt-6 rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
+          <h2 className="font-bold text-brand-950">{c.adjust}</h2>
           <p className="mt-1 text-xs text-stone-500">{c.adjustDesc}</p>
           <div className="mt-4">
             <AdjustmentForm brokers={brokerOptions} c={c} />

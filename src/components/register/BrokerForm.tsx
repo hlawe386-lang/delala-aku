@@ -15,7 +15,7 @@ export default function BrokerForm({ t }: { t: Dict }) {
   const [state, formAction, pending] = useActionState(registerBroker, initial);
 
   return (
-    <form action={formAction} className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8">
+    <form action={formAction} className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={r.fullName} required>
           <input name="fullName" required className={inputCls} placeholder="e.g. Fitsum Tesfay" />
@@ -64,7 +64,7 @@ export default function BrokerForm({ t }: { t: Dict }) {
         </button>
         <p className="text-xs text-stone-400">
           {r.haveAccount}{" "}
-          <Link href="/login" className="font-semibold text-emerald-700">
+          <Link href="/login" className="font-semibold text-brand-700">
             {r.login}
           </Link>
         </p>

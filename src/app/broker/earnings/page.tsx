@@ -12,11 +12,11 @@ import {
 } from "@/lib/queries";
 
 const statusStyle: Record<string, string> = {
-  paid: "bg-emerald-800 text-white",
-  placed: "bg-emerald-100 text-emerald-700",
-  hired: "bg-emerald-600 text-white",
+  paid: "bg-brand-800 text-white",
+  placed: "bg-brand-100 text-brand-700",
+  hired: "bg-brand-600 text-white",
   inprocess: "bg-sky-100 text-sky-700",
-  pending: "bg-amber-100 text-amber-700",
+  pending: "bg-gold-100 text-gold-700",
 };
 
 export default async function Page() {
@@ -49,10 +49,10 @@ export default async function Page() {
         {cards.map((c) => (
           <div
             key={c.label}
-            className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm"
+            className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm"
           >
             <p className="text-xs font-semibold text-stone-500">{c.label}</p>
-            <p className="mt-2 text-2xl font-extrabold text-emerald-950">
+            <p className="mt-2 text-2xl font-extrabold text-brand-950">
               {c.value}
             </p>
           </div>
@@ -64,10 +64,10 @@ export default async function Page() {
           <EmptyState title={b.earnings} message={b.noReferrals} />
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-100 bg-white shadow-sm">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3">#</th>
                 <th className="px-5 py-3">{b.workerName}</th>
                 <th className="px-5 py-3">{b.jobTitle}</th>
@@ -78,14 +78,14 @@ export default async function Page() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {referrals.map((r, i) => (
-                <tr key={r.id} className="transition hover:bg-emerald-50/40">
+                <tr key={r.id} className="transition hover:bg-brand-50/40">
                   <td className="px-5 py-4 text-stone-400">{i + 1}</td>
-                  <td className="px-5 py-4 font-semibold text-emerald-950">
+                  <td className="px-5 py-4 font-semibold text-brand-950">
                     {r.worker}
                   </td>
                   <td className="px-5 py-4 text-stone-600">{r.jobTitle}</td>
                   <td className="px-5 py-4 text-stone-600">{r.employer}</td>
-                  <td className="px-5 py-4 text-right font-bold text-emerald-800">
+                  <td className="px-5 py-4 text-right font-bold text-brand-800">
                     ETB {r.commission.toLocaleString("en-US")}
                   </td>
                   <td className="px-5 py-4 text-right">

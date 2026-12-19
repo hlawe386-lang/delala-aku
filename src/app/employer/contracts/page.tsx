@@ -12,8 +12,8 @@ import { signContract } from "@/app/actions";
 
 const statusStyle: Record<string, string> = {
   ISSUED: "bg-sky-100 text-sky-700",
-  SIGNED: "bg-emerald-600 text-white",
-  ACTIVE: "bg-emerald-100 text-emerald-700",
+  SIGNED: "bg-brand-600 text-white",
+  ACTIVE: "bg-brand-100 text-brand-700",
   DRAFT: "bg-stone-100 text-stone-600",
   CANCELLED: "bg-red-100 text-red-700",
 };
@@ -39,10 +39,10 @@ export default async function Page() {
       {contracts.length === 0 ? (
         <EmptyState title={e.contracts} message={t.worker.comingSoon} />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-brand-100 bg-white shadow-sm">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
                 <th className="px-5 py-3.5">#</th>
                 <th className="px-5 py-3.5">Worker</th>
                 <th className="px-5 py-3.5">{e.postJobForm.jobTitle}</th>
@@ -53,17 +53,17 @@ export default async function Page() {
             </thead>
             <tbody className="divide-y divide-stone-100">
               {contracts.map((c, i) => (
-                <tr key={c.id} className="transition hover:bg-emerald-50/40">
+                <tr key={c.id} className="transition hover:bg-brand-50/40">
                   <td className="px-5 py-4 text-stone-400">{i + 1}</td>
                   <td className="px-5 py-4">
-                    <p className="font-semibold text-emerald-950">{c.worker}</p>
+                    <p className="font-semibold text-brand-950">{c.worker}</p>
                     <p className="text-xs text-stone-400">{c.profession}</p>
                   </td>
                   <td className="px-5 py-4">
                     <p className="font-medium text-stone-700">{c.jobTitle}</p>
                     {c.terms && (
                       <details className="mt-1">
-                        <summary className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                        <summary className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-brand-700">
                           <FileSignature className="h-3 w-3" />
                           Terms
                         </summary>
@@ -82,7 +82,7 @@ export default async function Page() {
                   <td className="px-5 py-4 text-right">
                     {c.status !== "SIGNED" && (
                       <form action={signContract.bind(null, c.id)}>
-                        <button className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-600">
+                        <button className="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-brand-600">
                           {t.worker.signContract}
                         </button>
                       </form>

@@ -27,7 +27,7 @@ export default function PrepareContractForm({
   return (
     <form
       action={formAction}
-      className="grid gap-4 rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-3"
+      className="grid gap-4 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-3"
     >
       <label className="block sm:col-span-2 lg:col-span-3">
         <Label>{a.selectApplication} *</Label>
@@ -146,7 +146,7 @@ export default function PrepareContractForm({
         </p>
       )}
       {state.ok && !state.error && (
-        <p className="sm:col-span-2 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 lg:col-span-3">
+        <p className="sm:col-span-2 rounded-lg bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700 lg:col-span-3">
           Contract created
         </p>
       )}
@@ -155,7 +155,7 @@ export default function PrepareContractForm({
         <button
           type="submit"
           disabled={pending || applications.length === 0}
-          className="rounded-xl bg-emerald-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60"
+          className="rounded-xl bg-brand-700 px-8 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 disabled:opacity-60"
         >
           {pending ? "..." : a.submit}
         </button>

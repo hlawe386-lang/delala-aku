@@ -31,7 +31,7 @@ export default function PhoneVerify({
 
   if (verified) {
     return (
-      <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
+      <div className="flex items-center gap-2 rounded-xl bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-700">
         <ShieldCheck className="h-4 w-4" />
         {labels.verified} — {phone}
       </div>
@@ -54,7 +54,7 @@ export default function PhoneVerify({
               }
             })
           }
-          className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600 disabled:opacity-60"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600 disabled:opacity-60"
         >
           <ShieldCheck className="h-4 w-4" />
           {reqPending ? "..." : labels.request}
@@ -68,12 +68,12 @@ export default function PhoneVerify({
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600 disabled:opacity-60"
           >
             {pending ? "..." : labels.verify}
           </button>
           {devCode && (
-            <p className="w-full text-xs font-semibold text-amber-700">
+            <p className="w-full text-xs font-semibold text-gold-700">
               {labels.sent}: <span className="font-mono">{devCode}</span>
             </p>
           )}

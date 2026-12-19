@@ -28,14 +28,14 @@ export default async function BrokerRegisterPage() {
       backLabel={t.nav.home}
       side={
         <aside className="h-fit rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
-          <h3 className="flex items-center gap-2 font-bold text-emerald-950">
+          <h3 className="flex items-center gap-2 font-bold text-brand-950">
             <Handshake className="h-5 w-5 text-sky-600" />
             {r.workerBenefits}
           </h3>
           <ul className="mt-4 space-y-3">
             {benefits.map((b) => (
               <li key={b} className="flex items-center gap-2 text-sm text-stone-600">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-500" />
                 {r[b as keyof typeof r] as string}
               </li>
             ))}

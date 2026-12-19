@@ -7,8 +7,12 @@ import TopBar from "@/components/landing/TopBar";
 import Footer from "@/components/landing/Footer";
 import JobBoard from "@/components/landing/JobBoard";
 
-export default async function JobsPage() {
-  const store = await cookies();
+export default async function JobsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; location?: string }>;
+}) {
+  const [store, sp] = await Promise.all([cookies(), searchParams]);
   const lang = (store.get("lang")?.value as Lang) || "en";
   const t = dictionaries[lang] ?? dictionaries.en;
 
@@ -17,8 +21,8 @@ export default async function JobsPage() {
       <TopBar t={t} lang={lang} />
       <Navbar t={t} />
       <main className="flex-1">
-        <div className="bg-emerald-50/60 pt-10">
-          <JobBoard t={t} />
+        <div className="bg-brand-50/60 pt-10">
+          <JobBoard t={t} q={sp.q ?? ""} location={sp.location ?? ""} />
         </div>
       </main>
       <Footer t={t} />

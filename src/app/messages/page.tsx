@@ -77,19 +77,19 @@ export default async function MessagesPage({
     >
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         {/* Conversation list */}
-        <section className="rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <section className="rounded-2xl border border-brand-100 bg-white shadow-sm">
           <div className="border-b border-stone-100 px-4 py-3">
-            <h2 className="text-sm font-bold text-emerald-950">{m.conversations}</h2>
+            <h2 className="text-sm font-bold text-brand-950">{m.conversations}</h2>
             <form method="get" className="mt-2 flex gap-1.5">
               <input
                 name="q"
                 defaultValue={q ?? ""}
                 placeholder={m.searchPlaceholder}
-                className="w-full rounded-lg border border-stone-200 px-2.5 py-1.5 text-xs outline-none focus:border-emerald-500"
+                className="w-full rounded-lg border border-stone-200 px-2.5 py-1.5 text-xs outline-none focus:border-brand-500"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-emerald-700 px-2.5 py-1.5 text-[11px] font-bold text-white"
+                className="rounded-lg bg-brand-700 px-2.5 py-1.5 text-[11px] font-bold text-white"
               >
                 {m.search}
               </button>
@@ -103,7 +103,7 @@ export default async function MessagesPage({
                   <Link
                     key={r.id}
                     href={`/messages?with=${otherId ?? ""}&q=${encodeURIComponent(q ?? "")}`}
-                    className="block rounded-lg bg-stone-50 px-2.5 py-1.5 text-xs text-stone-600 hover:bg-emerald-50"
+                    className="block rounded-lg bg-stone-50 px-2.5 py-1.5 text-xs text-stone-600 hover:bg-brand-50"
                   >
                     <span className="font-semibold">{r.from} → {r.to}</span>
                     <span className="block truncate">{r.body}</span>
@@ -120,16 +120,16 @@ export default async function MessagesPage({
               <Link
                 key={c.otherId}
                 href={`/messages?with=${c.otherId}`}
-                className={`flex items-center gap-3 px-4 py-3 transition hover:bg-emerald-50/50 ${otherId === c.otherId ? "bg-emerald-50" : ""}`}
+                className={`flex items-center gap-3 px-4 py-3 transition hover:bg-brand-50/50 ${otherId === c.otherId ? "bg-brand-50" : ""}`}
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">
                   {c.name.charAt(0)}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-semibold text-emerald-950">{c.name}</span>
+                    <span className="truncate text-sm font-semibold text-brand-950">{c.name}</span>
                     {c.unread > 0 && (
-                      <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="rounded-full bg-brand-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         {c.unread}
                       </span>
                     )}
@@ -167,7 +167,7 @@ export default async function MessagesPage({
                 <Link
                   key={c.id}
                   href={`/messages?with=${c.id}`}
-                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-stone-600 transition hover:bg-emerald-50"
+                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-stone-600 transition hover:bg-brand-50"
                 >
                   <span className="h-6 w-6 shrink-0 rounded-full bg-stone-100 text-center text-[10px] font-bold leading-6 text-stone-500">
                     {c.name.charAt(0)}
@@ -181,12 +181,12 @@ export default async function MessagesPage({
         </section>
 
         {/* Thread */}
-        <section className="flex flex-col rounded-2xl border border-emerald-100 bg-white shadow-sm">
+        <section className="flex flex-col rounded-2xl border border-brand-100 bg-white shadow-sm">
           {otherId ? (
             <>
               <div className="border-b border-stone-100 px-5 py-3">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-sm font-bold text-emerald-950">{otherName}</h2>
+                  <h2 className="text-sm font-bold text-brand-950">{otherName}</h2>
                   <BlockButtons
                     userId={otherId}
                     blocked={blocked.some((b) => b.id === otherId)}
@@ -202,7 +202,7 @@ export default async function MessagesPage({
                       <div
                         className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm ${
                           mine
-                            ? "bg-emerald-700 text-white"
+                            ? "bg-brand-700 text-white"
                             : "bg-stone-100 text-stone-800"
                         }`}
                       >
@@ -212,12 +212,12 @@ export default async function MessagesPage({
                             href={msg.attachmentUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className={`mt-1 inline-block text-[11px] font-bold underline ${mine ? "text-emerald-200" : "text-emerald-700"}`}
+                            className={`mt-1 inline-block text-[11px] font-bold underline ${mine ? "text-brand-200" : "text-brand-700"}`}
                           >
                             📎 {msg.attachmentUrl.split("/").pop()}
                           </a>
                         )}
-                        <div className={`mt-1 flex items-center justify-between gap-2 text-[10px] ${mine ? "text-emerald-200" : "text-stone-400"}`}>
+                        <div className={`mt-1 flex items-center justify-between gap-2 text-[10px] ${mine ? "text-brand-200" : "text-stone-400"}`}>
                           <span>{msg.createdAt.toLocaleString()}</span>
                           <span className="flex items-center gap-1.5">
                             {mine && (

@@ -1,99 +1,196 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Briefcase,
+  CalendarClock,
+  MapPin,
+  Search,
+  Users,
+} from "lucide-react";
 import type { Dict } from "@/lib/i18n";
 import { getOpenJobs } from "@/lib/queries";
 
-export default async function JobBoard({ t }: { t: Dict }) {
+function matches(job: Awaited<ReturnType<typeof getOpenJobs>>[number], q: string, loc: string) {
+  if (!q && !loc) return true;
+  const hay = `${job.title} ${job.category ?? ""} ${job.profession ?? ""} ${job.description ?? ""} ${job.requiredSkills ?? ""}`.toLowerCase();
+  const needle = q.toLowerCase();
+  const locOk = !loc || (job.location ?? "").toLowerCase().includes(loc.toLowerCase()) || loc.toLowerCase() === "axum";
+  return (!needle || hay.includes(needle)) && locOk;
+}
+
+export default async function JobBoard({
+  t,
+  q = "",
+  location = "",
+  limit,
+}: {
+  t: Dict;
+  q?: string;
+  location?: string;
+  limit?: number;
+}) {
   const j = t.jobs;
-  const jobs = (await getOpenJobs()).slice(0, 5);
+  const all = await getOpenJobs();
+  const filtered = all.filter((job) => matches(job, q, location));
+  const jobs = limit ? filtered.slice(0, limit) : filtered;
+  const searching = Boolean(q || location);
 
   return (
     <section id="jobs" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-emerald-950">
+            <span className="text-xs font-black uppercase tracking-[0.18em] text-gold-600">
               {j.heading}
+            </span>
+            <h2 className="mt-1 text-3xl font-black tracking-tight text-brand-950">
+              {searching ? `${filtered.length} ${j.results}` : j.subheading}
             </h2>
-            <p className="mt-2 text-stone-500">{j.subheading}</p>
           </div>
-          <Link
-            href="/jobs"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-600"
-          >
-            {j.viewAll}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          {!searching && (
+            <Link
+              href="/jobs"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-brand-200 px-4 py-2.5 text-sm font-bold text-brand-800 transition hover:bg-brand-50"
+            >
+              {j.viewAll}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
         </div>
 
-        <div className="mt-8 overflow-x-auto rounded-2xl border border-emerald-100 shadow-sm">
-          <table className="w-full min-w-[760px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-emerald-100 bg-emerald-50/60 text-xs font-bold uppercase tracking-wide text-emerald-800">
-                <th className="px-5 py-3.5">{j.id}</th>
-                <th className="px-5 py-3.5">{j.title}</th>
-                <th className="px-5 py-3.5">{j.type}</th>
-                <th className="px-5 py-3.5">{j.location}</th>
-                <th className="px-5 py-3.5">{j.budget}</th>
-                <th className="px-5 py-3.5">{j.posted}</th>
-                <th className="px-5 py-3.5">{j.status}</th>
-                <th className="px-5 py-3.5 text-right">{j.workersNeeded}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-100">
-              {jobs.map((job, i) => (
-                <tr
-                  key={job.id}
-                  className="transition hover:bg-emerald-50/40"
-                >
-                  <td className="px-5 py-4 font-mono text-xs text-stone-400">
-                    JB-{String(i + 1).padStart(4, "0")}
-                  </td>
-                  <td className="px-5 py-4">
-                    <p className="font-semibold text-emerald-950">
-                      {job.title}
-                    </p>
-                    <p className="mt-0.5 text-xs text-stone-400">
+        {/* filter bar */}
+        <form
+          action="/jobs"
+          method="get"
+          className="mt-8 flex flex-col gap-2 rounded-2xl border border-brand-100 bg-brand-50/50 p-2 sm:flex-row sm:items-center"
+        >
+          <label className="flex flex-1 items-center gap-2.5 rounded-xl bg-white px-4 py-3 shadow-sm transition focus-within:ring-2 focus-within:ring-gold-300">
+            <Search className="h-4.5 w-4.5 shrink-0 text-brand-500" />
+            <input
+              name="q"
+              type="search"
+              defaultValue={q}
+              placeholder={j.keyword}
+              className="w-full bg-transparent text-sm font-medium text-stone-800 outline-none placeholder:text-stone-400"
+            />
+          </label>
+          <label className="flex flex-1 items-center gap-2.5 rounded-xl bg-white px-4 py-3 shadow-sm transition focus-within:ring-2 focus-within:ring-gold-300 sm:max-w-[240px]">
+            <MapPin className="h-4.5 w-4.5 shrink-0 text-brand-500" />
+            <input
+              name="location"
+              type="text"
+              defaultValue={location}
+              placeholder={j.locationPh}
+              className="w-full bg-transparent text-sm font-medium text-stone-800 outline-none placeholder:text-stone-400"
+            />
+          </label>
+          <button
+            type="submit"
+            className="rounded-xl bg-brand-800 px-6 py-3 text-sm font-black text-white transition hover:bg-brand-700"
+          >
+            {j.search}
+          </button>
+        </form>
+
+        {/* cards */}
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {jobs.map((job) => (
+            <article
+              key={job.id}
+              className="group card-premium flex flex-col rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-950/10"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-800 text-base font-black text-gold-400">
+                    {(job.displayEmployer || "D").charAt(0)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-stone-500">
                       {job.displayEmployer}
                     </p>
-                  </td>
-                  <td className="px-5 py-4">
-                    <span className="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-600">
+                    <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
+                      <BadgeCheck className="h-3.5 w-3.5 text-gold-500" />
                       {job.category ?? job.profession ?? "General"}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4">
-                    <span className="inline-flex items-center gap-1 text-stone-600">
-                      <MapPin className="h-3 w-3" />
-                      {job.location ?? j.axum}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4 font-semibold text-emerald-800">
+                    </p>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-brand-700 ring-1 ring-brand-100">
+                  {j.open}
+                </span>
+              </div>
+
+              <h3 className="mt-4 text-lg font-extrabold leading-snug text-brand-950 transition group-hover:text-brand-700">
+                {job.title}
+              </h3>
+
+              <div className="mt-3 space-y-1.5 text-sm text-stone-500">
+                <p className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-4 w-4 text-brand-400" />
+                  {job.location ?? j.axum}
+                  {job.employmentType && (
+                    <>
+                      <span className="text-stone-300">·</span>
+                      <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-bold text-stone-600">
+                        {job.employmentType}
+                      </span>
+                    </>
+                  )}
+                </p>
+                <p className="inline-flex items-center gap-1.5">
+                  <Briefcase className="h-4 w-4 text-brand-400" />
+                  {j.postedBy} {job.displayEmployer}
+                </p>
+                {job.deadline && (
+                  <p className="inline-flex items-center gap-1.5">
+                    <CalendarClock className="h-4 w-4 text-gold-500" />
+                    {j.deadline}: {new Date(job.deadline).toLocaleDateString()}
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-4 flex items-end justify-between border-t border-stone-100 pt-4">
+                <div>
+                  <p className="text-[11px] font-semibold text-stone-400">{j.budget}</p>
+                  <p className="text-base font-black text-brand-800">
                     {job.displaySalary}
-                  </td>
-                  <td className="px-5 py-4 text-stone-500">{job.displayDate}</td>
-                  <td className="px-5 py-4">
-                    <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">
-                      {j.open}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4 text-right">
-                    <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700">
-                      {job.requiredWorkers ?? "—"}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-              {jobs.length === 0 && (
-                <tr>
-                  <td colSpan={8} className="px-5 py-10 text-center text-sm text-stone-400">
-                    No open jobs yet
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                  </p>
+                </div>
+                {job.requiredWorkers != null && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-gold-100 px-2.5 py-1 text-[11px] font-bold text-gold-700">
+                    <Users className="h-3.5 w-3.5" />
+                    {job.requiredWorkers} {j.workers}
+                  </span>
+                )}
+              </div>
+
+              <Link
+                href="/worker/jobs"
+                className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-800 px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-brand-700"
+              >
+                {j.apply}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </article>
+          ))}
         </div>
+
+        {jobs.length === 0 && (
+          <div className="mt-8 rounded-2xl border border-dashed border-brand-200 bg-brand-50/50 px-6 py-16 text-center">
+            <Briefcase className="mx-auto h-10 w-10 text-brand-300" />
+            <p className="mt-3 text-sm font-semibold text-stone-500">
+              {searching ? j.noResults : "No open jobs yet"}
+            </p>
+            {searching && (
+              <Link
+                href="/jobs"
+                className="mt-4 inline-block text-sm font-bold text-brand-700 hover:underline"
+              >
+                {j.viewAll} →
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

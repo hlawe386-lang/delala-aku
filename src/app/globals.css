@@ -1,18 +1,72 @@
 @import "tailwindcss";
 
+@theme {
+  /* DELALA brand palette — deep forest green + gold */
+  --color-brand-50: #eef7f2;
+  --color-brand-100: #dcefe6;
+  --color-brand-200: #b7dfcd;
+  --color-brand-300: #8bc7ac;
+  --color-brand-400: #57a984;
+  --color-brand-500: #238c60;
+  --color-brand-600: #1b6f4c;
+  --color-brand-700: #145a3e;
+  --color-brand-800: #0e4532;
+  --color-brand-900: #0a3327;
+  --color-brand-950: #06231b;
+
+  --color-gold-100: #fdf0d5;
+  --color-gold-200: #fbe1ac;
+  --color-gold-300: #f7c96b;
+  --color-gold-400: #f2b53d;
+  --color-gold-500: #e8a020;
+  --color-gold-600: #c9851a;
+  --color-gold-700: #a36717;
+
+  --font-sans: var(--font-geist-sans), var(--font-ethiopic), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
 :root {
-  --background: #ffffff;
+  --background: #fafaf9;
   --foreground: #1c1917;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), var(--font-ethiopic), Arial, sans-serif;
-  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-brand-950);
+}
+
+/* subtle premium card shadow utility */
+.card-premium {
+  border: 1px solid rgb(6 35 27 / 0.07);
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(6 35 27 / 0.04),
+    0 8px 24px -12px rgb(6 35 27 / 0.12);
+}
+
+/* thin elegant scrollbars for inner panels */
+.scroll-slim::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: rgb(6 35 27 / 0.15);
+  border-radius: 999px;
 }

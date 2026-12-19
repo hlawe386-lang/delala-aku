@@ -25,13 +25,13 @@ export function BackupPanel({
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-600 disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-4 py-2 text-xs font-bold text-white hover:bg-brand-600 disabled:opacity-60"
         >
           <DatabaseBackup className="h-4 w-4" />
           {pending ? "..." : s.backupNow}
         </button>
         {state.ok && !state.error && (
-          <span className="text-xs font-semibold text-emerald-700">{s.backupDone}</span>
+          <span className="text-xs font-semibold text-brand-700">{s.backupDone}</span>
         )}
         {state.error && <span className="text-xs font-semibold text-red-600">{state.error}</span>}
       </form>
@@ -64,7 +64,7 @@ export function BackupPanel({
                 <button
                   type="submit"
                   disabled={restoring}
-                  className="inline-flex items-center gap-1 rounded border border-amber-200 px-1.5 py-0.5 font-bold text-amber-700 hover:bg-amber-50"
+                  className="inline-flex items-center gap-1 rounded border border-gold-200 px-1.5 py-0.5 font-bold text-gold-700 hover:bg-gold-50"
                 >
                   <RotateCcw className="h-3 w-3" /> {s.restore}
                 </button>
@@ -93,11 +93,11 @@ export function BrandingForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-600 disabled:opacity-60"
+        className="rounded-lg bg-brand-700 px-4 py-2 text-xs font-bold text-white hover:bg-brand-600 disabled:opacity-60"
       >
         {pending ? "..." : s.saveBranding}
       </button>
-      {state.ok && !state.error && <span className="ml-2 text-xs font-semibold text-emerald-700">✓</span>}
+      {state.ok && !state.error && <span className="ml-2 text-xs font-semibold text-brand-700">✓</span>}
     </form>
   );
 }

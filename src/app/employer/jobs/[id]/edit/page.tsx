@@ -35,7 +35,7 @@ export default async function EditJobPage({
       subtitle={job.title}
       userRole={t.register.employerTitle}
     >
-      <Link href="/employer/jobs" className="mb-4 inline-block text-sm font-bold text-emerald-700 hover:text-emerald-600">
+      <Link href="/employer/jobs" className="mb-4 inline-block text-sm font-bold text-brand-700 hover:text-brand-600">
         ← {e.manageJobs}
       </Link>
       <EditJobForm jobId={id} f={e.postJobForm} job={job} />

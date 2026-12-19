@@ -40,7 +40,7 @@ export default function MessageComposer({
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600 disabled:opacity-60"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600 disabled:opacity-60"
         >
           <Send className="h-4 w-4" />
           {m.send}
@@ -54,7 +54,7 @@ export default function MessageComposer({
         className={inputCls}
       />
       <div className="flex items-center gap-3">
-        <label className="cursor-pointer text-xs font-bold text-emerald-700 hover:underline">
+        <label className="cursor-pointer text-xs font-bold text-brand-700 hover:underline">
           📎 {m.attachment ?? "Attach file"}
           <input
             name="attachment"
@@ -70,7 +70,7 @@ export default function MessageComposer({
         </p>
       )}
       {state.ok && !state.error && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700">
+        <p className="rounded-lg bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">
           {m.delivered}
         </p>
       )}

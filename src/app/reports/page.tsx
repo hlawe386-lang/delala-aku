@@ -15,7 +15,7 @@ import { getSessionUser } from "@/lib/auth";
 import { getBrokersForReports, getReportData } from "@/lib/queries";
 
 const inputCls =
-  "rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-500";
+  "rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500";
 
 function shellFor(user: { role: string } | null, lang: Lang) {
   if (user?.role === "EMPLOYER") return employerShell(lang);
@@ -27,8 +27,8 @@ function shellFor(user: { role: string } | null, lang: Lang) {
 
 function StatCard({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-      <p className="text-2xl font-extrabold text-emerald-950">{value}</p>
+    <div className="rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
+      <p className="text-2xl font-extrabold text-brand-950">{value}</p>
       <p className="text-xs font-medium text-stone-500">{label}</p>
     </div>
   );
@@ -36,9 +36,9 @@ function StatCard({ label, value }: { label: string; value: number | string }) {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-6 rounded-2xl border border-emerald-100 bg-white shadow-sm">
+    <section className="mt-6 rounded-2xl border border-brand-100 bg-white shadow-sm">
       <div className="border-b border-stone-100 px-5 py-4">
-        <h2 className="font-bold text-emerald-950">{title}</h2>
+        <h2 className="font-bold text-brand-950">{title}</h2>
       </div>
       <div className="p-5">{children}</div>
     </section>
@@ -86,7 +86,7 @@ export default async function ReportsPage({
       {d && (
         <>
           {/* Filters + export */}
-          <form method="get" className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
+          <form method="get" className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border border-brand-100 bg-white p-4 shadow-sm">
             <label className="block">
               <span className="mb-1 block text-xs font-semibold text-stone-500">{r.fromDate}</span>
               <input type="date" name="from" defaultValue={sp.from} className={inputCls} />
@@ -106,13 +106,13 @@ export default async function ReportsPage({
                 </select>
               </label>
             )}
-            <button type="submit" className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-600">
+            <button type="submit" className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-bold text-white hover:bg-brand-600">
               {r.applyFilters}
             </button>
             <div className="ml-auto flex gap-2">
               <a
                 href={`/reports/export${query}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-brand-200 px-3 py-2 text-xs font-bold text-brand-700 hover:bg-brand-50"
               >
                 <Download className="h-3.5 w-3.5" /> {r.exportCsv}
               </a>
@@ -149,9 +149,9 @@ export default async function ReportsPage({
                 const max = Math.max(1, ...d.monthlyTrend.map((x) => x.count));
                 return (
                   <div key={m.month} className="flex flex-1 flex-col items-center gap-1">
-                    <span className="text-xs font-bold text-emerald-800">{m.count}</span>
+                    <span className="text-xs font-bold text-brand-800">{m.count}</span>
                     <div
-                      className="w-full rounded-t-lg bg-emerald-600"
+                      className="w-full rounded-t-lg bg-brand-600"
                       style={{ height: `${Math.max(4, (m.count / max) * 120)}px` }}
                     />
                     <span className="text-[10px] text-stone-400">{m.month.slice(5)}/{m.month.slice(2, 4)}</span>
@@ -180,11 +180,11 @@ export default async function ReportsPage({
                       <span className="w-28 text-xs font-semibold text-stone-600">{g.status}</span>
                       <div className="h-3 flex-1 rounded-full bg-stone-100">
                         <div
-                          className="h-3 rounded-full bg-emerald-600"
+                          className="h-3 rounded-full bg-brand-600"
                           style={{ width: `${(g.count / maxStatus) * 100}%` }}
                         />
                       </div>
-                      <span className="w-8 text-right text-xs font-bold text-emerald-800">{g.count}</span>
+                      <span className="w-8 text-right text-xs font-bold text-brand-800">{g.count}</span>
                     </div>
                   ))}
                 </div>
@@ -201,7 +201,7 @@ export default async function ReportsPage({
                 <p className="mb-2 text-xs font-bold uppercase tracking-wide text-stone-400">{r.topJobs}</p>
                 {d.topJobs.map((j) => (
                   <div key={j.id} className="flex items-center gap-3">
-                    <span className="w-56 truncate text-sm font-semibold text-emerald-950">{j.title}</span>
+                    <span className="w-56 truncate text-sm font-semibold text-brand-950">{j.title}</span>
                     <span className="w-40 truncate text-xs text-stone-500">{j.employer}</span>
                     <div className="h-3 flex-1 rounded-full bg-stone-100">
                       <div
@@ -222,7 +222,7 @@ export default async function ReportsPage({
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-emerald-100 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                    <tr className="border-b border-brand-100 text-xs font-bold uppercase tracking-wide text-brand-800">
                       <th className="py-2 pr-4">{r.refCode}</th>
                       <th className="py-2 pr-4">{r.worker}</th>
                       <th className="py-2 pr-4">{r.jobReports}</th>
@@ -235,13 +235,13 @@ export default async function ReportsPage({
                   <tbody className="divide-y divide-stone-100">
                     {d.referralsDetail.map((rf) => (
                       <tr key={rf.id}>
-                        <td className="py-2.5 pr-4 font-mono text-xs font-bold text-emerald-800">{rf.refCode ?? "—"}</td>
+                        <td className="py-2.5 pr-4 font-mono text-xs font-bold text-brand-800">{rf.refCode ?? "—"}</td>
                         <td className="py-2.5 pr-4 text-stone-700">{rf.worker}</td>
                         <td className="py-2.5 pr-4 text-stone-600">{rf.job}</td>
                         <td className="py-2.5 pr-4 text-stone-600">{rf.broker}</td>
-                        <td className="py-2.5 pr-4 font-semibold text-emerald-900">{rf.commission.toLocaleString()} ETB</td>
+                        <td className="py-2.5 pr-4 font-semibold text-brand-900">{rf.commission.toLocaleString()} ETB</td>
                         <td className="py-2.5 pr-4">
-                          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${rf.status === "PAID" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>{rf.status}</span>
+                          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${rf.status === "PAID" ? "bg-brand-100 text-brand-700" : "bg-gold-100 text-gold-700"}`}>{rf.status}</span>
                         </td>
                         <td className="py-2.5 text-stone-500">{rf.date}</td>
                       </tr>
@@ -263,7 +263,7 @@ export default async function ReportsPage({
                 <p className="mb-2 text-xs font-bold uppercase tracking-wide text-stone-400">{r.recentPayments}</p>
                 <table className="w-full min-w-[560px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-emerald-100 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                    <tr className="border-b border-brand-100 text-xs font-bold uppercase tracking-wide text-brand-800">
                       <th className="py-2 pr-4">Description</th>
                       <th className="py-2 pr-4">Amount</th>
                       <th className="py-2 pr-4">Status</th>
@@ -274,9 +274,9 @@ export default async function ReportsPage({
                     {d.recentPayments.map((p) => (
                       <tr key={p.id}>
                         <td className="py-2.5 pr-4 text-stone-700">{p.description}</td>
-                        <td className="py-2.5 pr-4 font-semibold text-emerald-900">{p.amount.toLocaleString()} ETB</td>
+                        <td className="py-2.5 pr-4 font-semibold text-brand-900">{p.amount.toLocaleString()} ETB</td>
                         <td className="py-2.5 pr-4">
-                          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${p.status === "PAID" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+                          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${p.status === "PAID" ? "bg-brand-100 text-brand-700" : "bg-gold-100 text-gold-700"}`}>
                             {p.status}
                           </span>
                         </td>
