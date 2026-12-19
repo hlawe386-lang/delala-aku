@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
-import type { ApplicationStatus as PrismaApplicationStatus } from "@prisma/client";
+import { connection } from "next/server";
+import type { ApplicationStatus as PrismaApplicationStatus } from "@/generated/prisma/client";
 import type { Application, ApplicationStatus, WorkerJob } from "@/lib/worker-data";
 import type { Applicant } from "@/lib/employer-data";
 
@@ -36,6 +37,7 @@ export type JobWithEmployer = Awaited<
 >[number];
 
 export async function expireStaleJobs() {
+  await connection();
   await prisma.job.updateMany({
     where: { status: "OPEN", deadline: { lt: new Date() } },
     data: { status: "EXPIRED" },
