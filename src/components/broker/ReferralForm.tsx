@@ -14,10 +14,12 @@ export default function ReferralForm({
   b,
   jobs,
   workers,
+  defaultJobId,
 }: {
   b: Dict["broker"];
   jobs: JobOption[];
   workers: WorkerOption[];
+  defaultJobId?: string;
 }) {
   const [state, formAction, pending] = useActionState(createReferral, initial);
 
@@ -32,7 +34,12 @@ export default function ReferralForm({
           <span className="mb-1 block text-xs font-semibold text-stone-500">
             {b.selectJob} *
           </span>
-          <select name="jobId" required className={inputCls} defaultValue="">
+          <select
+            name="jobId"
+            required
+            className={inputCls}
+            defaultValue={defaultJobId ?? ""}
+          >
             <option value="" disabled>
               Select
             </option>

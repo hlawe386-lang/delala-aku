@@ -182,13 +182,18 @@ export default async function AppShell({
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <div className="hidden items-center gap-2 rounded-full border border-brand-100 bg-brand-50/60 px-3.5 py-1.5 md:flex">
+            <form
+              action="/jobs"
+              method="get"
+              className="hidden items-center gap-2 rounded-full border border-brand-100 bg-brand-50/60 px-3.5 py-1.5 md:flex"
+            >
               <Search className="h-4 w-4 text-brand-400" />
               <input
+                name="q"
                 placeholder={w.searchJobs}
                 className="w-36 bg-transparent text-sm font-medium text-stone-600 outline-none placeholder:text-stone-400"
               />
-            </div>
+            </form>
             <LanguageToggle lang={lang} variant="light" />
             <Link
               href="/notifications"

@@ -134,9 +134,12 @@ export default async function BrokerDashboard() {
                     <span className="hidden text-xs text-stone-400 sm:inline">
                       {job.displayDate}
                     </span>
-                    <button className="rounded-lg bg-gold-400 px-4 py-1.5 text-xs font-bold text-brand-950 transition hover:bg-gold-300">
+                    <Link
+                      href={`/broker/referrals?job=${job.id}`}
+                      className="rounded-lg bg-gold-400 px-4 py-1.5 text-xs font-bold text-brand-950 transition hover:bg-gold-300"
+                    >
                       {b.apply}
-                    </button>
+                    </Link>
                   </div>
                 </div>
               ))}

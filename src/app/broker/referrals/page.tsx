@@ -18,7 +18,12 @@ const statusStyle: Record<string, string> = {
   paid: "bg-brand-800 text-white",
 };
 
-export default async function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ job?: string }>;
+}) {
+  const { job: preselectJob } = await searchParams;
   const store = await cookies();
   const lang = (store.get("lang")?.value as Lang) || "en";
   const { t, b, nav } = brokerShell(lang);
@@ -44,7 +49,14 @@ export default async function Page() {
       userRole="Delala (Broker)"
     >
       <div className="space-y-6">
-        {user?.role === "BROKER" && <ReferralForm b={b} jobs={jobs} workers={workers} />}
+        {user?.role === "BROKER" && (
+          <ReferralForm
+            b={b}
+            jobs={jobs}
+            workers={workers}
+            defaultJobId={preselectJob}
+          />
+        )}
 
         {referrals.length === 0 ? (
           <EmptyState title={b.myReferrals} message={b.noReferrals} />

@@ -11,6 +11,7 @@ import {
   FileSignature,
   FileText,
   HeartHandshake,
+  PlusCircle,
   Search,
   Star,
   UserPlus,
@@ -193,34 +194,36 @@ export default async function EmployerDashboard() {
           <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
             <h2 className="font-bold text-brand-950">{e.companyActions}</h2>
             <div className="mt-4 grid grid-cols-4 gap-1 rounded-xl bg-stone-100 p-1 text-center text-[10px] font-bold">
-              {[e.tabs.candidates, e.tabs.jobs, e.tabs.contracts, e.tabs.payments].map(
-                (tab, i) => (
-                  <span
-                    key={tab}
-                    className={`rounded-lg py-1.5 ${
-                      i === 0 ? "bg-white text-brand-800 shadow-sm" : "text-stone-500"
-                    }`}
-                  >
-                    {tab}
-                  </span>
-                )
-              )}
-            </div>
-            <div className="mt-3 flex items-center gap-2 rounded-lg border border-stone-200 px-3 py-2">
-              <FileText className="h-4 w-4 text-stone-400" />
-              <input
-                placeholder={e.search}
-                className="w-full bg-transparent text-sm outline-none placeholder:text-stone-400"
-              />
-            </div>
-            <div className="mt-2 grid grid-cols-4 gap-1.5">
-              {[e.search, e.manage, e.view, e.track].map((label) => (
-                <button
-                  key={label}
-                  className="rounded-lg border border-stone-200 py-1.5 text-[10px] font-bold text-stone-600 transition hover:border-brand-300 hover:text-brand-700"
+              {[
+                { label: e.tabs.candidates, href: "/employer/applicants" },
+                { label: e.tabs.jobs, href: "/employer/jobs" },
+                { label: e.tabs.contracts, href: "/employer/contracts" },
+                { label: e.tabs.payments, href: "/employer/payments" },
+              ].map((tab) => (
+                <Link
+                  key={tab.href}
+                  href={tab.href}
+                  className="rounded-lg py-1.5 text-stone-500 transition hover:bg-white hover:text-brand-800 hover:shadow-sm"
                 >
-                  {label}
-                </button>
+                  {tab.label}
+                </Link>
+              ))}
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-1.5">
+              {[
+                { label: e.postJob, href: "/employer/post-job", icon: PlusCircle },
+                { label: e.viewApplicants, href: "/employer/applicants", icon: Users },
+                { label: e.shortlist, href: "/employer/shortlist", icon: Star },
+                { label: e.reports, href: "/employer/reports", icon: FileText },
+              ].map((a) => (
+                <Link
+                  key={a.href}
+                  href={a.href}
+                  className="flex items-center justify-center gap-1.5 rounded-lg border border-stone-200 py-2 text-[11px] font-bold text-stone-600 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                >
+                  <a.icon className="h-3.5 w-3.5" />
+                  {a.label}
+                </Link>
               ))}
             </div>
 
