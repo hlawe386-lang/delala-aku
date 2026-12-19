@@ -1,9 +1,12 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import path from "node:path";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
 
-const dbPath = path.resolve(process.cwd(), "dev.db");
-const prisma = new PrismaClient({ adapter: new PrismaBetterSqlite3({ url: `file:${dbPath}` }) });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+});
+const prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
 
 const brokers = await prisma.user.findMany({ where: { role: "BROKER" }, include: { brokerProfile: true } });
 let n = await prisma.brokerProfile.count();

@@ -1282,6 +1282,7 @@ export type EmployerProfileCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many EmployerProfiles.
    */
   data: Prisma.EmployerProfileCreateManyInput | Prisma.EmployerProfileCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1300,6 +1301,7 @@ export type EmployerProfileCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many EmployerProfiles.
    */
   data: Prisma.EmployerProfileCreateManyInput | Prisma.EmployerProfileCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

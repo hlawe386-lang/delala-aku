@@ -528,6 +528,7 @@ export type ApplicationCreateOrConnectWithoutWorkerInput = {
 
 export type ApplicationCreateManyWorkerInputEnvelope = {
   data: Prisma.ApplicationCreateManyWorkerInput | Prisma.ApplicationCreateManyWorkerInput[]
+  skipDuplicates?: boolean
 }
 
 export type ApplicationUpsertWithWhereUniqueWithoutWorkerInput = {
@@ -589,6 +590,7 @@ export type ApplicationCreateOrConnectWithoutJobInput = {
 
 export type ApplicationCreateManyJobInputEnvelope = {
   data: Prisma.ApplicationCreateManyJobInput | Prisma.ApplicationCreateManyJobInput[]
+  skipDuplicates?: boolean
 }
 
 export type ApplicationUpsertWithWhereUniqueWithoutJobInput = {
@@ -1503,6 +1505,7 @@ export type ApplicationCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * The data used to create many Applications.
    */
   data: Prisma.ApplicationCreateManyInput | Prisma.ApplicationCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1521,6 +1524,7 @@ export type ApplicationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * The data used to create many Applications.
    */
   data: Prisma.ApplicationCreateManyInput | Prisma.ApplicationCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

@@ -406,6 +406,7 @@ export type UserBlockCreateOrConnectWithoutBlockerInput = {
 
 export type UserBlockCreateManyBlockerInputEnvelope = {
   data: Prisma.UserBlockCreateManyBlockerInput | Prisma.UserBlockCreateManyBlockerInput[]
+  skipDuplicates?: boolean
 }
 
 export type UserBlockCreateWithoutBlockedInput = {
@@ -427,6 +428,7 @@ export type UserBlockCreateOrConnectWithoutBlockedInput = {
 
 export type UserBlockCreateManyBlockedInputEnvelope = {
   data: Prisma.UserBlockCreateManyBlockedInput | Prisma.UserBlockCreateManyBlockedInput[]
+  skipDuplicates?: boolean
 }
 
 export type UserBlockUpsertWithWhereUniqueWithoutBlockerInput = {
@@ -1243,6 +1245,7 @@ export type UserBlockCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many UserBlocks.
    */
   data: Prisma.UserBlockCreateManyInput | Prisma.UserBlockCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1261,6 +1264,7 @@ export type UserBlockCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many UserBlocks.
    */
   data: Prisma.UserBlockCreateManyInput | Prisma.UserBlockCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

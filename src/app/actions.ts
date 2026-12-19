@@ -1738,17 +1738,46 @@ export async function nominateCandidate(jobId: string, workerId: string) {
 import fs from "node:fs";
 import path from "node:path";
 
-const DB_PATH = path.join(process.cwd(), "dev.db");
 const BACKUP_DIR = path.join(process.cwd(), "backups");
 const BRAND_PATH = path.join(process.cwd(), "data", "brand.json");
+
+const BACKUP_MODELS = [
+  "user", "workerProfile", "employerProfile", "brokerProfile", "job",
+  "application", "contract", "contractAmendment", "referral", "payment",
+  "complaint", "message", "userBlock", "supportTicket", "notification",
+  "feedback", "auditLog", "verification",
+] as const;
+
+// delete order: children before parents (FK safe)
+const DELETE_ORDER = [
+  "contractAmendment", "payment", "message", "userBlock", "notification",
+  "feedback", "auditLog", "verification", "complaint", "supportTicket",
+  "referral", "contract", "application", "job", "workerProfile",
+  "employerProfile", "brokerProfile", "user",
+] as const;
+
+// create order: parents before children (FK safe)
+const CREATE_ORDER = [
+  "user", "workerProfile", "employerProfile", "brokerProfile", "job",
+  "application", "contract", "contractAmendment", "referral", "payment",
+  "complaint", "supportTicket", "message", "userBlock", "notification",
+  "feedback", "auditLog", "verification",
+] as const;
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const db = prisma as any;
 
 export async function runBackup() {
   const officer = await getSessionUser();
   if (!officer || officer.role !== "OFFICER") return { ok: false as const, error: "Not allowed" };
   fs.mkdirSync(BACKUP_DIR, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const dest = path.join(BACKUP_DIR, `dev-${stamp}.db`);
-  fs.copyFileSync(DB_PATH, dest);
+  const dest = path.join(BACKUP_DIR, `dev-${stamp}.json`);
+  const data: Record<string, unknown[]> = {};
+  for (const key of BACKUP_MODELS) {
+    data[key] = await db[key].findMany();
+  }
+  fs.writeFileSync(dest, JSON.stringify({ exportedAt: new Date().toISOString(), data }));
   const files = fs.readdirSync(BACKUP_DIR).filter((f) => f.startsWith("dev-")).sort();
   for (const old of files.slice(0, Math.max(0, files.length - 30))) {
     fs.unlinkSync(path.join(BACKUP_DIR, old));
@@ -1762,11 +1791,23 @@ export async function restoreBackup(fd: FormData) {
   const officer = await getSessionUser();
   if (!officer || officer.role !== "OFFICER") return { ok: false as const, error: "Not allowed" };
   const name = str(fd, "backup");
-  if (!/^dev-.*\.db$/.test(name)) return { ok: false as const, error: "Invalid backup file" };
+  if (!/^dev-.*\.json$/.test(name)) return { ok: false as const, error: "Invalid backup file" };
   const src = path.join(BACKUP_DIR, name);
   if (!fs.existsSync(src)) return { ok: false as const, error: "Backup not found" };
-  fs.copyFileSync(DB_PATH, path.join(BACKUP_DIR, `pre-restore-${Date.now()}.db`));
-  fs.copyFileSync(src, DB_PATH);
+  const parsed = JSON.parse(fs.readFileSync(src, "utf8")) as {
+    data: Record<string, Record<string, unknown>[]>;
+  };
+  fs.copyFileSync(src, path.join(BACKUP_DIR, `pre-restore-${Date.now()}.json`));
+  await prisma.$transaction(async (tx) => {
+    const t = tx as unknown as Record<string, { deleteMany: () => Promise<unknown>; createMany: (a: { data: unknown[] }) => Promise<unknown> }>;
+    for (const key of DELETE_ORDER) {
+      if (t[key]) await t[key].deleteMany();
+    }
+    for (const key of CREATE_ORDER) {
+      const rows = parsed.data[key];
+      if (rows?.length) await t[key].createMany({ data: rows });
+    }
+  });
   await audit(officer.id, "system.restore", "Database", undefined, name);
   revalidatePath("/system");
   return { ok: true as const };

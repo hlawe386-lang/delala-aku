@@ -1744,6 +1744,7 @@ export type WorkerProfileCreateManyArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many WorkerProfiles.
    */
   data: Prisma.WorkerProfileCreateManyInput | Prisma.WorkerProfileCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1762,6 +1763,7 @@ export type WorkerProfileCreateManyAndReturnArgs<ExtArgs extends runtime.Types.E
    * The data used to create many WorkerProfiles.
    */
   data: Prisma.WorkerProfileCreateManyInput | Prisma.WorkerProfileCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
     return new NextResponse("Unauthorized", { status: 401 });
   }
   const file = req.nextUrl.searchParams.get("file") ?? "";
-  if (!/^dev-.*\.db$/.test(file)) {
+  if (!/^dev-.*\.json$/.test(file)) {
     return new NextResponse("Invalid file", { status: 400 });
   }
   const p = path.join(process.cwd(), "backups", file);

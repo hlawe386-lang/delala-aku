@@ -380,6 +380,7 @@ export type ContractAmendmentCreateOrConnectWithoutContractInput = {
 
 export type ContractAmendmentCreateManyContractInputEnvelope = {
   data: Prisma.ContractAmendmentCreateManyContractInput | Prisma.ContractAmendmentCreateManyContractInput[]
+  skipDuplicates?: boolean
 }
 
 export type ContractAmendmentUpsertWithWhereUniqueWithoutContractInput = {
@@ -1159,6 +1160,7 @@ export type ContractAmendmentCreateManyArgs<ExtArgs extends runtime.Types.Extens
    * The data used to create many ContractAmendments.
    */
   data: Prisma.ContractAmendmentCreateManyInput | Prisma.ContractAmendmentCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1177,6 +1179,7 @@ export type ContractAmendmentCreateManyAndReturnArgs<ExtArgs extends runtime.Typ
    * The data used to create many ContractAmendments.
    */
   data: Prisma.ContractAmendmentCreateManyInput | Prisma.ContractAmendmentCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

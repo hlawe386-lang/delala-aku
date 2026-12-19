@@ -598,6 +598,7 @@ export async function getRecruitmentOverview() {
 }
 
 export async function getWeeklyApplications() {
+  await connection();
   const since = new Date();
   since.setDate(since.getDate() - 6);
   since.setHours(0, 0, 0, 0);
@@ -1978,7 +1979,7 @@ export async function getBackups() {
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith(".db"))
+    .filter((f) => f.endsWith(".json"))
     .map((f) => {
       const st = fs.statSync(path.join(dir, f));
       return { name: f, sizeKb: Math.round(st.size / 1024), date: st.mtime.toLocaleString() };

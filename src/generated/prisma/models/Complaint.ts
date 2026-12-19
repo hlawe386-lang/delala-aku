@@ -876,6 +876,7 @@ export type ComplaintCreateOrConnectWithoutUserInput = {
 
 export type ComplaintCreateManyUserInputEnvelope = {
   data: Prisma.ComplaintCreateManyUserInput | Prisma.ComplaintCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
 export type ComplaintCreateWithoutAssignedToInput = {
@@ -933,6 +934,7 @@ export type ComplaintCreateOrConnectWithoutAssignedToInput = {
 
 export type ComplaintCreateManyAssignedToInputEnvelope = {
   data: Prisma.ComplaintCreateManyAssignedToInput | Prisma.ComplaintCreateManyAssignedToInput[]
+  skipDuplicates?: boolean
 }
 
 export type ComplaintUpsertWithWhereUniqueWithoutUserInput = {
@@ -1050,6 +1052,7 @@ export type ComplaintCreateOrConnectWithoutJobInput = {
 
 export type ComplaintCreateManyJobInputEnvelope = {
   data: Prisma.ComplaintCreateManyJobInput | Prisma.ComplaintCreateManyJobInput[]
+  skipDuplicates?: boolean
 }
 
 export type ComplaintUpsertWithWhereUniqueWithoutJobInput = {
@@ -2196,6 +2199,7 @@ export type ComplaintCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many Complaints.
    */
   data: Prisma.ComplaintCreateManyInput | Prisma.ComplaintCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -2214,6 +2218,7 @@ export type ComplaintCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many Complaints.
    */
   data: Prisma.ComplaintCreateManyInput | Prisma.ComplaintCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

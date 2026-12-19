@@ -5,7 +5,7 @@ A bilingual (English / ትግርኛ) job brokerage platform for Axum, Ethiopia. 
 ## Stack
 
 - **Next.js 16** (App Router, Turbopack) + React 19 + TypeScript + Tailwind CSS v4
-- **Prisma 7** + better-sqlite3 adapter — database: `dev.db` (SQLite)
+- **Prisma 7** + `@prisma/adapter-pg` — database: PostgreSQL (Prisma Postgres)
 - Auth: phone + bcrypt password, HMAC-signed session cookies (`delala_session`, 30 days)
 - i18n via `lang` cookie (EN / ትግርኛ)
 
@@ -89,25 +89,19 @@ Officers and employers see a **Pay online** button on unpaid commissions → Cha
 
 ### Database backup
 
-```bash
-npm run backup     # copies dev.db -> backups/dev-<timestamp>.db (keeps last 30)
-```
-
-Schedule it (e.g., daily via cron/Task Scheduler) for real deployments.
+Officers can export a full JSON snapshot from **System → Backup** (keeps last 30 in `backups/`). For production, also rely on your Postgres provider's managed backups (Prisma Postgres / Neon / Supabase all include them).
 
 ### File uploads
 
-Complaint evidence and worker photos are stored in `public/uploads/` (gitignored, max 5 MB, png/jpg/webp/pdf). Back up this folder together with `dev.db`.
+Complaint evidence and worker photos are stored in `public/uploads/` (gitignored, max 5 MB, png/jpg/webp/pdf). Back up this folder together with the database.
 
 ## Deploying to a real server (VPS)
 
 1. Copy the project to the server (excluding `node_modules`, `.next`)
 2. `npm install && npx prisma generate`
-3. Copy `dev.db` (or run `npm run seed` for a fresh demo DB)
+3. Set `DATABASE_URL` / `DATABASE_URL_POOLED` / `DIRECT_URL` in `.env`, then `npx prisma migrate deploy && npm run seed`
 4. `npm run build && npm run start` behind a process manager (pm2) + Nginx/Caddy for HTTPS
-5. Put `npm run backup` on a daily cron; back up `dev.db` + `public/uploads/`
-
-For a company deployment, plan to migrate SQLite → PostgreSQL (change `provider` in `prisma/schema.prisma`, add `DATABASE_URL`, swap the adapter in `src/lib/db.ts`).
+5. Rely on provider-managed Postgres backups plus the in-app JSON export for `public/uploads/`
 
 ## Project layout
 

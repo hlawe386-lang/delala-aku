@@ -1174,6 +1174,7 @@ export type BrokerProfileCreateManyArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many BrokerProfiles.
    */
   data: Prisma.BrokerProfileCreateManyInput | Prisma.BrokerProfileCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1192,6 +1193,7 @@ export type BrokerProfileCreateManyAndReturnArgs<ExtArgs extends runtime.Types.E
    * The data used to create many BrokerProfiles.
    */
   data: Prisma.BrokerProfileCreateManyInput | Prisma.BrokerProfileCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

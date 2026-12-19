@@ -742,6 +742,7 @@ export type ReferralCreateOrConnectWithoutBrokerInput = {
 
 export type ReferralCreateManyBrokerInputEnvelope = {
   data: Prisma.ReferralCreateManyBrokerInput | Prisma.ReferralCreateManyBrokerInput[]
+  skipDuplicates?: boolean
 }
 
 export type ReferralCreateWithoutWorkerInput = {
@@ -783,6 +784,7 @@ export type ReferralCreateOrConnectWithoutWorkerInput = {
 
 export type ReferralCreateManyWorkerInputEnvelope = {
   data: Prisma.ReferralCreateManyWorkerInput | Prisma.ReferralCreateManyWorkerInput[]
+  skipDuplicates?: boolean
 }
 
 export type ReferralUpsertWithWhereUniqueWithoutBrokerInput = {
@@ -875,6 +877,7 @@ export type ReferralCreateOrConnectWithoutJobInput = {
 
 export type ReferralCreateManyJobInputEnvelope = {
   data: Prisma.ReferralCreateManyJobInput | Prisma.ReferralCreateManyJobInput[]
+  skipDuplicates?: boolean
 }
 
 export type ReferralUpsertWithWhereUniqueWithoutJobInput = {
@@ -1980,6 +1983,7 @@ export type ReferralCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * The data used to create many Referrals.
    */
   data: Prisma.ReferralCreateManyInput | Prisma.ReferralCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1998,6 +2002,7 @@ export type ReferralCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * The data used to create many Referrals.
    */
   data: Prisma.ReferralCreateManyInput | Prisma.ReferralCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

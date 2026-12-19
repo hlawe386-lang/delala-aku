@@ -956,6 +956,7 @@ export type JobCreateOrConnectWithoutEmployerInput = {
 
 export type JobCreateManyEmployerInputEnvelope = {
   data: Prisma.JobCreateManyEmployerInput | Prisma.JobCreateManyEmployerInput[]
+  skipDuplicates?: boolean
 }
 
 export type JobUpsertWithWhereUniqueWithoutEmployerInput = {
@@ -2516,6 +2517,7 @@ export type JobCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * The data used to create many Jobs.
    */
   data: Prisma.JobCreateManyInput | Prisma.JobCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -2534,6 +2536,7 @@ export type JobCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.
    * The data used to create many Jobs.
    */
   data: Prisma.JobCreateManyInput | Prisma.JobCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

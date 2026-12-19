@@ -91,7 +91,7 @@ export default async function SystemPage() {
               <BackupPanel s={s} backups={backups} />
             </div>
           ) : (
-            <p className="mt-2 font-mono text-xs text-stone-500">{s.backupHint}: dev.db</p>
+            <p className="mt-2 font-mono text-xs text-stone-500">{s.backupHint}: Postgres (Prisma Postgres)</p>
           )}
         </section>
 
