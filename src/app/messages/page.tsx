@@ -11,6 +11,7 @@ import { verificationShell } from "@/lib/verification-shell";
 import { supportStaffShell } from "@/lib/support-shell";
 import AppShell from "@/components/app/AppShell";
 import MessageComposer from "@/components/messaging/MessageComposer";
+import VideoCallButton from "@/components/messaging/VideoCallButton";
 import { BlockButtons, ReportButton } from "@/components/messaging/MessageActions";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -190,14 +191,11 @@ export default async function MessagesPage({
                   <h2 className="text-sm font-bold text-brand-950">{otherName}</h2>
                   <div className="flex items-center gap-2">
                     {user && (
-                      <Link
-                        href={`/video/${videoRoomFor(user.id, otherId)}`}
-                        target="_blank"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-brand-600"
-                      >
-                        <Video className="h-3.5 w-3.5" />
-                        {m.videoCall}
-                      </Link>
+                      <VideoCallButton
+                        otherUserId={otherId}
+                        room={videoRoomFor(user.id, otherId)}
+                        label={m.videoCall}
+                      />
                     )}
                     <BlockButtons
                       userId={otherId}
@@ -210,6 +208,37 @@ export default async function MessagesPage({
               <div className="max-h-[380px] flex-1 space-y-3 overflow-y-auto p-5">
                 {thread.map((msg) => {
                   const mine = msg.senderId === user?.id;
+                  if (msg.body.startsWith("VCALL:")) {
+                    const room = msg.body.slice(6);
+                    return (
+                      <div key={msg.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
+                        <div
+                          className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm ${
+                            mine ? "bg-brand-700 text-white" : "bg-stone-100 text-stone-800"
+                          }`}
+                        >
+                          <p className="flex items-center gap-2 font-bold">
+                            <Video className="h-4 w-4 text-gold-400" />
+                            {m.videoCall}
+                          </p>
+                          <Link
+                            href={`/video/${room}`}
+                            target="_blank"
+                            className={`mt-2 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                              mine
+                                ? "bg-white/15 text-white hover:bg-white/25"
+                                : "bg-brand-700 text-white hover:bg-brand-600"
+                            }`}
+                          >
+                            {m.joinCall}
+                          </Link>
+                          <p className={`mt-1.5 text-[10px] ${mine ? "text-brand-200" : "text-stone-400"}`}>
+                            {msg.createdAt.toLocaleString()}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  }
                   return (
                     <div key={msg.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                       <div

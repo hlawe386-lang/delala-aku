@@ -9,6 +9,7 @@ import { saveUpload } from "@/lib/uploads";
 import { sendSms } from "@/lib/sms";
 import { chapaInitialize } from "@/lib/chapa";
 import { createSession, destroySession, getSessionUser } from "@/lib/auth";
+import { videoRoomFor } from "@/lib/video";
 import { revalidatePath } from "next/cache";
 
 export async function setLanguage(lang: Lang) {
@@ -1142,6 +1143,42 @@ export async function sendMessage(
   await audit(user.id, "message.sent", "Message", recipientId, body.slice(0, 80));
   revalidatePath("/messages");
   return { ok: true };
+}
+
+export async function startVideoCall(otherUserId: string) {
+  const user = await getSessionUser();
+  if (!user || otherUserId === user.id) return { ok: false as const };
+
+  const recipient = await prisma.user.findUnique({ where: { id: otherUserId } });
+  if (!recipient) return { ok: false as const };
+
+  const blocked = await prisma.userBlock.findFirst({
+    where: {
+      OR: [
+        { blockerId: user.id, blockedId: otherUserId },
+        { blockerId: otherUserId, blockedId: user.id },
+      ],
+    },
+  });
+  if (blocked) return { ok: false as const };
+
+  const room = videoRoomFor(user.id, otherUserId);
+  await prisma.message.create({
+    data: {
+      senderId: user.id,
+      recipientId: otherUserId,
+      body: `VCALL:${room}`,
+      deliveredAt: new Date(),
+    },
+  });
+  await notify(
+    otherUserId,
+    `${user.fullName} started a video call — tap to join`,
+    `/video/${room}`
+  );
+  revalidatePath("/messages");
+  revalidatePath("/notifications");
+  return { ok: true as const, room };
 }
 
 export async function blockUser(blockedId: string) {

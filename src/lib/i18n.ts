@@ -778,6 +778,7 @@ const en = {
     blockedUsers: "Blocked users",
     reportedMsg: "Reported",
     videoCall: "Video Call",
+    joinCall: "Join call",
   },
   notifyPage: {
     title: "Notifications",
@@ -1845,6 +1846,7 @@ const ti: typeof en = {
     blockedUsers: "የታገዱ ተጠቃሚዎች",
     reportedMsg: "ተሪፖርት ተደርጓል",
     videoCall: "ቪዲዮ ጥሪ",
+    joinCall: "ጥሪ ተቀላቀል",
   },
   notifyPage: {
     title: "ማሳወቂያዎች",

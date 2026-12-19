@@ -1338,8 +1338,9 @@ export async function getConversations(userId: string) {
     const name =
       other.employerProfile?.companyName ?? other.workerProfile?.occupation ?? other.fullName;
     const unread = !m.read && m.recipientId === userId ? 1 : 0;
+    const preview = m.body.startsWith("VCALL:") ? "📹 Video call" : m.body;
     if (!existing) {
-      map.set(other.id, { otherId: other.id, name, role: other.role, last: m.body, lastAt: m.createdAt, unread });
+      map.set(other.id, { otherId: other.id, name, role: other.role, last: preview, lastAt: m.createdAt, unread });
     } else {
       existing.unread += unread;
     }
