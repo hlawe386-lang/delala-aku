@@ -1,0 +1,372 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  WORKER
+  EMPLOYER
+  BROKER
+  OFFICER
+  SUPPORT_STAFF
+}
+
+enum ApplicationStatus {
+  APPLIED
+  ACTIVE
+  INTERVIEW
+  PENDING
+  SHORTLISTED
+  HIRED
+  REJECTED
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  UNDER_REVIEW
+  EXPIRED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  phone        String   @unique
+  email        String?  @unique
+  passwordHash String
+  fullName     String
+  role         Role     @default(WORKER)
+  lang         String   @default("en")
+  isActive     Boolean  @default(true)
+  suspendReason String?
+  failedLoginAttempts Int @default(0)
+  lockedUntil  DateTime?
+  phoneVerified Boolean @default(false)
+  otpCode      String?
+  otpExpires   DateTime?
+  lastLoginAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  workerProfile    WorkerProfile?
+  employerProfile  EmployerProfile?
+  brokerProfile    BrokerProfile?
+  applications     Application[]
+  jobs            Job[]
+  referrals        Referral[]      @relation("BrokerReferrals")
+  referredIn       Referral[]      @relation("ReferredWorker")
+  payments         Payment[]
+  complaints       Complaint[]
+  assignedComplaints Complaint[] @relation("AssignedComplaints")
+  assignedTickets    SupportTicket[] @relation("AssignedTickets")
+  blocksMade         UserBlock[] @relation("BlocksMade")
+  blocksReceived     UserBlock[] @relation("BlocksReceived")
+  verification     Verification?
+  sentMessages     Message[]        @relation("SentMessages")
+  receivedMessages Message[]        @relation("ReceivedMessages")
+  tickets          SupportTicket[]
+  notifications    Notification[]
+  feedbacks        Feedback[]
+  auditLogs        AuditLog[]
+}
+
+model WorkerProfile {
+  id          String  @id @default(cuid())
+  userId      String  @unique
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  occupation  String?
+  skills      String?
+  location    String?
+  experience  Int?
+  idNumber    String?
+  idType      String?
+  dob         DateTime?
+  gender      String?
+  altPhone    String?
+  address     String?
+  kebele      String?
+  education   String?
+  expectedSalary Int?
+  jobType     String?
+  availability String?
+  availabilityDate DateTime?
+  workHistory String?
+  cvUrl       String?
+  photoUrl    String?
+  status      String  @default("PENDING")
+  verified    Boolean @default(false)
+}
+
+model EmployerProfile {
+  id           String  @id @default(cuid())
+  userId       String  @unique
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName  String
+  businessType String?
+  tin          String?
+  address      String?
+  contactPerson String?
+  employeeCount Int?
+  verified     Boolean @default(false)
+}
+
+model Job {
+  id             String   @id @default(cuid())
+  jobNumber      String?
+  title          String
+  category       String?
+  profession     String?
+  department     String?
+  employerId     String?
+  employer       User?    @relation(fields: [employerId], references: [id])
+  location       String?
+  salaryMin      Int?
+  salaryMax      Int?
+  requiredWorkers Int?
+  requiredSkills  String?
+  educationReq    String?
+  experienceReq   Int?
+  workingHours    String?
+  employmentType  String?
+  duration        String?
+  paymentFrequency String?
+  deadline       DateTime?
+  description    String?
+  status         String   @default("OPEN")
+  createdAt      DateTime @default(now())
+
+  applications   Application[]
+  contracts      Contract[]
+  referrals      Referral[]
+  complaints     Complaint[]
+}
+
+model Application {
+  id        String            @id @default(cuid())
+  jobId     String
+  job       Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  workerId  String
+  worker    User              @relation(fields: [workerId], references: [id], onDelete: Cascade)
+  status    ApplicationStatus @default(APPLIED)
+  appliedOn DateTime          @default(now())
+  startDate DateTime?
+  interviewAt DateTime?
+  rejectionReason String?
+
+  contract  Contract?
+}
+
+model Contract {
+  id            String   @id @default(cuid())
+  contractNumber String?
+  applicationId String   @unique
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  jobId         String
+  job           Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  brokerId      String?
+  placementId   String?
+  terms         String?
+  contractType  String?
+  jobType       String?
+  salary        Int?
+  salaryType    String?
+  duration      String?
+  workingHours  String?
+  startDate     DateTime?
+  endDate       DateTime?
+  probation     String?
+  benefits      String?
+  leavePolicy   String?
+  responsibilities String?
+  employerDuties String?
+  employeeDuties String?
+  terminationClause String?
+  disputeClause String?
+  brokerDuty    String?
+  signedDocUrl  String?
+  signedAt      DateTime?
+  workerSignedAt    DateTime?
+  employerSignedAt  DateTime?
+  status        String   @default("DRAFT")
+  amendments    ContractAmendment[]
+}
+
+model ContractAmendment {
+  id         String   @id @default(cuid())
+  contractId String
+  contract   Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  note       String
+  createdBy  String?
+  createdAt  DateTime @default(now())
+}
+
+model BrokerProfile {
+  id         String  @id @default(cuid())
+  userId     String  @unique
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  address    String?
+  idNumber   String?
+  idType     String?
+  brokerCode String? @unique
+  bio        String?
+}
+
+model Referral {
+  id           String   @id @default(cuid())
+  refCode      String?  @unique
+  brokerId     String
+  broker       User     @relation("BrokerReferrals", fields: [brokerId], references: [id])
+  workerId     String?
+  worker       User?    @relation("ReferredWorker", fields: [workerId], references: [id])
+  jobId        String?
+  job          Job?     @relation(fields: [jobId], references: [id])
+  workerName   String?
+  employerName String?
+  commission   Float    @default(0)
+  status       String   @default("PENDING")
+  placementStatus String @default("REFERRED")
+  interviewAt  DateTime?
+  placedAt     DateTime?
+  createdAt    DateTime @default(now())
+  payments     Payment[]
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  paymentCode String?
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  referralId  String?
+  referral    Referral? @relation(fields: [referralId], references: [id])
+  workerId    String?
+  employerId  String?
+  jobId       String?
+  amount      Float
+  currency    String   @default("ETB")
+  description String?
+  kind        String?  @default("COMMISSION")
+  paymentMethod String?
+  txnRef      String?
+  payerName   String?
+  evidenceUrl String?
+  status      String   @default("PENDING")
+  paidAt      DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model Complaint {
+  id             String   @id @default(cuid())
+  caseId         String   @unique
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role           String
+  category       String   @default("OTHER")
+  respondent     String?
+  jobId          String?
+  job            Job?     @relation(fields: [jobId], references: [id])
+  contractId     String?
+  reason         String
+  details        String?
+  evidence       String?
+  evidenceUrl    String?
+  priority       String   @default("NORMAL")
+  status         String   @default("OPEN")
+  assignedToId   String?
+  assignedTo     User?    @relation("AssignedComplaints", fields: [assignedToId], references: [id])
+  investigation  String?
+  resolution     String?
+  appealNote     String?
+  appealedAt     DateTime?
+  closedAt       DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Message {
+  id           String   @id @default(cuid())
+  senderId     String
+  sender       User     @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  recipientId  String
+  recipient    User     @relation("ReceivedMessages", fields: [recipientId], references: [id], onDelete: Cascade)
+  body         String
+  attachmentUrl String?
+  read         Boolean  @default(false)
+  deliveredAt  DateTime?
+  reported     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model UserBlock {
+  id        String   @id @default(cuid())
+  blockerId String
+  blocker   User     @relation("BlocksMade", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId String
+  blocked   User     @relation("BlocksReceived", fields: [blockedId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@unique([blockerId, blockedId])
+}
+
+model SupportTicket {
+  id          String   @id @default(cuid())
+  ticketCode  String?  @unique
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject     String
+  category    String   @default("GENERAL")
+  priority    String   @default("NORMAL")
+  status      String   @default("OPEN")
+  assignedToId String?
+  assignedTo  User?    @relation("AssignedTickets", fields: [assignedToId], references: [id])
+  response    String?
+  resolvedAt  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String   @default("INFO")
+  text      String
+  link      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String?
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+}
+
+model Verification {
+  id          String             @id @default(cuid())
+  userId      String             @unique
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role        Role
+  documents   String?
+  status      VerificationStatus @default(PENDING)
+  refNumber   String?
+  reviewNote  String?
+  reviewedBy  String?
+  reviewedAt  DateTime?
+  createdAt   DateTime           @default(now())
+}

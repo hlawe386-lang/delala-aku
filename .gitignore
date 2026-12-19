@@ -39,3 +39,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# uploaded files
+/public/uploads/
+/backups/
+
+# local database & runtime artifacts
+/dev.db
+/dev.db-journal
+*.db-journal
+
+# temp/debug artifacts
+delala-docx-tmp/
+pdf-pages/
+eng.traineddata
+ocr*.js
+ocr_out.txt
+DELALA_extracted.txt
+dev-server.log
+dev.log
+check-links.cjs
