@@ -161,7 +161,7 @@ export default async function DashboardMock({ t }: { t: Dict }) {
                 </p>
                 <p className="inline-flex items-center gap-1 text-xs font-bold text-brand-700">
                   <Phone className="h-3 w-3" />
-                  +251-911-123456
+                  +251-940-140-007
                 </p>
               </div>
             </div>

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { AtSign, Mail, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone, Send } from "lucide-react";
 import type { Dict } from "@/lib/i18n";
 
 const linkHrefs: Record<string, string> = {
   about: "/",
   careers: "/register",
-  contact: "mailto:info@delala.et",
+  contact: "tel:+251940140007",
   blog: "/jobs",
   findJobs: "/jobs",
   myApplications: "/worker/applications",
@@ -62,34 +62,44 @@ export default function Footer({ t }: { t: Dict }) {
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-gold-400" />
-                +251-911-123456
+                +251-940-140-007
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-gold-400" />
-                info@delala.et
+                <Send className="h-4 w-4 text-gold-400" />
+                @alemu_tesfay
+              </p>
+              <p className="flex items-center gap-2">
+                <span className="flex h-4 w-4 items-center justify-center text-[11px] font-black text-gold-400">
+                  f
+                </span>
+                Delala Axum
               </p>
             </div>
             <div className="mt-5 flex gap-2">
               <a
-                href="mailto:info@delala.et"
-                aria-label="Email"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-brand-100 transition hover:bg-gold-400 hover:text-brand-950"
-              >
-                <Mail className="h-4 w-4" />
-              </a>
-              <a
-                href="tel:+251911123456"
+                href="tel:+251940140007"
                 aria-label="Phone"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-brand-100 transition hover:bg-gold-400 hover:text-brand-950"
               >
                 <Phone className="h-4 w-4" />
               </a>
               <a
-                href="https://t.me/delala"
+                href="https://t.me/alemu_tesfay"
+                target="_blank"
+                rel="noreferrer"
                 aria-label="Telegram"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-brand-100 transition hover:bg-gold-400 hover:text-brand-950"
               >
-                <AtSign className="h-4 w-4" />
+                <Send className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/t682wa5cv9"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-sm font-black text-brand-100 transition hover:bg-gold-400 hover:text-brand-950"
+              >
+                f
               </a>
             </div>
           </div>

@@ -23,8 +23,8 @@ export default function TopBar({ t, lang }: { t: Dict; lang: Lang }) {
             <Bell className="h-3.5 w-3.5" />
           </Link>
           <a
-            href="mailto:info@delala.et"
-            aria-label="Help"
+            href="tel:+251940140007"
+            aria-label="Call us"
             className="rounded-full p-1.5 transition hover:bg-white/10"
           >
             <HelpCircle className="h-3.5 w-3.5" />
