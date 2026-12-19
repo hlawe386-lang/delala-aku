@@ -777,6 +777,7 @@ const en = {
     report: "Report abuse",
     blockedUsers: "Blocked users",
     reportedMsg: "Reported",
+    videoCall: "Video Call",
   },
   notifyPage: {
     title: "Notifications",
@@ -1843,6 +1844,7 @@ const ti: typeof en = {
     report: "አጠቃቀም ሪፖርት አድርግ",
     blockedUsers: "የታገዱ ተጠቃሚዎች",
     reportedMsg: "ተሪፖርት ተደርጓል",
+    videoCall: "ቪዲዮ ጥሪ",
   },
   notifyPage: {
     title: "ማሳወቂያዎች",

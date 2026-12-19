@@ -1,0 +1,52 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { ArrowLeft, Video } from "lucide-react";
+import { getSessionUser } from "@/lib/auth";
+import { videoRoomParticipants } from "@/lib/video";
+
+export default async function VideoPage({
+  params,
+}: {
+  params: Promise<{ room: string }>;
+}) {
+  const { room } = await params;
+  const user = await getSessionUser();
+
+  if (!user) redirect("/login");
+
+  const participants = videoRoomParticipants(room);
+  if (!participants || !participants.includes(user.id)) {
+    redirect("/messages");
+  }
+
+  const src = `https://meet.jit.si/${encodeURIComponent(room)}?${new URLSearchParams({
+    "config.prejoinPageEnabled": "true",
+    "config.startWithAudioMuted": "false",
+    "userInfo.displayName": user.fullName || user.phone,
+  }).toString()}`;
+
+  return (
+    <div className="flex h-dvh flex-col bg-brand-950">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
+        <Link
+          href="/messages"
+          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-brand-100 transition hover:bg-white/10"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Messages
+        </Link>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-300">
+          <Video className="h-3.5 w-3.5 text-gold-400" />
+          Delala Video Call
+        </span>
+        <span className="w-16" />
+      </div>
+      <iframe
+        src={src}
+        allow="camera; microphone; fullscreen; display-capture; autoplay"
+        className="min-h-0 w-full flex-1 border-0"
+        title="Delala video call"
+      />
+    </div>
+  );
+}

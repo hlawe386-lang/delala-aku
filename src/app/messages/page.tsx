@@ -2,7 +2,7 @@ export const instant = false;
 
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { MessageSquare } from "lucide-react";
+import { MessageSquare, Video } from "lucide-react";
 import { type Lang, dictionaries } from "@/lib/i18n";
 import { workerShell } from "@/lib/worker-shell";
 import { employerShell } from "@/lib/employer-shell";
@@ -20,6 +20,7 @@ import {
   getThread,
 } from "@/lib/queries";
 import { searchMessages } from "@/app/actions";
+import { videoRoomFor } from "@/lib/video";
 
 function shellFor(user: { role: string } | null, lang: Lang) {
   if (user?.role === "EMPLOYER") return employerShell(lang);
@@ -187,11 +188,23 @@ export default async function MessagesPage({
               <div className="border-b border-stone-100 px-5 py-3">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="text-sm font-bold text-brand-950">{otherName}</h2>
-                  <BlockButtons
-                    userId={otherId}
-                    blocked={blocked.some((b) => b.id === otherId)}
-                    m={m}
-                  />
+                  <div className="flex items-center gap-2">
+                    {user && (
+                      <Link
+                        href={`/video/${videoRoomFor(user.id, otherId)}`}
+                        target="_blank"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-brand-600"
+                      >
+                        <Video className="h-3.5 w-3.5" />
+                        {m.videoCall}
+                      </Link>
+                    )}
+                    <BlockButtons
+                      userId={otherId}
+                      blocked={blocked.some((b) => b.id === otherId)}
+                      m={m}
+                    />
+                  </div>
                 </div>
               </div>
               <div className="max-h-[380px] flex-1 space-y-3 overflow-y-auto p-5">
