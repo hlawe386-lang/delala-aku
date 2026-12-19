@@ -6,10 +6,13 @@ import { videoRoomParticipants } from "@/lib/video";
 
 export default async function VideoPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ room: string }>;
+  searchParams: Promise<{ audio?: string }>;
 }) {
   const { room } = await params;
+  const { audio } = await searchParams;
   const user = await getSessionUser();
 
   if (!user) redirect("/login");
@@ -19,11 +22,15 @@ export default async function VideoPage({
     redirect("/messages");
   }
 
-  const src = `https://meet.jit.si/${encodeURIComponent(room)}?${new URLSearchParams({
+  const opts: Record<string, string> = {
     "config.prejoinPageEnabled": "true",
     "config.startWithAudioMuted": "false",
     "userInfo.displayName": user.fullName || user.phone,
-  }).toString()}`;
+  };
+  if (audio === "1") {
+    opts["config.startWithVideoMuted"] = "true";
+  }
+  const src = `https://meet.jit.si/${encodeURIComponent(room)}?${new URLSearchParams(opts).toString()}`;
 
   return (
     <div className="flex h-dvh flex-col bg-brand-950">

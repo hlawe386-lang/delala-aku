@@ -191,11 +191,19 @@ export default async function MessagesPage({
                   <h2 className="text-sm font-bold text-brand-950">{otherName}</h2>
                   <div className="flex items-center gap-2">
                     {user && (
-                      <VideoCallButton
-                        otherUserId={otherId}
-                        room={videoRoomFor(user.id, otherId)}
-                        label={m.videoCall}
-                      />
+                      <>
+                        <VideoCallButton
+                          otherUserId={otherId}
+                          room={videoRoomFor(user.id, otherId)}
+                          label={m.videoCall}
+                        />
+                        <VideoCallButton
+                          otherUserId={otherId}
+                          room={videoRoomFor(user.id, otherId)}
+                          label={m.voiceCall}
+                          audioOnly
+                        />
+                      </>
                     )}
                     <BlockButtons
                       userId={otherId}
