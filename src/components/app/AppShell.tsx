@@ -23,6 +23,50 @@ export type NavItem = {
   icon: LucideIcon;
 };
 
+type GroupKey =
+  | "groupOverview"
+  | "groupJobs"
+  | "groupMoney"
+  | "groupRecords"
+  | "groupComms"
+  | "groupHelp"
+  | "groupAccount"
+  | "groupSystem";
+
+const DASHBOARDS = new Set([
+  "/worker",
+  "/employer",
+  "/broker",
+  "/verification",
+  "/recruitment",
+  "/support",
+]);
+
+function groupOf(href: string): GroupKey {
+  if (DASHBOARDS.has(href)) return "groupOverview";
+  if (/^\/verification\//.test(href)) return "groupRecords";
+  if (/post-job|\/jobs|applicants|shortlist|interviews|\/hire|matching|\/workers|\/employers/.test(href))
+    return "groupJobs";
+  if (/payments|commissions|earnings/.test(href)) return "groupMoney";
+  if (/contracts|agreements|referrals|reports/.test(href)) return "groupRecords";
+  if (/messages|notifications/.test(href)) return "groupComms";
+  if (/support|complaints/.test(href)) return "groupHelp";
+  if (/profile|settings/.test(href)) return "groupAccount";
+  if (/admin|labor|system/.test(href)) return "groupSystem";
+  return "groupOverview";
+}
+
+function groupNav(nav: NavItem[]) {
+  const groups = new Map<GroupKey, NavItem[]>();
+  for (const item of nav) {
+    const g = groupOf(item.href);
+    const list = groups.get(g) ?? [];
+    list.push(item);
+    groups.set(g, list);
+  }
+  return [...groups.entries()];
+}
+
 function NavLinks({
   nav,
   active,
@@ -131,11 +175,15 @@ export default async function AppShell({
 
         <div className="relative mx-5 mb-3 h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent" />
 
-        <p className="relative px-6 pb-2 text-[10px] font-black uppercase tracking-[0.18em] text-brand-400">
-          Menu
-        </p>
         <nav className="relative flex-1 space-y-1 overflow-y-auto scroll-slim px-3 pb-4">
-          <NavLinks nav={nav} active={active} />
+          {groupNav(nav).map(([group, items]) => (
+            <div key={group} className="pt-2 first:pt-0">
+              <p className="px-3 pb-1 text-[9px] font-black uppercase tracking-[0.16em] text-brand-500">
+                {t.ui[group]}
+              </p>
+              <NavLinks nav={items} active={active} />
+            </div>
+          ))}
         </nav>
 
         <div className="relative border-t border-white/10 p-4">
@@ -192,7 +240,14 @@ export default async function AppShell({
                   </div>
                 </div>
                 <nav className="space-y-0.5">
-                  <NavLinks nav={nav} active={active} variant="light" />
+                  {groupNav(nav).map(([group, items]) => (
+                    <div key={group}>
+                      <p className="px-3 pb-1 pt-2 text-[9px] font-black uppercase tracking-[0.16em] text-stone-400">
+                        {t.ui[group]}
+                      </p>
+                      <NavLinks nav={items} active={active} variant="light" />
+                    </div>
+                  ))}
                 </nav>
                 <form action={logout} className="mt-2 border-t border-stone-100 pt-2">
                   <button className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">

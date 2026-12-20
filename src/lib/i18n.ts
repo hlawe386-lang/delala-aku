@@ -1124,6 +1124,14 @@ const en = {
     selectRecords: "Select records",
     savedJobs: "Saved jobs",
     allJobs: "All jobs",
+    groupOverview: "Overview",
+    groupJobs: "Jobs & Hiring",
+    groupMoney: "Money",
+    groupRecords: "Records",
+    groupComms: "Messages",
+    groupHelp: "Help",
+    groupAccount: "Account",
+    groupSystem: "System",
   },
 };
 
@@ -2245,6 +2253,14 @@ const ti: typeof en = {
     selectRecords: "መዝገቦችን ምረጥ",
     savedJobs: "የተቀመጡ ስራዎች",
     allJobs: "ከሁሉም ስራዎች",
+    groupOverview: "አጠቃላይ እይታ",
+    groupJobs: "ስራዎች እና ቅጥር",
+    groupMoney: "ገንዘብ",
+    groupRecords: "መዝገቦች",
+    groupComms: "መልዕክቶች",
+    groupHelp: "እገዛ",
+    groupAccount: "መለያ",
+    groupSystem: "ስርዓት",
   },
 };
 
@@ -3397,6 +3413,14 @@ const am: typeof en = {
     selectRecords: "መዝገቦችን ምረጥ",
     savedJobs: "የተቀመጡ ስራዎች",
     allJobs: "ከሁሉም ስራዎች",
+    groupOverview: "አጠቃላይ እይታ",
+    groupJobs: "ስራዎች እና ቅጥር",
+    groupMoney: "ገንዘብ",
+    groupRecords: "መዝገቦች",
+    groupComms: "መልዕክቶች",
+    groupHelp: "እገዛ",
+    groupAccount: "መለያ",
+    groupSystem: "ስርዓት",
   },
 };
 
