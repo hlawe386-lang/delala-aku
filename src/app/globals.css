@@ -202,6 +202,36 @@ body {
   }
 }
 
+/* Premium card hover — every white rounded card inside page content lifts
+   smoothly with a deeper shadow and green border tint. Scoped to <main>
+   so overlays/dropdowns in the header are unaffected. */
+@media (hover: hover) and (pointer: fine) {
+  main div[class*="rounded-2xl"][class*="bg-white"],
+  main section[class*="rounded-2xl"][class*="bg-white"],
+  main article[class*="rounded-2xl"][class*="bg-white"],
+  main .card-premium {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+  main div[class*="rounded-2xl"][class*="bg-white"]:hover,
+  main section[class*="rounded-2xl"][class*="bg-white"]:hover,
+  main article[class*="rounded-2xl"][class*="bg-white"]:hover,
+  main .card-premium:hover {
+    transform: translateY(-2px);
+    border-color: rgb(27 111 76 / 0.25);
+    box-shadow:
+      0 12px 32px -12px rgb(6 35 27 / 0.22),
+      0 2px 6px rgb(6 35 27 / 0.05);
+  }
+}
+
+/* Table row hover accent */
+main tbody tr {
+  transition: background-color 0.15s ease;
+}
+
 /* ── Dark mode ──────────────────────────────────────────────────── */
 .dark {
   color-scheme: dark;
