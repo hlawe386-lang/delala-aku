@@ -134,7 +134,7 @@ export default async function JobBoard({
                   <ShareButton
                     label={t.ui.share}
                     copiedLabel={t.ui.linkCopied}
-                    shareUrl={`/jobs?q=${encodeURIComponent(job.title)}`}
+                    shareUrl={`/jobs/${job.id}`}
                   />
                   {user && (
                     <FavoriteButton
@@ -150,7 +150,7 @@ export default async function JobBoard({
               </div>
 
               <h3 className="mt-4 text-lg font-extrabold leading-snug text-brand-950 transition group-hover:text-brand-700">
-                {job.title}
+                <Link href={`/jobs/${job.id}`}>{job.title}</Link>
               </h3>
 
               <div className="mt-3 space-y-1.5 text-sm text-stone-500">
@@ -194,7 +194,7 @@ export default async function JobBoard({
               </div>
 
               <Link
-                href="/worker/jobs"
+                href={`/jobs/${job.id}`}
                 className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-800 px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-brand-700"
               >
                 {j.apply}

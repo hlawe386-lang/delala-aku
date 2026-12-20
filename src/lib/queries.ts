@@ -59,6 +59,21 @@ export async function getOpenJobs() {
   }));
 }
 
+export async function getJobById(id: string) {
+  await expireStaleJobs();
+  const j = await prisma.job.findUnique({
+    where: { id },
+    include: jobInclude,
+  });
+  if (!j) return null;
+  return {
+    ...j,
+    displayEmployer: employerName(j.employer),
+    displaySalary: formatSalary(j.salaryMin, j.salaryMax),
+    displayDate: formatDate(j.createdAt),
+  };
+}
+
 export function toWorkerJob(j: JobWithEmployer): WorkerJob {
   return {
     id: j.id,

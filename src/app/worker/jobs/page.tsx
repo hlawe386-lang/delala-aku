@@ -1,6 +1,7 @@
 export const instant = false;
 
 import { cookies } from "next/headers";
+import Link from "next/link";
 import { MapPin, Send } from "lucide-react";
 import { type Lang } from "@/lib/i18n";
 import { workerShell } from "@/lib/worker-shell";
@@ -114,7 +115,11 @@ export default async function WorkerJobsPage({
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-bold text-brand-950">{job.title}</h3>
+                  <h3 className="font-bold text-brand-950">
+                    <Link href={`/jobs/${job.id}`} className="transition hover:text-brand-600 hover:underline">
+                      {job.title}
+                    </Link>
+                  </h3>
                   {user && (
                     <FavoriteButton
                       jobId={job.id}
