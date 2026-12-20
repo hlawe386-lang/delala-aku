@@ -1109,6 +1109,8 @@ const en = {
     approveSelected: "Approve selected",
     rejectSelected: "Reject selected",
     selectRecords: "Select records",
+    savedJobs: "Saved jobs",
+    allJobs: "All jobs",
   },
 };
 
@@ -2215,6 +2217,8 @@ const ti: typeof en = {
     approveSelected: "የተመረጡትን አጽድ",
     rejectSelected: "የተመረጡትን አትስጥ",
     selectRecords: "መዝገቦችን ምረጥ",
+    savedJobs: "የተቀመጡ ስራዎች",
+    allJobs: "ከሁሉም ስራዎች",
   },
 };
 
@@ -3352,6 +3356,8 @@ const am: typeof en = {
     approveSelected: "የተመረጡትን አጽድ",
     rejectSelected: "የተመረጡትን አትስጥ",
     selectRecords: "መዝገቦችን ምረጥ",
+    savedJobs: "የተቀመጡ ስራዎች",
+    allJobs: "ከሁሉም ስራዎች",
   },
 };
 

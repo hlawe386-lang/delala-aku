@@ -8,12 +8,13 @@ import AppShell from "@/components/app/AppShell";
 import EmptyState from "@/components/app/EmptyState";
 import { applyToJob } from "@/app/actions";
 import { getSessionUser } from "@/lib/auth";
-import { getAppliedJobIds, getOpenJobs } from "@/lib/queries";
+import { getAppliedJobIds, getOpenJobs, getFavoriteJobIds, getFavoriteJobs } from "@/lib/queries";
+import FavoriteButton from "@/components/jobs/FavoriteButton";
 
 export default async function WorkerJobsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; location?: string }>;
+  searchParams: Promise<{ category?: string; location?: string; saved?: string }>;
 }) {
   const store = await cookies();
   const lang = (store.get("lang")?.value as Lang) || "en";
@@ -22,8 +23,11 @@ export default async function WorkerJobsPage({
   const sp = await searchParams;
   const category = sp.category?.trim() || "";
   const location = sp.location?.trim() || "";
+  const savedOnly = sp.saved === "1";
   const allJobs = user ? await getOpenJobs() : [];
-  const jobs = allJobs.filter(
+  const jobs = savedOnly && user
+    ? await getFavoriteJobs(user.id)
+    : allJobs.filter(
     (j) =>
       (!category ||
         (j.category ?? j.profession ?? "General")
@@ -32,6 +36,7 @@ export default async function WorkerJobsPage({
       (!location || (j.location ?? "").toLowerCase().includes(location.toLowerCase()))
   );
   const appliedIds = user ? await getAppliedJobIds(user.id) : new Set<string>();
+  const favIds = user ? await getFavoriteJobIds(user.id) : new Set<string>();
 
   return (
     <AppShell
@@ -81,6 +86,24 @@ export default async function WorkerJobsPage({
 
         {/* Results */}
         <div className="space-y-3">
+          <div className="flex gap-2">
+            <a
+              href="/worker/jobs"
+              className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                !savedOnly ? "bg-brand-700 text-white" : "bg-white text-stone-500 ring-1 ring-brand-100 hover:bg-brand-50"
+              }`}
+            >
+              {t.ui.allJobs}
+            </a>
+            <a
+              href="/worker/jobs?saved=1"
+              className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                savedOnly ? "bg-brand-700 text-white" : "bg-white text-stone-500 ring-1 ring-brand-100 hover:bg-brand-50"
+              }`}
+            >
+              {t.ui.savedJobs}
+            </a>
+          </div>
           {jobs.length === 0 && (
             <EmptyState title={w.availableJobs} message="Check back soon for new openings." />
           )}
@@ -92,6 +115,13 @@ export default async function WorkerJobsPage({
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-bold text-brand-950">{job.title}</h3>
+                  {user && (
+                    <FavoriteButton
+                      jobId={job.id}
+                      initial={favIds.has(job.id)}
+                      label={t.ui.favorite}
+                    />
+                  )}
                   {job.jobNumber && (
                     <span className="rounded-full bg-stone-100 px-2 py-0.5 font-mono text-[10px] font-bold text-stone-500">
                       {job.jobNumber}

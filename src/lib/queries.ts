@@ -2058,6 +2058,20 @@ export async function getFavoriteJobIds(userId?: string) {
   return new Set(favs.map((f) => f.jobId));
 }
 
+export async function getFavoriteJobs(userId: string) {
+  const favs = await prisma.favoriteJob.findMany({
+    where: { userId, job: { status: "OPEN" } },
+    include: { job: { include: jobInclude } },
+    orderBy: { createdAt: "desc" },
+  });
+  return favs.map((f) => ({
+    ...f.job,
+    displayEmployer: employerName(f.job.employer),
+    displaySalary: formatSalary(f.job.salaryMin, f.job.salaryMax),
+    displayDate: formatDate(f.job.createdAt),
+  }));
+}
+
 export async function getEmployerRatingMap(ids: (string | null | undefined)[]) {
   const uniq = [...new Set(ids.filter((x): x is string => Boolean(x)))];
   const map: Record<string, { avg: number; count: number }> = {};
