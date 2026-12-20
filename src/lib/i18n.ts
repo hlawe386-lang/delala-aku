@@ -624,6 +624,9 @@ const en = {
     dashboard: "Dashboard",
     rights: "All rights reserved.",
     together: "Together for Employment in Axum",
+    terms: "Terms of Service",
+    privacy: "Privacy Policy",
+    refund: "Refund Policy",
   },
   agreements: {
     title: "Employment Contract & Agreement Management",
@@ -1693,6 +1696,9 @@ const ti: typeof en = {
     dashboard: "ዳሽቦርድ",
     rights: "ሁሉም መብቶች የተጠበቁ ናቸው።",
     together: "ለቅጥር በአክሱም በአንድነት",
+    terms: "የአገልግሎት ውሎች",
+    privacy: "የግላዊነት ፖሊሲ",
+    refund: "የተመላሽ ፖሊሲ",
   },
   agreements: {
     title: "የቅጥር ውል እና ስምምነት አስተዳደር",

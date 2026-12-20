@@ -3,7 +3,7 @@ import { MapPin, Phone, Send } from "lucide-react";
 import type { Dict } from "@/lib/i18n";
 
 const linkHrefs: Record<string, string> = {
-  about: "/",
+  about: "/about",
   careers: "/register",
   contact: "tel:+251940140007",
   blog: "/jobs",
@@ -129,6 +129,17 @@ export default function Footer({ t }: { t: Dict }) {
           <p>
             © 2026 DELALA — {f.rights}
           </p>
+          <div className="flex items-center gap-4">
+            <Link href="/terms" className="transition hover:text-white">
+              {f.terms}
+            </Link>
+            <Link href="/privacy" className="transition hover:text-white">
+              {f.privacy}
+            </Link>
+            <Link href="/refund" className="transition hover:text-white">
+              {f.refund}
+            </Link>
+          </div>
           <p className="font-medium text-brand-200/80">{f.together}</p>
         </div>
       </div>

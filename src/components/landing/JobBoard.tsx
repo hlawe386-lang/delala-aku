@@ -106,11 +106,13 @@ export default async function JobBoard({
                     {(job.displayEmployer || "D").charAt(0)}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-stone-500">
-                      {job.displayEmployer}
+                    <p className="flex items-center gap-1 truncate text-sm font-bold text-stone-500">
+                      <span className="truncate">{job.displayEmployer}</span>
+                      {job.employer?.employerProfile?.verified && (
+                        <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-brand-600" />
+                      )}
                     </p>
                     <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
-                      <BadgeCheck className="h-3.5 w-3.5 text-gold-500" />
                       {job.category ?? job.profession ?? "General"}
                     </p>
                   </div>

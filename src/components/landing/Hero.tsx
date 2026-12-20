@@ -42,6 +42,15 @@ export default async function Hero({ t }: { t: Dict }) {
       {/* ambient glows */}
       <div className="pointer-events-none absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-brand-600/30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-gold-500/15 blur-3xl" />
+      {/* subtle real-world photo texture */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.14]"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2000&auto=format&fit=crop')",
+        }}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-950/70 via-brand-950/80 to-brand-950" />
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.13]"
         style={{

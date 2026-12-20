@@ -23,6 +23,12 @@ export const metadata: Metadata = {
   title: "Delala — Axum Labor & Job Brokerage",
   description:
     "Connect workers with employers in Axum. Find jobs, hire talent, sign secure contracts and get paid — all on Delala.",
+  applicationName: "Delala",
+  appleWebApp: {
+    capable: true,
+    title: "Delala",
+    statusBarStyle: "default",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
