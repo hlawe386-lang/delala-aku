@@ -19,10 +19,24 @@ export async function saveUpload(
 
   const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
   const filename = `${randomUUID()}.${ext}`;
-  await mkdir(UPLOAD_DIR, { recursive: true });
-  await writeFile(
-    path.join(UPLOAD_DIR, filename),
-    Buffer.from(await file.arrayBuffer())
-  );
-  return `/uploads/${filename}`;
+  const buffer = Buffer.from(await file.arrayBuffer());
+
+  // Vercel serverless has a read-only filesystem — use Vercel Blob when configured.
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const { put } = await import("@vercel/blob");
+    const blob = await put(`uploads/${filename}`, buffer, {
+      access: "public",
+      contentType: file.type,
+    });
+    return blob.url;
+  }
+
+  // Local dev fallback — never crash the caller if the FS is unavailable.
+  try {
+    await mkdir(UPLOAD_DIR, { recursive: true });
+    await writeFile(path.join(UPLOAD_DIR, filename), buffer);
+    return `/uploads/${filename}`;
+  } catch {
+    return null;
+  }
 }
