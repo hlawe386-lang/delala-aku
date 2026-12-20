@@ -76,6 +76,8 @@ model User {
   notifications    Notification[]
   feedbacks        Feedback[]
   auditLogs        AuditLog[]
+  reviewsGiven     Review[]        @relation("ReviewsGiven")
+  reviewsReceived  Review[]        @relation("ReviewsReceived")
 }
 
 model WorkerProfile {
@@ -197,6 +199,7 @@ model Contract {
   employerSignedAt  DateTime?
   status        String   @default("DRAFT")
   amendments    ContractAmendment[]
+  reviews       Review[]
 }
 
 model ContractAmendment {
@@ -395,4 +398,19 @@ model Upload {
   data        Bytes
   contentType String
   createdAt   DateTime @default(now())
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  contractId String
+  contract   Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  reviewerId String
+  reviewer   User     @relation("ReviewsGiven", fields: [reviewerId], references: [id], onDelete: Cascade)
+  revieweeId String
+  reviewee   User     @relation("ReviewsReceived", fields: [revieweeId], references: [id], onDelete: Cascade)
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  @@unique([contractId, reviewerId])
 }

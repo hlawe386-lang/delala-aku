@@ -214,6 +214,10 @@ export async function getWorkerContracts(workerId: string) {
     include: {
       job: { include: { employer: { include: { employerProfile: true } } } },
       application: { include: { worker: true } },
+      reviews: {
+        include: { reviewer: { select: { id: true, fullName: true } } },
+        orderBy: { createdAt: "desc" },
+      },
     },
     orderBy: { id: "desc" },
   });
@@ -228,6 +232,9 @@ export async function getWorkerContracts(workerId: string) {
     status: c.status,
     signedAt: c.signedAt ? formatDate(c.signedAt) : null,
     terms: c.terms,
+    revieweeId: c.job.employerId,
+    myReview: c.reviews.find((r) => r.reviewerId === workerId) ?? null,
+    reviews: c.reviews,
   }));
 }
 
@@ -237,6 +244,10 @@ export async function getEmployerContracts(employerId: string) {
     include: {
       job: true,
       application: { include: { worker: { include: { workerProfile: true } } } },
+      reviews: {
+        include: { reviewer: { select: { id: true, fullName: true } } },
+        orderBy: { createdAt: "desc" },
+      },
     },
     orderBy: { id: "desc" },
   });
@@ -244,11 +255,39 @@ export async function getEmployerContracts(employerId: string) {
     id: c.id,
     jobTitle: c.job.title,
     worker: c.application.worker.fullName,
+    workerId: c.application.workerId,
     profession: c.application.worker.workerProfile?.occupation ?? "—",
     status: c.status,
     signedAt: c.signedAt ? formatDate(c.signedAt) : null,
     terms: c.terms,
+    revieweeId: c.application.workerId,
+    myReview: c.reviews.find((r) => r.reviewerId === employerId) ?? null,
+    reviews: c.reviews,
   }));
+}
+
+export async function getUserRating(userId: string) {
+  const reviews = await prisma.review.findMany({
+    where: { revieweeId: userId },
+    include: { reviewer: { select: { fullName: true } } },
+    orderBy: { createdAt: "desc" },
+    take: 20,
+  });
+  const avg =
+    reviews.length > 0
+      ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length
+      : 0;
+  return {
+    avg: Math.round(avg * 10) / 10,
+    count: reviews.length,
+    reviews: reviews.map((r) => ({
+      id: r.id,
+      rating: r.rating,
+      comment: r.comment,
+      reviewer: r.reviewer.fullName,
+      date: formatDate(r.createdAt),
+    })),
+  };
 }
 
 const REFERRAL_STATUS_KEY: Record<string, string> = {

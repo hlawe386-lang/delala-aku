@@ -7,7 +7,9 @@ import { workerShell } from "@/lib/worker-shell";
 import AppShell from "@/components/app/AppShell";
 import EmptyState from "@/components/app/EmptyState";
 import WorkerProfileForm from "@/components/worker/WorkerProfileForm";
+import ReviewList, { Stars } from "@/components/reviews/ReviewList";
 import { getSessionUser } from "@/lib/auth";
+import { getUserRating } from "@/lib/queries";
 
 export default async function WorkerProfilePage() {
   const store = await cookies();
@@ -16,6 +18,7 @@ export default async function WorkerProfilePage() {
   const { w, nav } = workerShell(lang);
   const user = await getSessionUser();
   const p = user?.workerProfile;
+  const rating = user ? await getUserRating(user.id) : null;
 
   return (
     <AppShell
@@ -78,6 +81,18 @@ export default async function WorkerProfilePage() {
               workHistory: p.workHistory ?? "",
             }}
           />
+          {rating && rating.count > 0 && (
+            <div className="mt-6 border-t border-stone-100 pt-4">
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm font-extrabold text-brand-950">{t.reviews.title}</h3>
+                <Stars rating={rating.avg} />
+                <span className="text-xs font-bold text-stone-600">
+                  {rating.avg} ({rating.count} {t.reviews.reviews})
+                </span>
+              </div>
+              <ReviewList labels={t.reviews} reviews={rating.reviews} />
+            </div>
+          )}
         </div>
       )}
     </AppShell>

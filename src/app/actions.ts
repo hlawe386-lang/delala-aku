@@ -1892,3 +1892,53 @@ export async function updateBranding(
   revalidatePath("/system");
   return { ok: true };
 }
+
+export async function submitReview(
+  _prev: ActionResult | null,
+  fd: FormData
+): Promise<ActionResult> {
+  const user = await getSessionUser();
+  if (!user) return { ok: false, error: "Not allowed" };
+
+  const contractId = str(fd, "contractId");
+  const rating = parseInt(str(fd, "rating"), 10);
+  const comment = str(fd, "comment") || null;
+  if (!contractId || !rating || rating < 1 || rating > 5) {
+    return { ok: false, error: "Invalid review" };
+  }
+
+  const contract = await prisma.contract.findUnique({
+    where: { id: contractId },
+    include: {
+      application: { select: { workerId: true } },
+      job: { select: { employerId: true, title: true } },
+    },
+  });
+  if (!contract) return { ok: false, error: "Contract not found" };
+  if (contract.status !== "SIGNED") {
+    return { ok: false, error: "Reviews are available after the contract is signed" };
+  }
+
+  const workerId = contract.application.workerId;
+  const employerId = contract.job.employerId;
+  const revieweeId =
+    user.id === workerId ? employerId : user.id === employerId ? workerId : null;
+  if (!revieweeId) return { ok: false, error: "Not your contract" };
+
+  const existing = await prisma.review.findUnique({
+    where: { contractId_reviewerId: { contractId, reviewerId: user.id } },
+  });
+  if (existing) return { ok: false, error: "You already reviewed this contract" };
+
+  await prisma.review.create({
+    data: { contractId, reviewerId: user.id, revieweeId, rating, comment },
+  });
+  await notify(revieweeId, `${user.fullName} left you a ${rating}-star review`, "/messages");
+  await audit(user.id, "review.created", "Contract", contractId, `Rating ${rating}`);
+
+  revalidatePath("/worker/contracts");
+  revalidatePath("/employer/contracts");
+  revalidatePath("/worker/profile");
+  revalidatePath("/employer/profile");
+  return { ok: true };
+}

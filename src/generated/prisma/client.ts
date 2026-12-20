@@ -146,3 +146,8 @@ export type Setting = Prisma.SettingModel
  * 
  */
 export type Upload = Prisma.UploadModel
+/**
+ * Model Review
+ * 
+ */
+export type Review = Prisma.ReviewModel

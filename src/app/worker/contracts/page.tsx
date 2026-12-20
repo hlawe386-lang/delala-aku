@@ -9,6 +9,8 @@ import EmptyState from "@/components/app/EmptyState";
 import { getSessionUser } from "@/lib/auth";
 import { getWorkerContracts } from "@/lib/queries";
 import { signContract } from "@/app/actions";
+import ReviewForm from "@/components/reviews/ReviewForm";
+import ReviewList from "@/components/reviews/ReviewList";
 
 const statusStyle: Record<string, string> = {
   ISSUED: "bg-sky-100 text-sky-700",
@@ -75,6 +77,26 @@ export default async function WorkerContractsPage() {
                     {w.signContract}
                   </button>
                 </form>
+              )}
+              {c.status === "SIGNED" && (
+                <div className="mt-3">
+                  {c.myReview ? (
+                    <p className="text-xs font-semibold text-stone-500">
+                      {t.reviews.alreadyReviewed} — ★ {c.myReview.rating}/5
+                    </p>
+                  ) : (
+                    <ReviewForm contractId={c.id} labels={t.reviews} />
+                  )}
+                  <ReviewList
+                    labels={t.reviews}
+                    reviews={c.reviews.map((r) => ({
+                      rating: r.rating,
+                      comment: r.comment,
+                      reviewer: r.reviewer.fullName,
+                      date: r.createdAt ? new Date(r.createdAt).toLocaleDateString() : null,
+                    }))}
+                  />
+                </div>
               )}
             </div>
           ))}

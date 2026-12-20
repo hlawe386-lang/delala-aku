@@ -1076,6 +1076,18 @@ const en = {
     sectorDemand: "Demand by Profession",
     monthlyTrend: "Monthly Applications Trend",
   },
+  reviews: {
+    title: "Reviews & Ratings",
+    leaveReview: "Leave a review",
+    yourRating: "Your rating",
+    comment: "Comment (optional)",
+    submit: "Submit review",
+    thanks: "Thank you for your review!",
+    alreadyReviewed: "Review submitted",
+    noReviews: "No reviews yet.",
+    avgRating: "Average rating",
+    reviews: "reviews",
+  },
 };
 
 const ti: typeof en = {
@@ -2147,6 +2159,18 @@ const ti: typeof en = {
     shortage: "እጥረት",
     sectorDemand: "በሙያ የስራ ፍላጎት",
     monthlyTrend: "ወርሃዊ የማመልከት አዝማሚያ",
+  },
+  reviews: {
+    title: "ግምገማዎችና ደረጃዎች",
+    leaveReview: "ግምገማ ይተው",
+    yourRating: "የእርስዎ ደረጃ",
+    comment: "አስተያየት (አማራጭ)",
+    submit: "ግምገማ አስገባ",
+    thanks: "ስለ ግምገማዎ እናመሰግናለን!",
+    alreadyReviewed: "ግምገማ ተልኳል",
+    noReviews: "እስካሁን ግምገማዎች የሉም።",
+    avgRating: "አማካይ ደረጃ",
+    reviews: "ግምገማዎች",
   },
 };
 
@@ -3235,6 +3259,19 @@ const am: typeof en = {
     shortage: "እጥረት",
     sectorDemand: "ፍላጎት በሙያ",
     monthlyTrend: "ወርሃዊ የማመልከቻዎች አዝማሚያ",
+  },
+  reviews: {
+    ...en.reviews,
+    title: "ግምገማዎች እና ደረጃዎች",
+    leaveReview: "ግምገማ ይተው",
+    yourRating: "የእርስዎ ደረጃ",
+    comment: "አስተያየት (አማራጭ)",
+    submit: "ግምገማ አስገባ",
+    thanks: "ስለ ግምገማዎ እናመሰግናለን!",
+    alreadyReviewed: "ግምገማ ተልኳል",
+    noReviews: "እስካሁን ግምገማዎች የሉም።",
+    avgRating: "አማካይ ደረጃ",
+    reviews: "ግምገማዎች",
   },
 };
 

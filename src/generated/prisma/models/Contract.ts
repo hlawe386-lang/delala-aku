@@ -411,6 +411,7 @@ export type ContractWhereInput = {
   application?: Prisma.XOR<Prisma.ApplicationScalarRelationFilter, Prisma.ApplicationWhereInput>
   job?: Prisma.XOR<Prisma.JobScalarRelationFilter, Prisma.JobWhereInput>
   amendments?: Prisma.ContractAmendmentListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
 }
 
 export type ContractOrderByWithRelationInput = {
@@ -446,6 +447,7 @@ export type ContractOrderByWithRelationInput = {
   application?: Prisma.ApplicationOrderByWithRelationInput
   job?: Prisma.JobOrderByWithRelationInput
   amendments?: Prisma.ContractAmendmentOrderByRelationAggregateInput
+  reviews?: Prisma.ReviewOrderByRelationAggregateInput
 }
 
 export type ContractWhereUniqueInput = Prisma.AtLeast<{
@@ -484,6 +486,7 @@ export type ContractWhereUniqueInput = Prisma.AtLeast<{
   application?: Prisma.XOR<Prisma.ApplicationScalarRelationFilter, Prisma.ApplicationWhereInput>
   job?: Prisma.XOR<Prisma.JobScalarRelationFilter, Prisma.JobWhereInput>
   amendments?: Prisma.ContractAmendmentListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
 }, "id" | "applicationId">
 
 export type ContractOrderByWithAggregationInput = {
@@ -589,6 +592,7 @@ export type ContractCreateInput = {
   application: Prisma.ApplicationCreateNestedOneWithoutContractInput
   job: Prisma.JobCreateNestedOneWithoutContractsInput
   amendments?: Prisma.ContractAmendmentCreateNestedManyWithoutContractInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutContractInput
 }
 
 export type ContractUncheckedCreateInput = {
@@ -622,6 +626,7 @@ export type ContractUncheckedCreateInput = {
   employerSignedAt?: Date | string | null
   status?: string
   amendments?: Prisma.ContractAmendmentUncheckedCreateNestedManyWithoutContractInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutContractInput
 }
 
 export type ContractUpdateInput = {
@@ -655,6 +660,7 @@ export type ContractUpdateInput = {
   application?: Prisma.ApplicationUpdateOneRequiredWithoutContractNestedInput
   job?: Prisma.JobUpdateOneRequiredWithoutContractsNestedInput
   amendments?: Prisma.ContractAmendmentUpdateManyWithoutContractNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutContractNestedInput
 }
 
 export type ContractUncheckedUpdateInput = {
@@ -688,6 +694,7 @@ export type ContractUncheckedUpdateInput = {
   employerSignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amendments?: Prisma.ContractAmendmentUncheckedUpdateManyWithoutContractNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutContractNestedInput
 }
 
 export type ContractCreateManyInput = {
@@ -996,6 +1003,20 @@ export type ContractUpdateOneRequiredWithoutAmendmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ContractUpdateToOneWithWhereWithoutAmendmentsInput, Prisma.ContractUpdateWithoutAmendmentsInput>, Prisma.ContractUncheckedUpdateWithoutAmendmentsInput>
 }
 
+export type ContractCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.ContractCreateWithoutReviewsInput, Prisma.ContractUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.ContractCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.ContractWhereUniqueInput
+}
+
+export type ContractUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.ContractCreateWithoutReviewsInput, Prisma.ContractUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.ContractCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.ContractUpsertWithoutReviewsInput
+  connect?: Prisma.ContractWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ContractUpdateToOneWithWhereWithoutReviewsInput, Prisma.ContractUpdateWithoutReviewsInput>, Prisma.ContractUncheckedUpdateWithoutReviewsInput>
+}
+
 export type ContractCreateWithoutJobInput = {
   id?: string
   contractNumber?: string | null
@@ -1026,6 +1047,7 @@ export type ContractCreateWithoutJobInput = {
   status?: string
   application: Prisma.ApplicationCreateNestedOneWithoutContractInput
   amendments?: Prisma.ContractAmendmentCreateNestedManyWithoutContractInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutContractInput
 }
 
 export type ContractUncheckedCreateWithoutJobInput = {
@@ -1058,6 +1080,7 @@ export type ContractUncheckedCreateWithoutJobInput = {
   employerSignedAt?: Date | string | null
   status?: string
   amendments?: Prisma.ContractAmendmentUncheckedCreateNestedManyWithoutContractInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutContractInput
 }
 
 export type ContractCreateOrConnectWithoutJobInput = {
@@ -1151,6 +1174,7 @@ export type ContractCreateWithoutApplicationInput = {
   status?: string
   job: Prisma.JobCreateNestedOneWithoutContractsInput
   amendments?: Prisma.ContractAmendmentCreateNestedManyWithoutContractInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutContractInput
 }
 
 export type ContractUncheckedCreateWithoutApplicationInput = {
@@ -1183,6 +1207,7 @@ export type ContractUncheckedCreateWithoutApplicationInput = {
   employerSignedAt?: Date | string | null
   status?: string
   amendments?: Prisma.ContractAmendmentUncheckedCreateNestedManyWithoutContractInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutContractInput
 }
 
 export type ContractCreateOrConnectWithoutApplicationInput = {
@@ -1231,6 +1256,7 @@ export type ContractUpdateWithoutApplicationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   job?: Prisma.JobUpdateOneRequiredWithoutContractsNestedInput
   amendments?: Prisma.ContractAmendmentUpdateManyWithoutContractNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutContractNestedInput
 }
 
 export type ContractUncheckedUpdateWithoutApplicationInput = {
@@ -1263,6 +1289,7 @@ export type ContractUncheckedUpdateWithoutApplicationInput = {
   employerSignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amendments?: Prisma.ContractAmendmentUncheckedUpdateManyWithoutContractNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutContractNestedInput
 }
 
 export type ContractCreateWithoutAmendmentsInput = {
@@ -1295,6 +1322,7 @@ export type ContractCreateWithoutAmendmentsInput = {
   status?: string
   application: Prisma.ApplicationCreateNestedOneWithoutContractInput
   job: Prisma.JobCreateNestedOneWithoutContractsInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutContractInput
 }
 
 export type ContractUncheckedCreateWithoutAmendmentsInput = {
@@ -1327,6 +1355,7 @@ export type ContractUncheckedCreateWithoutAmendmentsInput = {
   workerSignedAt?: Date | string | null
   employerSignedAt?: Date | string | null
   status?: string
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutContractInput
 }
 
 export type ContractCreateOrConnectWithoutAmendmentsInput = {
@@ -1375,6 +1404,7 @@ export type ContractUpdateWithoutAmendmentsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   application?: Prisma.ApplicationUpdateOneRequiredWithoutContractNestedInput
   job?: Prisma.JobUpdateOneRequiredWithoutContractsNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutContractNestedInput
 }
 
 export type ContractUncheckedUpdateWithoutAmendmentsInput = {
@@ -1407,6 +1437,155 @@ export type ContractUncheckedUpdateWithoutAmendmentsInput = {
   workerSignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   employerSignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutContractNestedInput
+}
+
+export type ContractCreateWithoutReviewsInput = {
+  id?: string
+  contractNumber?: string | null
+  brokerId?: string | null
+  placementId?: string | null
+  terms?: string | null
+  contractType?: string | null
+  jobType?: string | null
+  salary?: number | null
+  salaryType?: string | null
+  duration?: string | null
+  workingHours?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  probation?: string | null
+  benefits?: string | null
+  leavePolicy?: string | null
+  responsibilities?: string | null
+  employerDuties?: string | null
+  employeeDuties?: string | null
+  terminationClause?: string | null
+  disputeClause?: string | null
+  brokerDuty?: string | null
+  signedDocUrl?: string | null
+  signedAt?: Date | string | null
+  workerSignedAt?: Date | string | null
+  employerSignedAt?: Date | string | null
+  status?: string
+  application: Prisma.ApplicationCreateNestedOneWithoutContractInput
+  job: Prisma.JobCreateNestedOneWithoutContractsInput
+  amendments?: Prisma.ContractAmendmentCreateNestedManyWithoutContractInput
+}
+
+export type ContractUncheckedCreateWithoutReviewsInput = {
+  id?: string
+  contractNumber?: string | null
+  applicationId: string
+  jobId: string
+  brokerId?: string | null
+  placementId?: string | null
+  terms?: string | null
+  contractType?: string | null
+  jobType?: string | null
+  salary?: number | null
+  salaryType?: string | null
+  duration?: string | null
+  workingHours?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  probation?: string | null
+  benefits?: string | null
+  leavePolicy?: string | null
+  responsibilities?: string | null
+  employerDuties?: string | null
+  employeeDuties?: string | null
+  terminationClause?: string | null
+  disputeClause?: string | null
+  brokerDuty?: string | null
+  signedDocUrl?: string | null
+  signedAt?: Date | string | null
+  workerSignedAt?: Date | string | null
+  employerSignedAt?: Date | string | null
+  status?: string
+  amendments?: Prisma.ContractAmendmentUncheckedCreateNestedManyWithoutContractInput
+}
+
+export type ContractCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.ContractWhereUniqueInput
+  create: Prisma.XOR<Prisma.ContractCreateWithoutReviewsInput, Prisma.ContractUncheckedCreateWithoutReviewsInput>
+}
+
+export type ContractUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.ContractUpdateWithoutReviewsInput, Prisma.ContractUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.ContractCreateWithoutReviewsInput, Prisma.ContractUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.ContractWhereInput
+}
+
+export type ContractUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.ContractWhereInput
+  data: Prisma.XOR<Prisma.ContractUpdateWithoutReviewsInput, Prisma.ContractUncheckedUpdateWithoutReviewsInput>
+}
+
+export type ContractUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  contractNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brokerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contractType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salary?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  probation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  benefits?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leavePolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employerDuties?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeDuties?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brokerDuty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workerSignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  employerSignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  application?: Prisma.ApplicationUpdateOneRequiredWithoutContractNestedInput
+  job?: Prisma.JobUpdateOneRequiredWithoutContractsNestedInput
+  amendments?: Prisma.ContractAmendmentUpdateManyWithoutContractNestedInput
+}
+
+export type ContractUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  contractNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationId?: Prisma.StringFieldUpdateOperationsInput | string
+  jobId?: Prisma.StringFieldUpdateOperationsInput | string
+  brokerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contractType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salary?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  probation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  benefits?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leavePolicy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibilities?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employerDuties?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeDuties?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brokerDuty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workerSignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  employerSignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  amendments?: Prisma.ContractAmendmentUncheckedUpdateManyWithoutContractNestedInput
 }
 
 export type ContractCreateManyJobInput = {
@@ -1470,6 +1649,7 @@ export type ContractUpdateWithoutJobInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   application?: Prisma.ApplicationUpdateOneRequiredWithoutContractNestedInput
   amendments?: Prisma.ContractAmendmentUpdateManyWithoutContractNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutContractNestedInput
 }
 
 export type ContractUncheckedUpdateWithoutJobInput = {
@@ -1502,6 +1682,7 @@ export type ContractUncheckedUpdateWithoutJobInput = {
   employerSignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amendments?: Prisma.ContractAmendmentUncheckedUpdateManyWithoutContractNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutContractNestedInput
 }
 
 export type ContractUncheckedUpdateManyWithoutJobInput = {
@@ -1542,10 +1723,12 @@ export type ContractUncheckedUpdateManyWithoutJobInput = {
 
 export type ContractCountOutputType = {
   amendments: number
+  reviews: number
 }
 
 export type ContractCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   amendments?: boolean | ContractCountOutputTypeCountAmendmentsArgs
+  reviews?: boolean | ContractCountOutputTypeCountReviewsArgs
 }
 
 /**
@@ -1563,6 +1746,13 @@ export type ContractCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
  */
 export type ContractCountOutputTypeCountAmendmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ContractAmendmentWhereInput
+}
+
+/**
+ * ContractCountOutputType without action
+ */
+export type ContractCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReviewWhereInput
 }
 
 
@@ -1599,6 +1789,7 @@ export type ContractSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
   job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   amendments?: boolean | Prisma.Contract$amendmentsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Contract$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.ContractCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["contract"]>
 
@@ -1707,6 +1898,7 @@ export type ContractInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
   job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   amendments?: boolean | Prisma.Contract$amendmentsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Contract$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.ContractCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ContractIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1724,6 +1916,7 @@ export type $ContractPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     application: Prisma.$ApplicationPayload<ExtArgs>
     job: Prisma.$JobPayload<ExtArgs>
     amendments: Prisma.$ContractAmendmentPayload<ExtArgs>[]
+    reviews: Prisma.$ReviewPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2152,6 +2345,7 @@ export interface Prisma__ContractClient<T, Null = never, ExtArgs extends runtime
   application<T extends Prisma.ApplicationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationDefaultArgs<ExtArgs>>): Prisma.Prisma__ApplicationClient<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   job<T extends Prisma.JobDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JobDefaultArgs<ExtArgs>>): Prisma.Prisma__JobClient<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   amendments<T extends Prisma.Contract$amendmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Contract$amendmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContractAmendmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviews<T extends Prisma.Contract$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Contract$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2632,6 +2826,30 @@ export type Contract$amendmentsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ContractAmendmentScalarFieldEnum | Prisma.ContractAmendmentScalarFieldEnum[]
+}
+
+/**
+ * Contract.reviews
+ */
+export type Contract$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Review
+   */
+  select?: Prisma.ReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Review
+   */
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
+  orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
 }
 
 /**
