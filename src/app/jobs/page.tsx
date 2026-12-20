@@ -20,7 +20,7 @@ export default async function JobsPage({
     <>
       <TopBar t={t} lang={lang} />
       <Navbar t={t} />
-      <main className="flex-1">
+      <main className="fade-up flex-1">
         <div className="bg-brand-50/60 pt-10">
           <JobBoard t={t} q={sp.q ?? ""} location={sp.location ?? ""} />
         </div>

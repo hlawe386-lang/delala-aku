@@ -1,7 +1,7 @@
 export const instant = false;
 
 import { cookies } from "next/headers";
-import { BadgeCheck, Building2, MapPin } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Building2, MapPin } from "lucide-react";
 import { dictionaries, type Lang } from "@/lib/i18n";
 import Navbar from "@/components/landing/Navbar";
 import TopBar from "@/components/landing/TopBar";
@@ -36,8 +36,9 @@ export default async function EmployersPage() {
               {employers.map((emp) => (
                 <div
                   key={emp.id}
-                  className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm"
+                  className="lift-card group relative rounded-2xl border border-brand-100 bg-white p-5 shadow-sm"
                 >
+                  <ArrowUpRight className="absolute right-4 top-4 h-4 w-4 text-stone-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-500" />
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                       <Building2 className="h-5 w-5" />

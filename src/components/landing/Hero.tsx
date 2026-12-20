@@ -101,10 +101,10 @@ export default async function Hero({ t }: { t: Dict }) {
             </label>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-400 px-6 py-3 text-sm font-black text-brand-950 shadow-md transition hover:bg-gold-300"
+              className="glow-hover group inline-flex items-center justify-center gap-2 rounded-xl bg-gold-400 px-6 py-3 text-sm font-black text-brand-950 shadow-md"
             >
               {t.hero.search}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </button>
           </form>
 
@@ -150,10 +150,10 @@ export default async function Hero({ t }: { t: Dict }) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/register"
-              className="inline-flex items-center gap-2 rounded-xl bg-gold-400 px-6 py-3 text-sm font-black text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-300"
+              className="glow-hover arrow-nudge inline-flex items-center gap-2 rounded-xl bg-gold-400 px-6 py-3 text-sm font-black text-brand-950 shadow-lg shadow-gold-500/25"
             >
               {t.auth.register}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="arrow-icon h-4 w-4" />
             </Link>
             <Link
               href="/employer/post-job"

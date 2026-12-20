@@ -61,6 +61,147 @@ body {
     0 8px 24px -12px rgb(6 35 27 / 0.12);
 }
 
+/* ── Interaction polish ─────────────────────────────────────────── */
+
+/* Card lift: rises, deepens shadow, tints border on hover */
+.lift-card {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.lift-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(27 111 76 / 0.28);
+  box-shadow:
+    0 2px 4px rgb(6 35 27 / 0.05),
+    0 16px 36px -14px rgb(6 35 27 / 0.22);
+}
+
+/* Animated gold underline for nav links */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0.875rem;
+  right: 0.875rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-gold-400);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-underline:hover::after,
+.nav-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Tactile press feel for buttons/links */
+.pressable {
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Soft glow ring on primary buttons */
+.glow-hover {
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.glow-hover:hover {
+  box-shadow: 0 0 0 4px rgb(242 181 61 / 0.25), 0 8px 20px -8px rgb(232 160 32 / 0.45);
+}
+.glow-hover:active {
+  transform: scale(0.97);
+}
+
+/* Arrow nudge — pair with a `transition-transform` child or icon */
+.arrow-nudge .arrow-icon {
+  transition: transform 0.2s ease;
+}
+.arrow-nudge:hover .arrow-icon {
+  transform: translateX(3px);
+}
+
+/* Image zoom inside an overflow-hidden frame */
+.zoom-media {
+  overflow: hidden;
+}
+.zoom-media img,
+.zoom-media video {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zoom-media:hover img,
+.zoom-media:hover video {
+  transform: scale(1.06);
+}
+
+/* Icon pop — small scale/rotate on hover */
+.icon-pop {
+  transition: transform 0.25s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.icon-pop:hover {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+/* Dropdown/menu entrance */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.menu-in {
+  animation: menu-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Page fade-in for route transitions feel */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Global tactile press for real <button> elements */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled) {
+    transition:
+      transform 0.15s ease,
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      opacity 0.2s ease;
+  }
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}
+
 /* thin elegant scrollbars for inner panels */
 .scroll-slim::-webkit-scrollbar {
   width: 6px;

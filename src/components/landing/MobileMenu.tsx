@@ -28,7 +28,7 @@ export default function MobileMenu({
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
       {open && (
-        <div className="absolute inset-x-0 top-full border-b border-brand-100 bg-white px-4 pb-5 pt-2 shadow-xl">
+        <div className="menu-in absolute inset-x-0 top-full border-b border-brand-100 bg-white px-4 pb-5 pt-2 shadow-xl">
           <nav className="flex flex-col gap-1">
             {links.map((l) => (
               <Link

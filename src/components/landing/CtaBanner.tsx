@@ -21,7 +21,7 @@ export default function CtaBanner({ t }: { t: Dict }) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 rounded-xl bg-gold-400 px-7 py-3.5 text-sm font-black text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-300"
+            className="glow-hover inline-flex items-center gap-2 rounded-xl bg-gold-400 px-7 py-3.5 text-sm font-black text-brand-950 shadow-lg shadow-gold-500/25"
           >
             {t.cta.findWork}
             <ArrowRight className="h-4 w-4" />

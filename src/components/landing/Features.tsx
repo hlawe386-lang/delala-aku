@@ -34,7 +34,7 @@ export default function Features({ t }: { t: Dict }) {
               <span className="absolute right-4 top-3 text-4xl font-black text-brand-50 transition group-hover:text-gold-100">
                 {n}
               </span>
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-800 text-gold-400 transition group-hover:bg-gold-400 group-hover:text-brand-950">
+              <span className="icon-pop inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-800 text-gold-400 transition group-hover:bg-gold-400 group-hover:text-brand-950">
                 <Icon className="h-6 w-6" />
               </span>
               <h3 className="mt-4 font-extrabold text-brand-950">

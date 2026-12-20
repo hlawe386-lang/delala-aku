@@ -18,14 +18,14 @@ export default function TopBar({ t, lang }: { t: Dict; lang: Lang }) {
           <Link
             href="/notifications"
             aria-label="Notifications"
-            className="rounded-full p-1.5 transition hover:bg-white/10"
+            className="icon-pop rounded-full p-1.5 transition hover:bg-white/10"
           >
             <Bell className="h-3.5 w-3.5" />
           </Link>
           <a
             href="tel:+251940140007"
             aria-label="Call us"
-            className="rounded-full p-1.5 transition hover:bg-white/10"
+            className="icon-pop rounded-full p-1.5 transition hover:bg-white/10"
           >
             <HelpCircle className="h-3.5 w-3.5" />
           </a>

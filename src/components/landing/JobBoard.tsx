@@ -87,7 +87,7 @@ export default async function JobBoard({
           </label>
           <button
             type="submit"
-            className="rounded-xl bg-brand-800 px-6 py-3 text-sm font-black text-white transition hover:bg-brand-700"
+            className="pressable rounded-xl bg-brand-800 px-6 py-3 text-sm font-black text-white transition hover:bg-brand-700"
           >
             {j.search}
           </button>
@@ -171,7 +171,7 @@ export default async function JobBoard({
                 className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-800 px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-brand-700"
               >
                 {j.apply}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </article>
           ))}

@@ -33,7 +33,7 @@ export default function Navbar({ t }: { t: Dict }) {
             <Link
               key={l.label}
               href={l.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-semibold text-stone-600 transition hover:bg-brand-50 hover:text-brand-800"
+              className="nav-underline rounded-lg px-3.5 py-2 text-sm font-semibold text-stone-600 transition hover:text-brand-800"
             >
               {l.label}
             </Link>
@@ -49,13 +49,13 @@ export default function Navbar({ t }: { t: Dict }) {
           </Link>
           <Link
             href="/register"
-            className="hidden rounded-xl bg-gold-400 px-4 py-2.5 text-sm font-bold text-brand-950 shadow-sm transition hover:bg-gold-300 sm:inline-block"
+            className="pressable hidden rounded-xl bg-gold-400 px-4 py-2.5 text-sm font-bold text-brand-950 shadow-sm transition hover:bg-gold-300 sm:inline-block"
           >
             {t.auth.register}
           </Link>
           <Link
             href="/post-job"
-            className="hidden rounded-xl bg-brand-800 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700 md:inline-block"
+            className="pressable hidden rounded-xl bg-brand-800 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700 md:inline-block"
           >
             {t.auth.postJob}
           </Link>

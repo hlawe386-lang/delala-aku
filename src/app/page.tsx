@@ -20,7 +20,7 @@ export default async function Home() {
     <>
       <TopBar t={t} lang={lang} />
       <Navbar t={t} />
-      <main className="flex-1">
+      <main className="fade-up flex-1">
         <Hero t={t} />
         <JobBoard t={t} limit={6} />
         <HowItWorks t={t} />
