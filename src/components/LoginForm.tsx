@@ -16,9 +16,9 @@ export default function LoginForm({ t }: { t: Dict }) {
     <form action={formAction} className="mt-6 space-y-4">
       <label className="block">
         <span className="mb-1.5 block text-sm font-semibold text-stone-600">
-          {r.phone}
+          {r.loginId}
         </span>
-        <input name="phone" required className={inputCls} placeholder="+251 9XX XXX XXX" />
+        <input name="phone" required className={inputCls} placeholder="+251 9XX XXX XXX / you@email.com" />
       </label>
       <label className="block">
         <span className="mb-1.5 block text-sm font-semibold text-stone-600">

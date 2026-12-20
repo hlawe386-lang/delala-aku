@@ -241,6 +241,7 @@ const en = {
     brokerBenefitReports: "Performance reports & earnings",
     newHere: "New to Delala?",
     password: "Password",
+    loginId: "Phone or Email",
   },
   forgot: {
     title: "Reset your password",
@@ -1407,6 +1408,7 @@ const ti: typeof en = {
     brokerBenefitReports: "የአፈጻጸም ሪፖርቶች እና ገቢዎች",
     newHere: "ደላላ አዲስ ነዎት?",
     password: "የይለፍ ቃል",
+    loginId: "ተሌፎን ወይም ኢሜይል",
   },
   forgot: {
     title: "ናይ ፓስዎርድኻ ዳግም ጀምር",
@@ -2648,6 +2650,7 @@ const am: typeof en = {
     brokerBenefitReports: "የአፈጻጸም ሪፖርቶች እና ገቢዎች",
     newHere: "በደላላ አዲስ ነዎት?",
     password: "የይለፍ ቃል",
+    loginId: "ስልክ ወይም ኢሜይል",
   },
   forgot: {
     title: "የይለፍ ቃልዎን ዳግም ያስጀምሩ",

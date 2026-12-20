@@ -151,11 +151,15 @@ export async function loginUser(
   _prev: ActionResult | null,
   fd: FormData
 ): Promise<ActionResult> {
-  const phone = str(fd, "phone");
+  const identifier = str(fd, "phone").trim();
   const password = str(fd, "password");
-  if (!phone || !password) return { ok: false, error: "Phone and password required" };
+  if (!identifier || !password) return { ok: false, error: "Phone/email and password required" };
 
-  const user = await prisma.user.findUnique({ where: { phone } });
+  const user = identifier.includes("@")
+    ? await prisma.user.findFirst({
+        where: { email: { equals: identifier, mode: "insensitive" } },
+      })
+    : await prisma.user.findUnique({ where: { phone: identifier } });
 
   // Account lockout after 5 failed attempts (15 min)
   if (user?.lockedUntil && user.lockedUntil > new Date()) {
@@ -176,7 +180,7 @@ export async function loginUser(
       });
       await audit(user.id, "auth.login_failed", "User", user.id, `attempt ${attempts}`);
     }
-    return { ok: false, error: "Invalid phone or password" };
+    return { ok: false, error: "Invalid phone/email or password" };
   }
   if (!user.isActive) {
     return { ok: false, error: "This account has been deactivated. Contact the administrator." };
