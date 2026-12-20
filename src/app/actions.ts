@@ -8,7 +8,7 @@ import { prisma } from "@/lib/db";
 import { Prisma } from "@/generated/prisma/client";
 import { saveUpload } from "@/lib/uploads";
 import { sendSms } from "@/lib/sms";
-import { chapaInitialize } from "@/lib/chapa";
+import { chapaInitialize, chapaTransfer } from "@/lib/chapa";
 import { createSession, destroySession, getSessionUser } from "@/lib/auth";
 import { videoRoomFor } from "@/lib/video";
 import { revalidatePath } from "next/cache";
@@ -652,11 +652,41 @@ export async function processPayoutRequest(requestId: string, fd: FormData) {
   const user = await getSessionUser();
   if (!user || user.role !== "OFFICER") return;
 
-  const req = await prisma.payoutRequest.findUnique({ where: { id: requestId } });
+  const req = await prisma.payoutRequest.findUnique({
+    where: { id: requestId },
+    include: { broker: { select: { fullName: true } } },
+  });
   if (!req || req.status !== "REQUESTED") return;
 
   const approve = str(fd, "op") !== "reject";
   const note = str(fd, "note") || null;
+
+  // Auto-payout via Chapa Transfers — only when CHAPA_AUTO_PAYOUTS=true
+  // and a live key is configured. On failure the request stays REQUESTED.
+  const autoPayout = approve && process.env.CHAPA_AUTO_PAYOUTS === "true";
+  let transferRef: string | null = null;
+  if (autoPayout) {
+    const bankCode =
+      req.method === "BANK"
+        ? process.env.CHAPA_BANK_CODE ?? ""
+        : process.env.CHAPA_TELEBIRR_CODE ?? "telebirr";
+    const tr = await chapaTransfer({
+      accountName: req.broker.fullName,
+      accountNumber: req.account ?? "",
+      bankCode,
+      amount: req.amount,
+    });
+    if (!tr.ok) {
+      await prisma.payoutRequest.update({
+        where: { id: requestId },
+        data: { processNote: `Auto-transfer failed: ${tr.error}` },
+      });
+      await audit(user.id, "payout.transfer_failed", "PayoutRequest", requestId, tr.error ?? "");
+      revalidatePath("/commissions");
+      return;
+    }
+    transferRef = tr.reference ?? null;
+  }
 
   if (approve) {
     // Mark oldest unpaid PAID commission payments as paid out (FIFO) up to amount
@@ -683,7 +713,10 @@ export async function processPayoutRequest(requestId: string, fd: FormData) {
           payoutStatus: "PAID_OUT",
           payoutAt: new Date(),
           payoutMethod: req.method,
-          payoutNote: note ?? `Payout request ${req.id.slice(-6)}`,
+          payoutNote: [
+            note ?? `Payout request ${req.id.slice(-6)}`,
+            transferRef ? `Chapa ref: ${transferRef}` : null,
+          ].filter(Boolean).join(" — "),
         },
       });
     }
@@ -695,7 +728,10 @@ export async function processPayoutRequest(requestId: string, fd: FormData) {
       status: approve ? "PAID" : "REJECTED",
       processedAt: new Date(),
       processedById: user.id,
-      processNote: note,
+      processNote: [
+        note,
+        transferRef ? `Auto-paid via Chapa (ref ${transferRef})` : null,
+      ].filter(Boolean).join(" — ") || null,
     },
   });
 
@@ -709,7 +745,9 @@ export async function processPayoutRequest(requestId: string, fd: FormData) {
   await notify(
     req.brokerId,
     approve
-      ? `Your payout of ETB ${req.amount.toLocaleString("en-US")} was approved — send the money via ${req.method ?? "your chosen method"}`
+      ? transferRef
+        ? `Your payout of ETB ${req.amount.toLocaleString("en-US")} was sent automatically via Chapa (ref ${transferRef})`
+        : `Your payout of ETB ${req.amount.toLocaleString("en-US")} was approved — send the money via ${req.method ?? "your chosen method"}`
       : `Your payout request of ETB ${req.amount.toLocaleString("en-US")} was rejected${note ? `: ${note}` : ""}`,
     "/broker/earnings"
   );

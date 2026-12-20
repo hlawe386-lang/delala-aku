@@ -65,6 +65,42 @@ export async function chapaInitialize(opts: {
   }
 }
 
+// Chapa Transfers API — send money from merchant balance to a recipient
+// (bank account or mobile money). Dormant until CHAPA_AUTO_PAYOUTS=true
+// and a LIVE secret key are configured.
+export async function chapaTransfer(opts: {
+  accountName: string;
+  accountNumber: string;
+  bankCode: string;
+  amount: number;
+  currency?: string;
+}): Promise<{ ok: boolean; reference?: string; error?: string }> {
+  if (!isChapaConfigured()) return { ok: false, error: "CHAPA_SECRET_KEY not set" };
+  try {
+    const res = await fetch(`${BASE()}/transfers`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${SECRET()}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        account_name: opts.accountName,
+        account_number: opts.accountNumber,
+        bank_code: opts.bankCode,
+        amount: String(opts.amount),
+        currency: opts.currency ?? "ETB",
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.status === "success") {
+      return { ok: true, reference: data.data?.reference ?? data.data?.id };
+    }
+    return { ok: false, error: data.message ?? "Chapa transfer failed" };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Chapa transfer failed" };
+  }
+}
+
 export interface ChapaVerifyResult {
   ok: boolean;
   verified: boolean;
