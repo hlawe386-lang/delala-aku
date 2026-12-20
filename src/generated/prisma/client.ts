@@ -82,6 +82,11 @@ export type ContractAmendment = Prisma.ContractAmendmentModel
  */
 export type BrokerProfile = Prisma.BrokerProfileModel
 /**
+ * Model PayoutRequest
+ * 
+ */
+export type PayoutRequest = Prisma.PayoutRequestModel
+/**
  * Model Referral
  * 
  */

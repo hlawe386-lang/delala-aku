@@ -679,14 +679,6 @@ export type ReferralUncheckedUpdateManyWithoutJobNestedInput = {
   deleteMany?: Prisma.ReferralScalarWhereInput | Prisma.ReferralScalarWhereInput[]
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ReferralCreateNestedOneWithoutPaymentsInput = {
   create?: Prisma.XOR<Prisma.ReferralCreateWithoutPaymentsInput, Prisma.ReferralUncheckedCreateWithoutPaymentsInput>
   connectOrCreate?: Prisma.ReferralCreateOrConnectWithoutPaymentsInput

@@ -10,7 +10,9 @@ import {
   getBrokerEarnings,
   getBrokerReferrals,
   getBrokerLeaderboard,
+  getBrokerPayoutRequests,
 } from "@/lib/queries";
+import { requestPayout, savePayoutDetails } from "@/app/actions";
 
 const statusStyle: Record<string, string> = {
   paid: "bg-brand-800 text-white",
@@ -30,6 +32,8 @@ export default async function Page() {
     : { total: 0, pending: 0, thisMonth: 0, received: 0, paidOut: 0, balance: 0 };
   const referrals = user ? await getBrokerReferrals(user.id) : [];
   const leaderboard = await getBrokerLeaderboard();
+  const payoutReqs = user ? await getBrokerPayoutRequests(user.id) : [];
+  const bp = user?.brokerProfile;
 
   const cards = [
     { label: b.totalEarnings, value: `ETB ${earnings.total.toLocaleString("en-US")}` },
@@ -63,6 +67,83 @@ export default async function Page() {
           </div>
         ))}
       </div>
+
+      {/* Payout — withdraw balance */}
+      {user && (
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h3 className="text-sm font-extrabold text-brand-950">{t.ui.payoutDetails}</h3>
+            <form action={savePayoutDetails} className="mt-3 grid grid-cols-2 gap-2">
+              <label className="col-span-2 block">
+                <span className="mb-1 block text-[11px] font-semibold text-stone-500">{t.ui.payoutMethod}</span>
+                <select name="payoutMethod" defaultValue={bp?.payoutMethod ?? ""} className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm">
+                  <option value="">—</option>
+                  <option value="TELEBIRR">Telebirr</option>
+                  <option value="BANK">Bank Transfer</option>
+                  <option value="CASH">Cash</option>
+                </select>
+              </label>
+              <label className="col-span-2 block">
+                <span className="mb-1 block text-[11px] font-semibold text-stone-500">{t.ui.payoutPhone}</span>
+                <input name="payoutPhone" defaultValue={bp?.payoutPhone ?? ""} placeholder="+2519..." className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm" />
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-[11px] font-semibold text-stone-500">{t.ui.payoutBank}</span>
+                <input name="payoutBank" defaultValue={bp?.payoutBank ?? ""} className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm" />
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-[11px] font-semibold text-stone-500">{t.ui.payoutAccount}</span>
+                <input name="payoutAccount" defaultValue={bp?.payoutAccount ?? ""} className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm" />
+              </label>
+              <button className="col-span-2 pressable rounded-lg bg-brand-700 px-4 py-2 text-xs font-bold text-white hover:bg-brand-600">
+                {t.ui.saveDetails}
+              </button>
+            </form>
+          </section>
+
+          <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+            <h3 className="text-sm font-extrabold text-brand-950">{t.ui.requestPayout}</h3>
+            <p className="mt-1 text-xs text-stone-500">
+              {t.ui.balance}: <span className="font-bold text-brand-800">ETB {(earnings.balance ?? 0).toLocaleString("en-US")}</span>
+            </p>
+            <form action={requestPayout} className="mt-3 flex flex-wrap items-center gap-2">
+              <input
+                name="amount"
+                type="number"
+                min="1"
+                step="0.01"
+                placeholder={t.ui.withdraw}
+                className="w-32 rounded-lg border border-stone-200 px-3 py-2 text-sm"
+              />
+              <input name="note" placeholder={t.ui.payoutNote} className="min-w-0 flex-1 rounded-lg border border-stone-200 px-3 py-2 text-sm" />
+              <button className="pressable rounded-lg bg-gold-400 px-4 py-2 text-xs font-bold text-brand-950 hover:bg-gold-300">
+                {t.ui.requestPayout}
+              </button>
+            </form>
+            {payoutReqs.length > 0 && (
+              <ul className="mt-4 space-y-1.5">
+                {payoutReqs.map((r) => (
+                  <li key={r.id} className="flex items-center justify-between rounded-lg bg-stone-50 px-3 py-2 text-xs">
+                    <span className="font-semibold text-stone-700">
+                      ETB {r.amount.toLocaleString("en-US")}
+                      <span className="text-stone-400"> · {r.method ?? "—"} · {r.requestedAt}</span>
+                    </span>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      r.status === "PAID" ? "bg-brand-100 text-brand-700"
+                      : r.status === "REJECTED" ? "bg-red-100 text-red-600"
+                      : "bg-gold-100 text-gold-700"
+                    }`}>
+                      {r.status === "PAID" ? t.ui.payoutStatusPaid
+                        : r.status === "REJECTED" ? t.ui.payoutStatusRejected
+                        : t.ui.payoutStatusPending}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+      )}
 
       {referrals.length === 0 ? (
         <div className="mt-6">

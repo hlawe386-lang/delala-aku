@@ -18,7 +18,7 @@ import AppShell from "@/components/app/AppShell";
 import CommissionCalc from "@/components/tools/CommissionCalc";
 import AdjustmentForm from "@/components/tools/AdjustmentForm";
 import { getSessionUser } from "@/lib/auth";
-import { markReferralPaid, markPaymentPayout, updatePaymentStatus } from "@/app/actions";
+import { markReferralPaid, markPaymentPayout, processPayoutRequest, updatePaymentStatus } from "@/app/actions";
 import ChapaPayButton from "@/components/payments/ChapaPayButton";
 import {
   getAllReferrals,
@@ -26,6 +26,7 @@ import {
   getCommissionStats,
   getPaymentHistory,
   getPaymentsLedger,
+  getPendingPayoutRequests,
   getWeeklyCommission,
 } from "@/lib/queries";
 
@@ -71,7 +72,7 @@ export default async function CommissionsPage({
   const fFrom = parseDate(str("from"));
   const fTo = parseDate(str("to"));
 
-  const [stats, referrals, payments, weekly, ledger, brokerOptions] = await Promise.all([
+  const [stats, referrals, payments, weekly, ledger, brokerOptions, payoutReqs] = await Promise.all([
     getCommissionStats(scope),
     getAllReferrals(scope),
     getPaymentHistory(scope),
@@ -84,6 +85,7 @@ export default async function CommissionsPage({
       to: fTo,
     }),
     isOfficer ? getBrokerOptions() : Promise.resolve([]),
+    isOfficer ? getPendingPayoutRequests() : Promise.resolve([]),
   ]);
   referrals.splice(8);
   const maxWeek = Math.max(...weekly, 1);
@@ -520,6 +522,54 @@ export default async function CommissionsPage({
           </table>
         </div>
       </section>
+
+      {/* Officer payout requests */}
+      {isOfficer && payoutReqs.length > 0 && (
+        <section className="mt-6 rounded-2xl border border-gold-200 bg-gold-50/40 p-6 shadow-sm">
+          <h2 className="font-bold text-brand-950">{t.ui.payoutRequests}</h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[720px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-brand-100 text-xs font-bold uppercase tracking-wide text-brand-800">
+                  <th className="py-2 pr-4">{c.broker}</th>
+                  <th className="py-2 pr-4">{t.ui.amount ?? "Amount"}</th>
+                  <th className="py-2 pr-4">{t.ui.payoutMethod}</th>
+                  <th className="py-2 pr-4">{t.ui.payoutAccount}</th>
+                  <th className="py-2 pr-4">{c.date}</th>
+                  <th className="py-2 text-right">{c.action}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100">
+                {payoutReqs.map((r) => (
+                  <tr key={r.id} className="transition hover:bg-white/60">
+                    <td className="py-3 pr-4">
+                      <p className="font-semibold text-brand-950">{r.broker}</p>
+                      <p className="text-[11px] text-stone-400">{r.phone}</p>
+                    </td>
+                    <td className="py-3 pr-4 font-bold text-brand-800">ETB {r.amount.toLocaleString("en-US")}</td>
+                    <td className="py-3 pr-4 text-stone-600">{r.method ?? "—"}</td>
+                    <td className="py-3 pr-4 font-mono text-xs text-stone-500">{r.account ?? "—"}</td>
+                    <td className="py-3 pr-4 text-stone-500">{r.requestedAt}</td>
+                    <td className="py-3">
+                      <div className="flex items-center justify-end gap-1.5">
+                        <form action={processPayoutRequest.bind(null, r.id)} className="flex items-center gap-1">
+                          <input name="note" placeholder={t.ui.payoutNote} className="w-28 rounded-lg border border-stone-200 px-2 py-1 text-[11px]" />
+                          <button name="op" value="approve" className="rounded-lg bg-brand-700 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-brand-600">
+                            {t.ui.approvePayout}
+                          </button>
+                          <button name="op" value="reject" className="rounded-lg border border-red-200 px-2.5 py-1 text-[11px] font-bold text-red-600 hover:bg-red-50">
+                            {t.ui.rejectPayout}
+                          </button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* Officer adjustment / refund */}
       {isOfficer && (

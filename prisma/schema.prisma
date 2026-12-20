@@ -80,6 +80,7 @@ model User {
   reviewsReceived  Review[]        @relation("ReviewsReceived")
   jobAlerts        JobAlert[]
   favorites        FavoriteJob[]
+  payoutRequests   PayoutRequest[]
 }
 
 model WorkerProfile {
@@ -223,6 +224,25 @@ model BrokerProfile {
   idType     String?
   brokerCode String? @unique
   bio        String?
+  payoutMethod  String?
+  payoutPhone   String?
+  payoutBank    String?
+  payoutAccount String?
+}
+
+model PayoutRequest {
+  id            String   @id @default(cuid())
+  brokerId      String
+  broker        User     @relation(fields: [brokerId], references: [id])
+  amount        Float
+  method        String?
+  account       String?
+  note          String?
+  status        String   @default("REQUESTED")
+  requestedAt   DateTime @default(now())
+  processedAt   DateTime?
+  processedById String?
+  processNote   String?
 }
 
 model Referral {

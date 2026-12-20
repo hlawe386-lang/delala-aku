@@ -579,6 +579,145 @@ export async function markPaymentPayout(paymentId: string, fd: FormData) {
   revalidatePath("/broker/payments");
 }
 
+// ---- Broker payout requests (withdrawals) ----
+
+export async function savePayoutDetails(fd: FormData) {
+  const user = await getSessionUser();
+  if (!user || user.role !== "BROKER") return;
+  const bp = await prisma.brokerProfile.findUnique({ where: { userId: user.id } });
+  if (!bp) return;
+  await prisma.brokerProfile.update({
+    where: { id: bp.id },
+    data: {
+      payoutMethod: str(fd, "payoutMethod") || null,
+      payoutPhone: str(fd, "payoutPhone") || null,
+      payoutBank: str(fd, "payoutBank") || null,
+      payoutAccount: str(fd, "payoutAccount") || null,
+    },
+  });
+  revalidatePath("/broker/earnings");
+}
+
+export async function requestPayout(fd: FormData) {
+  const user = await getSessionUser();
+  if (!user || user.role !== "BROKER") return;
+
+  const payments = await prisma.payment.findMany({
+    where: { userId: user.id, status: "PAID" },
+    select: { amount: true, payoutStatus: true },
+  });
+  const balance = payments.reduce(
+    (s, p) => s + (p.payoutStatus === "PAID_OUT" ? 0 : p.amount),
+    0
+  );
+  const requested = parseFloat(str(fd, "amount"));
+  const amount = Number.isFinite(requested) && requested > 0 ? requested : balance;
+  if (amount <= 0) return;
+  if (amount > balance + 0.001) return;
+
+  const bp = await prisma.brokerProfile.findUnique({ where: { userId: user.id } });
+  const pendingReq = await prisma.payoutRequest.count({
+    where: { brokerId: user.id, status: "REQUESTED" },
+  });
+  if (pendingReq > 0) return;
+
+  await prisma.payoutRequest.create({
+    data: {
+      brokerId: user.id,
+      amount,
+      method: bp?.payoutMethod ?? null,
+      account:
+        bp?.payoutMethod === "BANK"
+          ? `${bp.payoutBank ?? ""} ${bp.payoutAccount ?? ""}`.trim() || null
+          : bp?.payoutPhone ?? bp?.payoutAccount ?? null,
+      note: str(fd, "note") || null,
+    },
+  });
+
+  const officers = await prisma.user.findMany({
+    where: { role: "OFFICER", isActive: true },
+    select: { id: true },
+    take: 20,
+  });
+  for (const o of officers) {
+    await notify(o.id, `Payout request from ${user.fullName}: ETB ${amount.toLocaleString("en-US")}`, "/commissions");
+  }
+
+  await audit(user.id, "payout.requested", "PayoutRequest", undefined, `${amount} ETB`);
+  revalidatePath("/broker/earnings");
+  revalidatePath("/commissions");
+}
+
+export async function processPayoutRequest(requestId: string, fd: FormData) {
+  const user = await getSessionUser();
+  if (!user || user.role !== "OFFICER") return;
+
+  const req = await prisma.payoutRequest.findUnique({ where: { id: requestId } });
+  if (!req || req.status !== "REQUESTED") return;
+
+  const approve = str(fd, "op") !== "reject";
+  const note = str(fd, "note") || null;
+
+  if (approve) {
+    // Mark oldest unpaid PAID commission payments as paid out (FIFO) up to amount
+    let remaining = req.amount;
+    const payments = await prisma.payment.findMany({
+      where: {
+        userId: req.brokerId,
+        status: "PAID",
+        payoutStatus: "UNPAID",
+        kind: "COMMISSION",
+      },
+      orderBy: { paidAt: "asc" },
+    });
+    const ids: string[] = [];
+    for (const p of payments) {
+      if (remaining <= 0) break;
+      ids.push(p.id);
+      remaining -= p.amount;
+    }
+    if (ids.length > 0) {
+      await prisma.payment.updateMany({
+        where: { id: { in: ids } },
+        data: {
+          payoutStatus: "PAID_OUT",
+          payoutAt: new Date(),
+          payoutMethod: req.method,
+          payoutNote: note ?? `Payout request ${req.id.slice(-6)}`,
+        },
+      });
+    }
+  }
+
+  await prisma.payoutRequest.update({
+    where: { id: requestId },
+    data: {
+      status: approve ? "PAID" : "REJECTED",
+      processedAt: new Date(),
+      processedById: user.id,
+      processNote: note,
+    },
+  });
+
+  await audit(
+    user.id,
+    approve ? "payout.approved" : "payout.rejected",
+    "PayoutRequest",
+    requestId,
+    `${req.amount} ETB`
+  );
+  await notify(
+    req.brokerId,
+    approve
+      ? `Your payout of ETB ${req.amount.toLocaleString("en-US")} was approved — send the money via ${req.method ?? "your chosen method"}`
+      : `Your payout request of ETB ${req.amount.toLocaleString("en-US")} was rejected${note ? `: ${note}` : ""}`,
+    "/broker/earnings"
+  );
+
+  revalidatePath("/broker/earnings");
+  revalidatePath("/commissions");
+}
+
 const PAYMENT_STATUSES = ["PENDING", "DUE", "PAID", "PARTIAL", "DISPUTED", "REFUNDED", "CANCELLED"];
 
 // ---- Online payments via Chapa ----

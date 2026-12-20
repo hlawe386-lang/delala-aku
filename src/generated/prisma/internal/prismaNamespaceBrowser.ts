@@ -59,6 +59,7 @@ export const ModelName = {
   Contract: 'Contract',
   ContractAmendment: 'ContractAmendment',
   BrokerProfile: 'BrokerProfile',
+  PayoutRequest: 'PayoutRequest',
   Referral: 'Referral',
   Payment: 'Payment',
   Complaint: 'Complaint',
@@ -255,10 +256,31 @@ export const BrokerProfileScalarFieldEnum = {
   idNumber: 'idNumber',
   idType: 'idType',
   brokerCode: 'brokerCode',
-  bio: 'bio'
+  bio: 'bio',
+  payoutMethod: 'payoutMethod',
+  payoutPhone: 'payoutPhone',
+  payoutBank: 'payoutBank',
+  payoutAccount: 'payoutAccount'
 } as const
 
 export type BrokerProfileScalarFieldEnum = (typeof BrokerProfileScalarFieldEnum)[keyof typeof BrokerProfileScalarFieldEnum]
+
+
+export const PayoutRequestScalarFieldEnum = {
+  id: 'id',
+  brokerId: 'brokerId',
+  amount: 'amount',
+  method: 'method',
+  account: 'account',
+  note: 'note',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  processedAt: 'processedAt',
+  processedById: 'processedById',
+  processNote: 'processNote'
+} as const
+
+export type PayoutRequestScalarFieldEnum = (typeof PayoutRequestScalarFieldEnum)[keyof typeof PayoutRequestScalarFieldEnum]
 
 
 export const ReferralScalarFieldEnum = {

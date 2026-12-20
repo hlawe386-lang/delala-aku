@@ -32,6 +32,10 @@ export type BrokerProfileMinAggregateOutputType = {
   idType: string | null
   brokerCode: string | null
   bio: string | null
+  payoutMethod: string | null
+  payoutPhone: string | null
+  payoutBank: string | null
+  payoutAccount: string | null
 }
 
 export type BrokerProfileMaxAggregateOutputType = {
@@ -42,6 +46,10 @@ export type BrokerProfileMaxAggregateOutputType = {
   idType: string | null
   brokerCode: string | null
   bio: string | null
+  payoutMethod: string | null
+  payoutPhone: string | null
+  payoutBank: string | null
+  payoutAccount: string | null
 }
 
 export type BrokerProfileCountAggregateOutputType = {
@@ -52,6 +60,10 @@ export type BrokerProfileCountAggregateOutputType = {
   idType: number
   brokerCode: number
   bio: number
+  payoutMethod: number
+  payoutPhone: number
+  payoutBank: number
+  payoutAccount: number
   _all: number
 }
 
@@ -64,6 +76,10 @@ export type BrokerProfileMinAggregateInputType = {
   idType?: true
   brokerCode?: true
   bio?: true
+  payoutMethod?: true
+  payoutPhone?: true
+  payoutBank?: true
+  payoutAccount?: true
 }
 
 export type BrokerProfileMaxAggregateInputType = {
@@ -74,6 +90,10 @@ export type BrokerProfileMaxAggregateInputType = {
   idType?: true
   brokerCode?: true
   bio?: true
+  payoutMethod?: true
+  payoutPhone?: true
+  payoutBank?: true
+  payoutAccount?: true
 }
 
 export type BrokerProfileCountAggregateInputType = {
@@ -84,6 +104,10 @@ export type BrokerProfileCountAggregateInputType = {
   idType?: true
   brokerCode?: true
   bio?: true
+  payoutMethod?: true
+  payoutPhone?: true
+  payoutBank?: true
+  payoutAccount?: true
   _all?: true
 }
 
@@ -167,6 +191,10 @@ export type BrokerProfileGroupByOutputType = {
   idType: string | null
   brokerCode: string | null
   bio: string | null
+  payoutMethod: string | null
+  payoutPhone: string | null
+  payoutBank: string | null
+  payoutAccount: string | null
   _count: BrokerProfileCountAggregateOutputType | null
   _min: BrokerProfileMinAggregateOutputType | null
   _max: BrokerProfileMaxAggregateOutputType | null
@@ -198,6 +226,10 @@ export type BrokerProfileWhereInput = {
   idType?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
   brokerCode?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
   bio?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
+  payoutMethod?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
+  payoutPhone?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
+  payoutBank?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
+  payoutAccount?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -209,6 +241,10 @@ export type BrokerProfileOrderByWithRelationInput = {
   idType?: Prisma.SortOrderInput | Prisma.SortOrder
   brokerCode?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutBank?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutAccount?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -223,6 +259,10 @@ export type BrokerProfileWhereUniqueInput = Prisma.AtLeast<{
   idNumber?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
   idType?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
   bio?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
+  payoutMethod?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
+  payoutPhone?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
+  payoutBank?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
+  payoutAccount?: Prisma.StringNullableFilter<"BrokerProfile"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "userId" | "brokerCode">
 
@@ -234,6 +274,10 @@ export type BrokerProfileOrderByWithAggregationInput = {
   idType?: Prisma.SortOrderInput | Prisma.SortOrder
   brokerCode?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutBank?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutAccount?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BrokerProfileCountOrderByAggregateInput
   _max?: Prisma.BrokerProfileMaxOrderByAggregateInput
   _min?: Prisma.BrokerProfileMinOrderByAggregateInput
@@ -250,6 +294,10 @@ export type BrokerProfileScalarWhereWithAggregatesInput = {
   idType?: Prisma.StringNullableWithAggregatesFilter<"BrokerProfile"> | string | null
   brokerCode?: Prisma.StringNullableWithAggregatesFilter<"BrokerProfile"> | string | null
   bio?: Prisma.StringNullableWithAggregatesFilter<"BrokerProfile"> | string | null
+  payoutMethod?: Prisma.StringNullableWithAggregatesFilter<"BrokerProfile"> | string | null
+  payoutPhone?: Prisma.StringNullableWithAggregatesFilter<"BrokerProfile"> | string | null
+  payoutBank?: Prisma.StringNullableWithAggregatesFilter<"BrokerProfile"> | string | null
+  payoutAccount?: Prisma.StringNullableWithAggregatesFilter<"BrokerProfile"> | string | null
 }
 
 export type BrokerProfileCreateInput = {
@@ -259,6 +307,10 @@ export type BrokerProfileCreateInput = {
   idType?: string | null
   brokerCode?: string | null
   bio?: string | null
+  payoutMethod?: string | null
+  payoutPhone?: string | null
+  payoutBank?: string | null
+  payoutAccount?: string | null
   user: Prisma.UserCreateNestedOneWithoutBrokerProfileInput
 }
 
@@ -270,6 +322,10 @@ export type BrokerProfileUncheckedCreateInput = {
   idType?: string | null
   brokerCode?: string | null
   bio?: string | null
+  payoutMethod?: string | null
+  payoutPhone?: string | null
+  payoutBank?: string | null
+  payoutAccount?: string | null
 }
 
 export type BrokerProfileUpdateInput = {
@@ -279,6 +335,10 @@ export type BrokerProfileUpdateInput = {
   idType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutBrokerProfileNestedInput
 }
 
@@ -290,6 +350,10 @@ export type BrokerProfileUncheckedUpdateInput = {
   idType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BrokerProfileCreateManyInput = {
@@ -300,6 +364,10 @@ export type BrokerProfileCreateManyInput = {
   idType?: string | null
   brokerCode?: string | null
   bio?: string | null
+  payoutMethod?: string | null
+  payoutPhone?: string | null
+  payoutBank?: string | null
+  payoutAccount?: string | null
 }
 
 export type BrokerProfileUpdateManyMutationInput = {
@@ -309,6 +377,10 @@ export type BrokerProfileUpdateManyMutationInput = {
   idType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BrokerProfileUncheckedUpdateManyInput = {
@@ -319,6 +391,10 @@ export type BrokerProfileUncheckedUpdateManyInput = {
   idType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BrokerProfileNullableScalarRelationFilter = {
@@ -334,6 +410,10 @@ export type BrokerProfileCountOrderByAggregateInput = {
   idType?: Prisma.SortOrder
   brokerCode?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrder
+  payoutPhone?: Prisma.SortOrder
+  payoutBank?: Prisma.SortOrder
+  payoutAccount?: Prisma.SortOrder
 }
 
 export type BrokerProfileMaxOrderByAggregateInput = {
@@ -344,6 +424,10 @@ export type BrokerProfileMaxOrderByAggregateInput = {
   idType?: Prisma.SortOrder
   brokerCode?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrder
+  payoutPhone?: Prisma.SortOrder
+  payoutBank?: Prisma.SortOrder
+  payoutAccount?: Prisma.SortOrder
 }
 
 export type BrokerProfileMinOrderByAggregateInput = {
@@ -354,6 +438,10 @@ export type BrokerProfileMinOrderByAggregateInput = {
   idType?: Prisma.SortOrder
   brokerCode?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrder
+  payoutPhone?: Prisma.SortOrder
+  payoutBank?: Prisma.SortOrder
+  payoutAccount?: Prisma.SortOrder
 }
 
 export type BrokerProfileCreateNestedOneWithoutUserInput = {
@@ -395,6 +483,10 @@ export type BrokerProfileCreateWithoutUserInput = {
   idType?: string | null
   brokerCode?: string | null
   bio?: string | null
+  payoutMethod?: string | null
+  payoutPhone?: string | null
+  payoutBank?: string | null
+  payoutAccount?: string | null
 }
 
 export type BrokerProfileUncheckedCreateWithoutUserInput = {
@@ -404,6 +496,10 @@ export type BrokerProfileUncheckedCreateWithoutUserInput = {
   idType?: string | null
   brokerCode?: string | null
   bio?: string | null
+  payoutMethod?: string | null
+  payoutPhone?: string | null
+  payoutBank?: string | null
+  payoutAccount?: string | null
 }
 
 export type BrokerProfileCreateOrConnectWithoutUserInput = {
@@ -429,6 +525,10 @@ export type BrokerProfileUpdateWithoutUserInput = {
   idType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BrokerProfileUncheckedUpdateWithoutUserInput = {
@@ -438,6 +538,10 @@ export type BrokerProfileUncheckedUpdateWithoutUserInput = {
   idType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -450,6 +554,10 @@ export type BrokerProfileSelect<ExtArgs extends runtime.Types.Extensions.Interna
   idType?: boolean
   brokerCode?: boolean
   bio?: boolean
+  payoutMethod?: boolean
+  payoutPhone?: boolean
+  payoutBank?: boolean
+  payoutAccount?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["brokerProfile"]>
 
@@ -461,6 +569,10 @@ export type BrokerProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   idType?: boolean
   brokerCode?: boolean
   bio?: boolean
+  payoutMethod?: boolean
+  payoutPhone?: boolean
+  payoutBank?: boolean
+  payoutAccount?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["brokerProfile"]>
 
@@ -472,6 +584,10 @@ export type BrokerProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   idType?: boolean
   brokerCode?: boolean
   bio?: boolean
+  payoutMethod?: boolean
+  payoutPhone?: boolean
+  payoutBank?: boolean
+  payoutAccount?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["brokerProfile"]>
 
@@ -483,9 +599,13 @@ export type BrokerProfileSelectScalar = {
   idType?: boolean
   brokerCode?: boolean
   bio?: boolean
+  payoutMethod?: boolean
+  payoutPhone?: boolean
+  payoutBank?: boolean
+  payoutAccount?: boolean
 }
 
-export type BrokerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "address" | "idNumber" | "idType" | "brokerCode" | "bio", ExtArgs["result"]["brokerProfile"]>
+export type BrokerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "address" | "idNumber" | "idType" | "brokerCode" | "bio" | "payoutMethod" | "payoutPhone" | "payoutBank" | "payoutAccount", ExtArgs["result"]["brokerProfile"]>
 export type BrokerProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -509,6 +629,10 @@ export type $BrokerProfilePayload<ExtArgs extends runtime.Types.Extensions.Inter
     idType: string | null
     brokerCode: string | null
     bio: string | null
+    payoutMethod: string | null
+    payoutPhone: string | null
+    payoutBank: string | null
+    payoutAccount: string | null
   }, ExtArgs["result"]["brokerProfile"]>
   composites: {}
 }
@@ -940,6 +1064,10 @@ export interface BrokerProfileFieldRefs {
   readonly idType: Prisma.FieldRef<"BrokerProfile", 'String'>
   readonly brokerCode: Prisma.FieldRef<"BrokerProfile", 'String'>
   readonly bio: Prisma.FieldRef<"BrokerProfile", 'String'>
+  readonly payoutMethod: Prisma.FieldRef<"BrokerProfile", 'String'>
+  readonly payoutPhone: Prisma.FieldRef<"BrokerProfile", 'String'>
+  readonly payoutBank: Prisma.FieldRef<"BrokerProfile", 'String'>
+  readonly payoutAccount: Prisma.FieldRef<"BrokerProfile", 'String'>
 }
     
 

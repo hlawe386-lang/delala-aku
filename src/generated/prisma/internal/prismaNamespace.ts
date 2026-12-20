@@ -405,6 +405,7 @@ export const ModelName = {
   Contract: 'Contract',
   ContractAmendment: 'ContractAmendment',
   BrokerProfile: 'BrokerProfile',
+  PayoutRequest: 'PayoutRequest',
   Referral: 'Referral',
   Payment: 'Payment',
   Complaint: 'Complaint',
@@ -436,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "workerProfile" | "employerProfile" | "job" | "application" | "contract" | "contractAmendment" | "brokerProfile" | "referral" | "payment" | "complaint" | "message" | "userBlock" | "supportTicket" | "notification" | "feedback" | "auditLog" | "verification" | "systemBackup" | "setting" | "upload" | "review" | "jobAlert" | "favoriteJob"
+    modelProps: "user" | "workerProfile" | "employerProfile" | "job" | "application" | "contract" | "contractAmendment" | "brokerProfile" | "payoutRequest" | "referral" | "payment" | "complaint" | "message" | "userBlock" | "supportTicket" | "notification" | "feedback" | "auditLog" | "verification" | "systemBackup" | "setting" | "upload" | "review" | "jobAlert" | "favoriteJob"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1029,6 +1030,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.BrokerProfileCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BrokerProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    PayoutRequest: {
+      payload: Prisma.$PayoutRequestPayload<ExtArgs>
+      fields: Prisma.PayoutRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PayoutRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PayoutRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.PayoutRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PayoutRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+        }
+        findMany: {
+          args: Prisma.PayoutRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload>[]
+        }
+        create: {
+          args: Prisma.PayoutRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+        }
+        createMany: {
+          args: Prisma.PayoutRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PayoutRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.PayoutRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+        }
+        update: {
+          args: Prisma.PayoutRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.PayoutRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PayoutRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PayoutRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.PayoutRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.PayoutRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePayoutRequest>
+        }
+        groupBy: {
+          args: Prisma.PayoutRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayoutRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PayoutRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayoutRequestCountAggregateOutputType> | number
         }
       }
     }
@@ -2417,10 +2492,31 @@ export const BrokerProfileScalarFieldEnum = {
   idNumber: 'idNumber',
   idType: 'idType',
   brokerCode: 'brokerCode',
-  bio: 'bio'
+  bio: 'bio',
+  payoutMethod: 'payoutMethod',
+  payoutPhone: 'payoutPhone',
+  payoutBank: 'payoutBank',
+  payoutAccount: 'payoutAccount'
 } as const
 
 export type BrokerProfileScalarFieldEnum = (typeof BrokerProfileScalarFieldEnum)[keyof typeof BrokerProfileScalarFieldEnum]
+
+
+export const PayoutRequestScalarFieldEnum = {
+  id: 'id',
+  brokerId: 'brokerId',
+  amount: 'amount',
+  method: 'method',
+  account: 'account',
+  note: 'note',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  processedAt: 'processedAt',
+  processedById: 'processedById',
+  processNote: 'processNote'
+} as const
+
+export type PayoutRequestScalarFieldEnum = (typeof PayoutRequestScalarFieldEnum)[keyof typeof PayoutRequestScalarFieldEnum]
 
 
 export const ReferralScalarFieldEnum = {
@@ -2996,6 +3092,7 @@ export type GlobalOmitConfig = {
   contract?: Prisma.ContractOmit
   contractAmendment?: Prisma.ContractAmendmentOmit
   brokerProfile?: Prisma.BrokerProfileOmit
+  payoutRequest?: Prisma.PayoutRequestOmit
   referral?: Prisma.ReferralOmit
   payment?: Prisma.PaymentOmit
   complaint?: Prisma.ComplaintOmit

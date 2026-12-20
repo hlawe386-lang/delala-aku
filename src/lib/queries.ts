@@ -2169,3 +2169,40 @@ export async function getBrokerLeaderboard() {
     .sort((a, b) => b.commission - a.commission || b.referrals - a.referrals)
     .map((r, i) => ({ ...r, rank: i + 1 }));
 }
+
+export async function getBrokerPayoutRequests(brokerId: string) {
+  const reqs = await prisma.payoutRequest.findMany({
+    where: { brokerId },
+    orderBy: { requestedAt: "desc" },
+    take: 20,
+  });
+  return reqs.map((r) => ({
+    id: r.id,
+    amount: r.amount,
+    method: r.method,
+    account: r.account,
+    status: r.status,
+    note: r.note,
+    processNote: r.processNote,
+    requestedAt: formatDate(r.requestedAt),
+    processedAt: r.processedAt ? formatDate(r.processedAt) : null,
+  }));
+}
+
+export async function getPendingPayoutRequests() {
+  const reqs = await prisma.payoutRequest.findMany({
+    where: { status: "REQUESTED" },
+    include: { broker: { select: { fullName: true, phone: true } } },
+    orderBy: { requestedAt: "asc" },
+  });
+  return reqs.map((r) => ({
+    id: r.id,
+    broker: r.broker.fullName,
+    phone: r.broker.phone,
+    amount: r.amount,
+    method: r.method,
+    account: r.account,
+    note: r.note,
+    requestedAt: formatDate(r.requestedAt),
+  }));
+}
