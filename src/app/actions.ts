@@ -534,6 +534,51 @@ export async function markReferralPaid(referralId: string, fd?: FormData) {
   revalidatePath("/broker/earnings");
 }
 
+// ---- Broker payouts (manual disbursement tracking) ----
+
+export async function markPaymentPayout(paymentId: string, fd: FormData) {
+  const user = await getSessionUser();
+  if (!user || user.role !== "OFFICER") return;
+
+  const payment = await prisma.payment.findUnique({ where: { id: paymentId } });
+  if (!payment || payment.status !== "PAID") return;
+
+  const undo = str(fd, "op") === "undo" || payment.payoutStatus === "PAID_OUT";
+  await prisma.payment.update({
+    where: { id: paymentId },
+    data: undo
+      ? { payoutStatus: "UNPAID", payoutAt: null, payoutMethod: null, payoutNote: null }
+      : {
+          payoutStatus: "PAID_OUT",
+          payoutAt: new Date(),
+          payoutMethod: str(fd, "payoutMethod") || null,
+          payoutNote: str(fd, "payoutNote") || null,
+        },
+  });
+
+  await audit(
+    user.id,
+    undo ? "payment.payout_undone" : "payment.payout_marked",
+    "Payment",
+    paymentId,
+    `${payment.paymentCode ?? ""} ${payment.amount} ETB`
+  );
+
+  if (payment.userId) {
+    await notify(
+      payment.userId,
+      undo
+        ? `Payout reversed for ${payment.paymentCode ?? "a payment"} — funds returned to balance`
+        : `Payout sent for ${payment.paymentCode ?? "a payment"} — ${payment.amount} ETB via ${str(fd, "payoutMethod") || "manual transfer"}`,
+      "/broker/earnings"
+    );
+  }
+
+  revalidatePath("/commissions");
+  revalidatePath("/broker/earnings");
+  revalidatePath("/broker/payments");
+}
+
 const PAYMENT_STATUSES = ["PENDING", "DUE", "PAID", "PARTIAL", "DISPUTED", "REFUNDED", "CANCELLED"];
 
 // ---- Online payments via Chapa ----

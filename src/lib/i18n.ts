@@ -1132,6 +1132,14 @@ const en = {
     groupHelp: "Help",
     groupAccount: "Account",
     groupSystem: "System",
+    payout: "Payout",
+    paidOut: "Paid out",
+    markPaidOut: "Mark paid out",
+    undoPayout: "Undo payout",
+    payoutMethod: "Payout method",
+    payoutNote: "Note (optional)",
+    balance: "Balance",
+    received: "Received",
   },
 };
 
@@ -2261,6 +2269,14 @@ const ti: typeof en = {
     groupHelp: "እገዛ",
     groupAccount: "መለያ",
     groupSystem: "ስርዓት",
+    payout: "ክፍያ ማውጫ",
+    paidOut: "ተከፍሏል",
+    markPaidOut: "እንደተከፈለ ምልክት አድርግ",
+    undoPayout: "ክፍያ ማውጫ መልስ",
+    payoutMethod: "የክፍያ ማውጫ ዘዴ",
+    payoutNote: "ማስታወሻ (አማራጭ)",
+    balance: "ቀሪ",
+    received: "የተቀበለ",
   },
 };
 
@@ -3421,6 +3437,14 @@ const am: typeof en = {
     groupHelp: "እገዛ",
     groupAccount: "መለያ",
     groupSystem: "ስርዓት",
+    payout: "ክፍያ ማውጫ",
+    paidOut: "ተከፍሏል",
+    markPaidOut: "እንደተከፈለ ምልክት አድርግ",
+    undoPayout: "ክፍያ ማውጫ መልስ",
+    payoutMethod: "የክፍያ ማውጫ ዘዴ",
+    payoutNote: "ማስታወሻ (አማራጭ)",
+    balance: "ቀሪ",
+    received: "የተቀበለ",
   },
 };
 

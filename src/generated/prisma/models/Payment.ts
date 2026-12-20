@@ -52,6 +52,10 @@ export type PaymentMinAggregateOutputType = {
   evidenceUrl: string | null
   status: string | null
   paidAt: Date | null
+  payoutStatus: string | null
+  payoutAt: Date | null
+  payoutMethod: string | null
+  payoutNote: string | null
   createdAt: Date | null
 }
 
@@ -73,6 +77,10 @@ export type PaymentMaxAggregateOutputType = {
   evidenceUrl: string | null
   status: string | null
   paidAt: Date | null
+  payoutStatus: string | null
+  payoutAt: Date | null
+  payoutMethod: string | null
+  payoutNote: string | null
   createdAt: Date | null
 }
 
@@ -94,6 +102,10 @@ export type PaymentCountAggregateOutputType = {
   evidenceUrl: number
   status: number
   paidAt: number
+  payoutStatus: number
+  payoutAt: number
+  payoutMethod: number
+  payoutNote: number
   createdAt: number
   _all: number
 }
@@ -125,6 +137,10 @@ export type PaymentMinAggregateInputType = {
   evidenceUrl?: true
   status?: true
   paidAt?: true
+  payoutStatus?: true
+  payoutAt?: true
+  payoutMethod?: true
+  payoutNote?: true
   createdAt?: true
 }
 
@@ -146,6 +162,10 @@ export type PaymentMaxAggregateInputType = {
   evidenceUrl?: true
   status?: true
   paidAt?: true
+  payoutStatus?: true
+  payoutAt?: true
+  payoutMethod?: true
+  payoutNote?: true
   createdAt?: true
 }
 
@@ -167,6 +187,10 @@ export type PaymentCountAggregateInputType = {
   evidenceUrl?: true
   status?: true
   paidAt?: true
+  payoutStatus?: true
+  payoutAt?: true
+  payoutMethod?: true
+  payoutNote?: true
   createdAt?: true
   _all?: true
 }
@@ -275,6 +299,10 @@ export type PaymentGroupByOutputType = {
   evidenceUrl: string | null
   status: string
   paidAt: Date | null
+  payoutStatus: string
+  payoutAt: Date | null
+  payoutMethod: string | null
+  payoutNote: string | null
   createdAt: Date
   _count: PaymentCountAggregateOutputType | null
   _avg: PaymentAvgAggregateOutputType | null
@@ -319,6 +347,10 @@ export type PaymentWhereInput = {
   evidenceUrl?: Prisma.StringNullableFilter<"Payment"> | string | null
   status?: Prisma.StringFilter<"Payment"> | string
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  payoutStatus?: Prisma.StringFilter<"Payment"> | string
+  payoutAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  payoutMethod?: Prisma.StringNullableFilter<"Payment"> | string | null
+  payoutNote?: Prisma.StringNullableFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   referral?: Prisma.XOR<Prisma.ReferralNullableScalarRelationFilter, Prisma.ReferralWhereInput> | null
@@ -342,6 +374,10 @@ export type PaymentOrderByWithRelationInput = {
   evidenceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutStatus?: Prisma.SortOrder
+  payoutAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutNote?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   referral?: Prisma.ReferralOrderByWithRelationInput
@@ -368,6 +404,10 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   evidenceUrl?: Prisma.StringNullableFilter<"Payment"> | string | null
   status?: Prisma.StringFilter<"Payment"> | string
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  payoutStatus?: Prisma.StringFilter<"Payment"> | string
+  payoutAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  payoutMethod?: Prisma.StringNullableFilter<"Payment"> | string | null
+  payoutNote?: Prisma.StringNullableFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   referral?: Prisma.XOR<Prisma.ReferralNullableScalarRelationFilter, Prisma.ReferralWhereInput> | null
@@ -391,6 +431,10 @@ export type PaymentOrderByWithAggregationInput = {
   evidenceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutStatus?: Prisma.SortOrder
+  payoutAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutNote?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PaymentCountOrderByAggregateInput
   _avg?: Prisma.PaymentAvgOrderByAggregateInput
@@ -420,6 +464,10 @@ export type PaymentScalarWhereWithAggregatesInput = {
   evidenceUrl?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
+  payoutStatus?: Prisma.StringWithAggregatesFilter<"Payment"> | string
+  payoutAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
+  payoutMethod?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  payoutNote?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
 }
 
@@ -439,6 +487,10 @@ export type PaymentCreateInput = {
   evidenceUrl?: string | null
   status?: string
   paidAt?: Date | string | null
+  payoutStatus?: string
+  payoutAt?: Date | string | null
+  payoutMethod?: string | null
+  payoutNote?: string | null
   createdAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutPaymentsInput
   referral?: Prisma.ReferralCreateNestedOneWithoutPaymentsInput
@@ -462,6 +514,10 @@ export type PaymentUncheckedCreateInput = {
   evidenceUrl?: string | null
   status?: string
   paidAt?: Date | string | null
+  payoutStatus?: string
+  payoutAt?: Date | string | null
+  payoutMethod?: string | null
+  payoutNote?: string | null
   createdAt?: Date | string
 }
 
@@ -481,6 +537,10 @@ export type PaymentUpdateInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutPaymentsNestedInput
   referral?: Prisma.ReferralUpdateOneWithoutPaymentsNestedInput
@@ -504,6 +564,10 @@ export type PaymentUncheckedUpdateInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -525,6 +589,10 @@ export type PaymentCreateManyInput = {
   evidenceUrl?: string | null
   status?: string
   paidAt?: Date | string | null
+  payoutStatus?: string
+  payoutAt?: Date | string | null
+  payoutMethod?: string | null
+  payoutNote?: string | null
   createdAt?: Date | string
 }
 
@@ -544,6 +612,10 @@ export type PaymentUpdateManyMutationInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -565,6 +637,10 @@ export type PaymentUncheckedUpdateManyInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -596,6 +672,10 @@ export type PaymentCountOrderByAggregateInput = {
   evidenceUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  payoutStatus?: Prisma.SortOrder
+  payoutAt?: Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrder
+  payoutNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -621,6 +701,10 @@ export type PaymentMaxOrderByAggregateInput = {
   evidenceUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  payoutStatus?: Prisma.SortOrder
+  payoutAt?: Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrder
+  payoutNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -642,6 +726,10 @@ export type PaymentMinOrderByAggregateInput = {
   evidenceUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  payoutStatus?: Prisma.SortOrder
+  payoutAt?: Prisma.SortOrder
+  payoutMethod?: Prisma.SortOrder
+  payoutNote?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -749,6 +837,10 @@ export type PaymentCreateWithoutUserInput = {
   evidenceUrl?: string | null
   status?: string
   paidAt?: Date | string | null
+  payoutStatus?: string
+  payoutAt?: Date | string | null
+  payoutMethod?: string | null
+  payoutNote?: string | null
   createdAt?: Date | string
   referral?: Prisma.ReferralCreateNestedOneWithoutPaymentsInput
 }
@@ -770,6 +862,10 @@ export type PaymentUncheckedCreateWithoutUserInput = {
   evidenceUrl?: string | null
   status?: string
   paidAt?: Date | string | null
+  payoutStatus?: string
+  payoutAt?: Date | string | null
+  payoutMethod?: string | null
+  payoutNote?: string | null
   createdAt?: Date | string
 }
 
@@ -820,6 +916,10 @@ export type PaymentScalarWhereInput = {
   evidenceUrl?: Prisma.StringNullableFilter<"Payment"> | string | null
   status?: Prisma.StringFilter<"Payment"> | string
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  payoutStatus?: Prisma.StringFilter<"Payment"> | string
+  payoutAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  payoutMethod?: Prisma.StringNullableFilter<"Payment"> | string | null
+  payoutNote?: Prisma.StringNullableFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
 }
 
@@ -839,6 +939,10 @@ export type PaymentCreateWithoutReferralInput = {
   evidenceUrl?: string | null
   status?: string
   paidAt?: Date | string | null
+  payoutStatus?: string
+  payoutAt?: Date | string | null
+  payoutMethod?: string | null
+  payoutNote?: string | null
   createdAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutPaymentsInput
 }
@@ -860,6 +964,10 @@ export type PaymentUncheckedCreateWithoutReferralInput = {
   evidenceUrl?: string | null
   status?: string
   paidAt?: Date | string | null
+  payoutStatus?: string
+  payoutAt?: Date | string | null
+  payoutMethod?: string | null
+  payoutNote?: string | null
   createdAt?: Date | string
 }
 
@@ -906,6 +1014,10 @@ export type PaymentCreateManyUserInput = {
   evidenceUrl?: string | null
   status?: string
   paidAt?: Date | string | null
+  payoutStatus?: string
+  payoutAt?: Date | string | null
+  payoutMethod?: string | null
+  payoutNote?: string | null
   createdAt?: Date | string
 }
 
@@ -925,6 +1037,10 @@ export type PaymentUpdateWithoutUserInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referral?: Prisma.ReferralUpdateOneWithoutPaymentsNestedInput
 }
@@ -946,6 +1062,10 @@ export type PaymentUncheckedUpdateWithoutUserInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -966,6 +1086,10 @@ export type PaymentUncheckedUpdateManyWithoutUserInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -986,6 +1110,10 @@ export type PaymentCreateManyReferralInput = {
   evidenceUrl?: string | null
   status?: string
   paidAt?: Date | string | null
+  payoutStatus?: string
+  payoutAt?: Date | string | null
+  payoutMethod?: string | null
+  payoutNote?: string | null
   createdAt?: Date | string
 }
 
@@ -1005,6 +1133,10 @@ export type PaymentUpdateWithoutReferralInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutPaymentsNestedInput
 }
@@ -1026,6 +1158,10 @@ export type PaymentUncheckedUpdateWithoutReferralInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1046,6 +1182,10 @@ export type PaymentUncheckedUpdateManyWithoutReferralInput = {
   evidenceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payoutNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1069,6 +1209,10 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   evidenceUrl?: boolean
   status?: boolean
   paidAt?: boolean
+  payoutStatus?: boolean
+  payoutAt?: boolean
+  payoutMethod?: boolean
+  payoutNote?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.Payment$userArgs<ExtArgs>
   referral?: boolean | Prisma.Payment$referralArgs<ExtArgs>
@@ -1092,6 +1236,10 @@ export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   evidenceUrl?: boolean
   status?: boolean
   paidAt?: boolean
+  payoutStatus?: boolean
+  payoutAt?: boolean
+  payoutMethod?: boolean
+  payoutNote?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.Payment$userArgs<ExtArgs>
   referral?: boolean | Prisma.Payment$referralArgs<ExtArgs>
@@ -1115,6 +1263,10 @@ export type PaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   evidenceUrl?: boolean
   status?: boolean
   paidAt?: boolean
+  payoutStatus?: boolean
+  payoutAt?: boolean
+  payoutMethod?: boolean
+  payoutNote?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.Payment$userArgs<ExtArgs>
   referral?: boolean | Prisma.Payment$referralArgs<ExtArgs>
@@ -1138,10 +1290,14 @@ export type PaymentSelectScalar = {
   evidenceUrl?: boolean
   status?: boolean
   paidAt?: boolean
+  payoutStatus?: boolean
+  payoutAt?: boolean
+  payoutMethod?: boolean
+  payoutNote?: boolean
   createdAt?: boolean
 }
 
-export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "paymentCode" | "userId" | "referralId" | "workerId" | "employerId" | "jobId" | "amount" | "currency" | "description" | "kind" | "paymentMethod" | "txnRef" | "payerName" | "evidenceUrl" | "status" | "paidAt" | "createdAt", ExtArgs["result"]["payment"]>
+export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "paymentCode" | "userId" | "referralId" | "workerId" | "employerId" | "jobId" | "amount" | "currency" | "description" | "kind" | "paymentMethod" | "txnRef" | "payerName" | "evidenceUrl" | "status" | "paidAt" | "payoutStatus" | "payoutAt" | "payoutMethod" | "payoutNote" | "createdAt", ExtArgs["result"]["payment"]>
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Payment$userArgs<ExtArgs>
   referral?: boolean | Prisma.Payment$referralArgs<ExtArgs>
@@ -1179,6 +1335,10 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     evidenceUrl: string | null
     status: string
     paidAt: Date | null
+    payoutStatus: string
+    payoutAt: Date | null
+    payoutMethod: string | null
+    payoutNote: string | null
     createdAt: Date
   }, ExtArgs["result"]["payment"]>
   composites: {}
@@ -1622,6 +1782,10 @@ export interface PaymentFieldRefs {
   readonly evidenceUrl: Prisma.FieldRef<"Payment", 'String'>
   readonly status: Prisma.FieldRef<"Payment", 'String'>
   readonly paidAt: Prisma.FieldRef<"Payment", 'DateTime'>
+  readonly payoutStatus: Prisma.FieldRef<"Payment", 'String'>
+  readonly payoutAt: Prisma.FieldRef<"Payment", 'DateTime'>
+  readonly payoutMethod: Prisma.FieldRef<"Payment", 'String'>
+  readonly payoutNote: Prisma.FieldRef<"Payment", 'String'>
   readonly createdAt: Prisma.FieldRef<"Payment", 'DateTime'>
 }
     

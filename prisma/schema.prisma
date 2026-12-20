@@ -265,6 +265,10 @@ model Payment {
   evidenceUrl String?
   status      String   @default("PENDING")
   paidAt      DateTime?
+  payoutStatus String  @default("UNPAID")
+  payoutAt     DateTime?
+  payoutMethod String?
+  payoutNote   String?
   createdAt   DateTime @default(now())
 }
 

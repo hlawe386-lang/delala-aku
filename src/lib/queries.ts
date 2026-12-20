@@ -354,10 +354,16 @@ export async function getReferralWorkerOptions() {
 }
 
 export async function getBrokerEarnings(brokerId: string) {
-  const refs = await prisma.referral.findMany({
-    where: { brokerId },
-    select: { commission: true, status: true, createdAt: true },
-  });
+  const [refs, payments] = await Promise.all([
+    prisma.referral.findMany({
+      where: { brokerId },
+      select: { commission: true, status: true, createdAt: true },
+    }),
+    prisma.payment.findMany({
+      where: { userId: brokerId, status: "PAID" },
+      select: { amount: true, payoutStatus: true, status: true },
+    }),
+  ]);
   const sum = (list: typeof refs) =>
     list.reduce((s, r) => s + r.commission, 0);
   const monthStart = new Date();
@@ -365,12 +371,21 @@ export async function getBrokerEarnings(brokerId: string) {
   monthStart.setHours(0, 0, 0, 0);
   const total = sum(refs);
   const pending = sum(refs.filter((r) => r.status !== "PAID"));
+  const paid = payments
+    .filter((p) => p.status === "PAID")
+    .reduce((s, p) => s + p.amount, 0);
+  const paidOut = payments
+    .filter((p) => p.status === "PAID" && p.payoutStatus === "PAID_OUT")
+    .reduce((s, p) => s + p.amount, 0);
   return {
     total,
     pending,
     paid: total - pending,
     thisMonth: sum(refs.filter((r) => r.createdAt >= monthStart)),
     count: refs.length,
+    received: paid,
+    paidOut,
+    balance: paid - paidOut,
   };
 }
 
@@ -477,6 +492,9 @@ export async function getPaymentsLedger(opts: {
     payer: p.payerName ?? "—",
     status: p.status,
     evidenceUrl: p.evidenceUrl,
+    payoutStatus: p.payoutStatus,
+    payoutAt: p.payoutAt ? formatDate(p.payoutAt) : null,
+    payoutMethod: p.payoutMethod,
   }));
 }
 

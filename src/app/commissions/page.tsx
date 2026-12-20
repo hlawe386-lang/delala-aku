@@ -18,7 +18,7 @@ import AppShell from "@/components/app/AppShell";
 import CommissionCalc from "@/components/tools/CommissionCalc";
 import AdjustmentForm from "@/components/tools/AdjustmentForm";
 import { getSessionUser } from "@/lib/auth";
-import { markReferralPaid, updatePaymentStatus } from "@/app/actions";
+import { markReferralPaid, markPaymentPayout, updatePaymentStatus } from "@/app/actions";
 import ChapaPayButton from "@/components/payments/ChapaPayButton";
 import {
   getAllReferrals,
@@ -468,12 +468,50 @@ export default async function CommissionsPage({
                   </td>
                   {isOfficer && (
                     <td className="px-5 py-3.5">
-                      <form action={updatePaymentStatus.bind(null, p.id)} className="flex items-center justify-end gap-1.5">
-                        <select name="status" defaultValue={p.status} className="rounded-lg border border-stone-200 px-2 py-1 text-[11px]">
-                          {Object.keys(c.statuses).map((s) => <option key={s} value={s}>{c.statuses[s as keyof typeof c.statuses]}</option>)}
-                        </select>
-                        <button type="submit" className="rounded-lg bg-stone-700 px-2 py-1 text-[10px] font-bold text-white hover:bg-stone-600">{c.apply}</button>
-                      </form>
+                      <div className="flex flex-col items-end gap-1.5">
+                        <form action={updatePaymentStatus.bind(null, p.id)} className="flex items-center justify-end gap-1.5">
+                          <select name="status" defaultValue={p.status} className="rounded-lg border border-stone-200 px-2 py-1 text-[11px]">
+                            {Object.keys(c.statuses).map((s) => <option key={s} value={s}>{c.statuses[s as keyof typeof c.statuses]}</option>)}
+                          </select>
+                          <button type="submit" className="rounded-lg bg-stone-700 px-2 py-1 text-[10px] font-bold text-white hover:bg-stone-600">{c.apply}</button>
+                        </form>
+                        {p.status === "PAID" && p.kind === "COMMISSION" && (
+                          p.payoutStatus === "PAID_OUT" ? (
+                            <div className="flex items-center gap-1.5">
+                              <span className="rounded-full bg-brand-700 px-2 py-0.5 text-[10px] font-bold text-white">
+                                {t.ui.paidOut}{p.payoutAt ? ` · ${p.payoutAt}` : ""}
+                              </span>
+                              <form action={markPaymentPayout.bind(null, p.id)}>
+                                <input type="hidden" name="op" value="undo" />
+                                <button className="text-[10px] font-bold text-stone-400 underline hover:text-red-500">
+                                  {t.ui.undoPayout}
+                                </button>
+                              </form>
+                            </div>
+                          ) : (
+                            <details className="relative">
+                              <summary className="cursor-pointer list-none rounded-lg bg-gold-400 px-2.5 py-1 text-[10px] font-bold text-brand-950 transition hover:bg-gold-300">
+                                {t.ui.markPaidOut}
+                              </summary>
+                              <form
+                                action={markPaymentPayout.bind(null, p.id)}
+                                className="absolute right-0 top-7 z-10 w-56 space-y-2 rounded-xl border border-stone-200 bg-white p-3 text-left shadow-lg"
+                              >
+                                <select name="payoutMethod" className="w-full rounded-lg border border-stone-200 px-2 py-1.5 text-xs">
+                                  <option value="">{t.ui.payoutMethod}…</option>
+                                  <option value="CASH">Cash</option>
+                                  <option value="TELEBIRR">Telebirr</option>
+                                  <option value="BANK">Bank Transfer</option>
+                                </select>
+                                <input name="payoutNote" placeholder={t.ui.payoutNote} className="w-full rounded-lg border border-stone-200 px-2 py-1.5 text-xs" />
+                                <button className="w-full rounded-lg bg-brand-700 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-brand-600">
+                                  {t.ui.markPaidOut}
+                                </button>
+                              </form>
+                            </details>
+                          )
+                        )}
+                      </div>
                     </td>
                   )}
                 </tr>

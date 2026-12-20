@@ -27,7 +27,7 @@ export default async function Page() {
   const user = await getSessionUser();
   const earnings = user
     ? await getBrokerEarnings(user.id)
-    : { total: 0, pending: 0, thisMonth: 0 };
+    : { total: 0, pending: 0, thisMonth: 0, received: 0, paidOut: 0, balance: 0 };
   const referrals = user ? await getBrokerReferrals(user.id) : [];
   const leaderboard = await getBrokerLeaderboard();
 
@@ -35,6 +35,9 @@ export default async function Page() {
     { label: b.totalEarnings, value: `ETB ${earnings.total.toLocaleString("en-US")}` },
     { label: b.thisMonth, value: `ETB ${earnings.thisMonth.toLocaleString("en-US")}` },
     { label: b.pending, value: `ETB ${earnings.pending.toLocaleString("en-US")}` },
+    { label: t.ui.received, value: `ETB ${(earnings.received ?? 0).toLocaleString("en-US")}` },
+    { label: t.ui.paidOut, value: `ETB ${(earnings.paidOut ?? 0).toLocaleString("en-US")}` },
+    { label: t.ui.balance, value: `ETB ${(earnings.balance ?? 0).toLocaleString("en-US")}` },
   ];
 
   return (

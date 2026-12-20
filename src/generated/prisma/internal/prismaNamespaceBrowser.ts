@@ -298,6 +298,10 @@ export const PaymentScalarFieldEnum = {
   evidenceUrl: 'evidenceUrl',
   status: 'status',
   paidAt: 'paidAt',
+  payoutStatus: 'payoutStatus',
+  payoutAt: 'payoutAt',
+  payoutMethod: 'payoutMethod',
+  payoutNote: 'payoutNote',
   createdAt: 'createdAt'
 } as const
 
