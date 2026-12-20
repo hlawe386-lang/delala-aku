@@ -11,6 +11,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import LanguageToggle from "@/components/LanguageToggle";
+import ThemeToggle from "@/components/app/ThemeToggle";
+import CallRinger from "@/components/app/CallRinger";
 import { logout } from "@/app/actions";
 import { requireUser } from "@/lib/auth";
 import type { Dict, Lang } from "@/lib/i18n";
@@ -195,6 +197,7 @@ export default async function AppShell({
               />
             </form>
             <LanguageToggle lang={lang} variant="light" />
+            <ThemeToggle />
             <Link
               href="/notifications"
               aria-label="Notifications"
@@ -221,6 +224,13 @@ export default async function AppShell({
 
         <main className="fade-up flex-1 p-4 sm:p-6">{children}</main>
       </div>
+      <CallRinger
+        labels={{
+          incoming: t.ui.incomingCall,
+          join: t.ui.joinCallLabel,
+          decline: t.ui.decline,
+        }}
+      />
     </div>
   );
 }

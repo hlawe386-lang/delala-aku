@@ -418,7 +418,9 @@ export const ModelName = {
   SystemBackup: 'SystemBackup',
   Setting: 'Setting',
   Upload: 'Upload',
-  Review: 'Review'
+  Review: 'Review',
+  JobAlert: 'JobAlert',
+  FavoriteJob: 'FavoriteJob'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -434,7 +436,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "workerProfile" | "employerProfile" | "job" | "application" | "contract" | "contractAmendment" | "brokerProfile" | "referral" | "payment" | "complaint" | "message" | "userBlock" | "supportTicket" | "notification" | "feedback" | "auditLog" | "verification" | "systemBackup" | "setting" | "upload" | "review"
+    modelProps: "user" | "workerProfile" | "employerProfile" | "job" | "application" | "contract" | "contractAmendment" | "brokerProfile" | "referral" | "payment" | "complaint" | "message" | "userBlock" | "supportTicket" | "notification" | "feedback" | "auditLog" | "verification" | "systemBackup" | "setting" | "upload" | "review" | "jobAlert" | "favoriteJob"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2066,6 +2068,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    JobAlert: {
+      payload: Prisma.$JobAlertPayload<ExtArgs>
+      fields: Prisma.JobAlertFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JobAlertFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JobAlertFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload>
+        }
+        findFirst: {
+          args: Prisma.JobAlertFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JobAlertFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload>
+        }
+        findMany: {
+          args: Prisma.JobAlertFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload>[]
+        }
+        create: {
+          args: Prisma.JobAlertCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload>
+        }
+        createMany: {
+          args: Prisma.JobAlertCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.JobAlertCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload>[]
+        }
+        delete: {
+          args: Prisma.JobAlertDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload>
+        }
+        update: {
+          args: Prisma.JobAlertUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload>
+        }
+        deleteMany: {
+          args: Prisma.JobAlertDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JobAlertUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.JobAlertUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload>[]
+        }
+        upsert: {
+          args: Prisma.JobAlertUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobAlertPayload>
+        }
+        aggregate: {
+          args: Prisma.JobAlertAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJobAlert>
+        }
+        groupBy: {
+          args: Prisma.JobAlertGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobAlertGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JobAlertCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobAlertCountAggregateOutputType> | number
+        }
+      }
+    }
+    FavoriteJob: {
+      payload: Prisma.$FavoriteJobPayload<ExtArgs>
+      fields: Prisma.FavoriteJobFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FavoriteJobFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FavoriteJobFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload>
+        }
+        findFirst: {
+          args: Prisma.FavoriteJobFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FavoriteJobFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload>
+        }
+        findMany: {
+          args: Prisma.FavoriteJobFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload>[]
+        }
+        create: {
+          args: Prisma.FavoriteJobCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload>
+        }
+        createMany: {
+          args: Prisma.FavoriteJobCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FavoriteJobCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload>[]
+        }
+        delete: {
+          args: Prisma.FavoriteJobDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload>
+        }
+        update: {
+          args: Prisma.FavoriteJobUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload>
+        }
+        deleteMany: {
+          args: Prisma.FavoriteJobDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FavoriteJobUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FavoriteJobUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload>[]
+        }
+        upsert: {
+          args: Prisma.FavoriteJobUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FavoriteJobPayload>
+        }
+        aggregate: {
+          args: Prisma.FavoriteJobAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFavoriteJob>
+        }
+        groupBy: {
+          args: Prisma.FavoriteJobGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FavoriteJobGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FavoriteJobCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FavoriteJobCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2483,6 +2633,28 @@ export const ReviewScalarFieldEnum = {
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
 
 
+export const JobAlertScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  keywords: 'keywords',
+  location: 'location',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type JobAlertScalarFieldEnum = (typeof JobAlertScalarFieldEnum)[keyof typeof JobAlertScalarFieldEnum]
+
+
+export const FavoriteJobScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  jobId: 'jobId',
+  createdAt: 'createdAt'
+} as const
+
+export type FavoriteJobScalarFieldEnum = (typeof FavoriteJobScalarFieldEnum)[keyof typeof FavoriteJobScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2834,6 +3006,8 @@ export type GlobalOmitConfig = {
   setting?: Prisma.SettingOmit
   upload?: Prisma.UploadOmit
   review?: Prisma.ReviewOmit
+  jobAlert?: Prisma.JobAlertOmit
+  favoriteJob?: Prisma.FavoriteJobOmit
 }
 
 /* Types for Logging */

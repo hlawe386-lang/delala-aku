@@ -9,6 +9,7 @@ import EmptyState from "@/components/app/EmptyState";
 import {
   getBrokerEarnings,
   getBrokerReferrals,
+  getBrokerLeaderboard,
 } from "@/lib/queries";
 
 const statusStyle: Record<string, string> = {
@@ -28,6 +29,7 @@ export default async function Page() {
     ? await getBrokerEarnings(user.id)
     : { total: 0, pending: 0, thisMonth: 0 };
   const referrals = user ? await getBrokerReferrals(user.id) : [];
+  const leaderboard = await getBrokerLeaderboard();
 
   const cards = [
     { label: b.totalEarnings, value: `ETB ${earnings.total.toLocaleString("en-US")}` },
@@ -101,6 +103,39 @@ export default async function Page() {
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {leaderboard.length > 0 && (
+        <div className="mt-6 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm">
+          <h3 className="text-sm font-extrabold text-brand-950">{t.ui.leaderboard}</h3>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[480px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-brand-100 text-xs font-bold uppercase tracking-wide text-brand-800">
+                  <th className="py-2 pr-4">{t.ui.rank}</th>
+                  <th className="py-2 pr-4">{t.ui.leaderboard}</th>
+                  <th className="py-2 pr-4 text-right">{t.ui.referrals}</th>
+                  <th className="py-2 text-right">{t.ui.commission}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100">
+                {leaderboard.slice(0, 10).map((r) => (
+                  <tr key={r.id} className={r.id === user?.id ? "bg-gold-50/60" : ""}>
+                    <td className="py-2.5 pr-4 font-black text-brand-700">{r.rank}</td>
+                    <td className="py-2.5 pr-4">
+                      <p className="font-semibold text-brand-950">{r.name}</p>
+                      <p className="text-[11px] text-stone-400">{r.refCode}</p>
+                    </td>
+                    <td className="py-2.5 pr-4 text-right font-semibold text-stone-600">{r.referrals}</td>
+                    <td className="py-2.5 text-right font-bold text-brand-800">
+                      ETB {r.commission.toLocaleString("en-US")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </AppShell>

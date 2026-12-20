@@ -78,6 +78,8 @@ model User {
   auditLogs        AuditLog[]
   reviewsGiven     Review[]        @relation("ReviewsGiven")
   reviewsReceived  Review[]        @relation("ReviewsReceived")
+  jobAlerts        JobAlert[]
+  favorites        FavoriteJob[]
 }
 
 model WorkerProfile {
@@ -149,6 +151,7 @@ model Job {
   contracts      Contract[]
   referrals      Referral[]
   complaints     Complaint[]
+  favorites      FavoriteJob[]
 }
 
 model Application {
@@ -413,4 +416,25 @@ model Review {
   createdAt  DateTime @default(now())
 
   @@unique([contractId, reviewerId])
+}
+
+model JobAlert {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  keywords  String
+  location  String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model FavoriteJob {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, jobId])
 }

@@ -6,10 +6,14 @@ import {
   CalendarClock,
   MapPin,
   Search,
+  Star,
   Users,
 } from "lucide-react";
 import type { Dict } from "@/lib/i18n";
-import { getOpenJobs } from "@/lib/queries";
+import { getOpenJobs, getFavoriteJobIds, getEmployerRatingMap } from "@/lib/queries";
+import { getSessionUser } from "@/lib/auth";
+import FavoriteButton from "@/components/jobs/FavoriteButton";
+import ShareButton from "@/components/jobs/ShareButton";
 
 function matches(job: Awaited<ReturnType<typeof getOpenJobs>>[number], q: string, loc: string) {
   if (!q && !loc) return true;
@@ -35,6 +39,9 @@ export default async function JobBoard({
   const filtered = all.filter((job) => matches(job, q, location));
   const jobs = limit ? filtered.slice(0, limit) : filtered;
   const searching = Boolean(q || location);
+  const user = await getSessionUser();
+  const favIds = await getFavoriteJobIds(user?.id);
+  const ratings = await getEmployerRatingMap(jobs.map((jb) => jb.employerId));
 
   return (
     <section id="jobs" className="bg-white py-16 sm:py-20">
@@ -111,15 +118,35 @@ export default async function JobBoard({
                       {job.employer?.employerProfile?.verified && (
                         <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-brand-600" />
                       )}
+                      {job.employerId && ratings[job.employerId] && (
+                        <span className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-bold text-gold-600">
+                          <Star className="h-3 w-3 fill-gold-400 text-gold-400" />
+                          {ratings[job.employerId].avg}
+                        </span>
+                      )}
                     </p>
                     <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
                       {job.category ?? job.profession ?? "General"}
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-brand-700 ring-1 ring-brand-100">
-                  {j.open}
-                </span>
+                <div className="flex shrink-0 items-center gap-1">
+                  <ShareButton
+                    label={t.ui.share}
+                    copiedLabel={t.ui.linkCopied}
+                    shareUrl={`/jobs?q=${encodeURIComponent(job.title)}`}
+                  />
+                  {user && (
+                    <FavoriteButton
+                      jobId={job.id}
+                      initial={favIds.has(job.id)}
+                      label={t.ui.favorite}
+                    />
+                  )}
+                  <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-brand-700 ring-1 ring-brand-100">
+                    {j.open}
+                  </span>
+                </div>
               </div>
 
               <h3 className="mt-4 text-lg font-extrabold leading-snug text-brand-950 transition group-hover:text-brand-700">

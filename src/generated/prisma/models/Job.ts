@@ -369,6 +369,7 @@ export type JobWhereInput = {
   contracts?: Prisma.ContractListRelationFilter
   referrals?: Prisma.ReferralListRelationFilter
   complaints?: Prisma.ComplaintListRelationFilter
+  favorites?: Prisma.FavoriteJobListRelationFilter
 }
 
 export type JobOrderByWithRelationInput = {
@@ -399,6 +400,7 @@ export type JobOrderByWithRelationInput = {
   contracts?: Prisma.ContractOrderByRelationAggregateInput
   referrals?: Prisma.ReferralOrderByRelationAggregateInput
   complaints?: Prisma.ComplaintOrderByRelationAggregateInput
+  favorites?: Prisma.FavoriteJobOrderByRelationAggregateInput
 }
 
 export type JobWhereUniqueInput = Prisma.AtLeast<{
@@ -432,6 +434,7 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   contracts?: Prisma.ContractListRelationFilter
   referrals?: Prisma.ReferralListRelationFilter
   complaints?: Prisma.ComplaintListRelationFilter
+  favorites?: Prisma.FavoriteJobListRelationFilter
 }, "id">
 
 export type JobOrderByWithAggregationInput = {
@@ -519,6 +522,7 @@ export type JobCreateInput = {
   contracts?: Prisma.ContractCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateInput = {
@@ -548,6 +552,7 @@ export type JobUncheckedCreateInput = {
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralUncheckedCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobUpdateInput = {
@@ -577,6 +582,7 @@ export type JobUpdateInput = {
   contracts?: Prisma.ContractUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateInput = {
@@ -606,6 +612,7 @@ export type JobUncheckedUpdateInput = {
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUncheckedUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateManyInput = {
@@ -893,6 +900,20 @@ export type JobUpdateOneWithoutComplaintsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutComplaintsInput, Prisma.JobUpdateWithoutComplaintsInput>, Prisma.JobUncheckedUpdateWithoutComplaintsInput>
 }
 
+export type JobCreateNestedOneWithoutFavoritesInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutFavoritesInput, Prisma.JobUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutFavoritesInput
+  connect?: Prisma.JobWhereUniqueInput
+}
+
+export type JobUpdateOneRequiredWithoutFavoritesNestedInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutFavoritesInput, Prisma.JobUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutFavoritesInput
+  upsert?: Prisma.JobUpsertWithoutFavoritesInput
+  connect?: Prisma.JobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutFavoritesInput, Prisma.JobUpdateWithoutFavoritesInput>, Prisma.JobUncheckedUpdateWithoutFavoritesInput>
+}
+
 export type JobCreateWithoutEmployerInput = {
   id?: string
   jobNumber?: string | null
@@ -919,6 +940,7 @@ export type JobCreateWithoutEmployerInput = {
   contracts?: Prisma.ContractCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutEmployerInput = {
@@ -947,6 +969,7 @@ export type JobUncheckedCreateWithoutEmployerInput = {
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralUncheckedCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutEmployerInput = {
@@ -1029,6 +1052,7 @@ export type JobCreateWithoutApplicationsInput = {
   contracts?: Prisma.ContractCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutApplicationsInput = {
@@ -1057,6 +1081,7 @@ export type JobUncheckedCreateWithoutApplicationsInput = {
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralUncheckedCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutApplicationsInput = {
@@ -1101,6 +1126,7 @@ export type JobUpdateWithoutApplicationsInput = {
   contracts?: Prisma.ContractUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutApplicationsInput = {
@@ -1129,6 +1155,7 @@ export type JobUncheckedUpdateWithoutApplicationsInput = {
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUncheckedUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateWithoutContractsInput = {
@@ -1157,6 +1184,7 @@ export type JobCreateWithoutContractsInput = {
   applications?: Prisma.ApplicationCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutContractsInput = {
@@ -1185,6 +1213,7 @@ export type JobUncheckedCreateWithoutContractsInput = {
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralUncheckedCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutContractsInput = {
@@ -1229,6 +1258,7 @@ export type JobUpdateWithoutContractsInput = {
   applications?: Prisma.ApplicationUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutContractsInput = {
@@ -1257,6 +1287,7 @@ export type JobUncheckedUpdateWithoutContractsInput = {
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUncheckedUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateWithoutReferralsInput = {
@@ -1285,6 +1316,7 @@ export type JobCreateWithoutReferralsInput = {
   applications?: Prisma.ApplicationCreateNestedManyWithoutJobInput
   contracts?: Prisma.ContractCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutReferralsInput = {
@@ -1313,6 +1345,7 @@ export type JobUncheckedCreateWithoutReferralsInput = {
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutJobInput
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutJobInput
   complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutReferralsInput = {
@@ -1357,6 +1390,7 @@ export type JobUpdateWithoutReferralsInput = {
   applications?: Prisma.ApplicationUpdateManyWithoutJobNestedInput
   contracts?: Prisma.ContractUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutReferralsInput = {
@@ -1385,6 +1419,7 @@ export type JobUncheckedUpdateWithoutReferralsInput = {
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutJobNestedInput
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateWithoutComplaintsInput = {
@@ -1413,6 +1448,7 @@ export type JobCreateWithoutComplaintsInput = {
   applications?: Prisma.ApplicationCreateNestedManyWithoutJobInput
   contracts?: Prisma.ContractCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutComplaintsInput = {
@@ -1441,6 +1477,7 @@ export type JobUncheckedCreateWithoutComplaintsInput = {
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutJobInput
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutJobInput
   referrals?: Prisma.ReferralUncheckedCreateNestedManyWithoutJobInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutComplaintsInput = {
@@ -1485,6 +1522,7 @@ export type JobUpdateWithoutComplaintsInput = {
   applications?: Prisma.ApplicationUpdateManyWithoutJobNestedInput
   contracts?: Prisma.ContractUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutComplaintsInput = {
@@ -1513,6 +1551,139 @@ export type JobUncheckedUpdateWithoutComplaintsInput = {
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutJobNestedInput
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUncheckedUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobCreateWithoutFavoritesInput = {
+  id?: string
+  jobNumber?: string | null
+  title: string
+  category?: string | null
+  profession?: string | null
+  department?: string | null
+  location?: string | null
+  salaryMin?: number | null
+  salaryMax?: number | null
+  requiredWorkers?: number | null
+  requiredSkills?: string | null
+  educationReq?: string | null
+  experienceReq?: number | null
+  workingHours?: string | null
+  employmentType?: string | null
+  duration?: string | null
+  paymentFrequency?: string | null
+  deadline?: Date | string | null
+  description?: string | null
+  status?: string
+  createdAt?: Date | string
+  employer?: Prisma.UserCreateNestedOneWithoutJobsInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutJobInput
+  contracts?: Prisma.ContractCreateNestedManyWithoutJobInput
+  referrals?: Prisma.ReferralCreateNestedManyWithoutJobInput
+  complaints?: Prisma.ComplaintCreateNestedManyWithoutJobInput
+}
+
+export type JobUncheckedCreateWithoutFavoritesInput = {
+  id?: string
+  jobNumber?: string | null
+  title: string
+  category?: string | null
+  profession?: string | null
+  department?: string | null
+  employerId?: string | null
+  location?: string | null
+  salaryMin?: number | null
+  salaryMax?: number | null
+  requiredWorkers?: number | null
+  requiredSkills?: string | null
+  educationReq?: string | null
+  experienceReq?: number | null
+  workingHours?: string | null
+  employmentType?: string | null
+  duration?: string | null
+  paymentFrequency?: string | null
+  deadline?: Date | string | null
+  description?: string | null
+  status?: string
+  createdAt?: Date | string
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutJobInput
+  contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutJobInput
+  referrals?: Prisma.ReferralUncheckedCreateNestedManyWithoutJobInput
+  complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobCreateOrConnectWithoutFavoritesInput = {
+  where: Prisma.JobWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobCreateWithoutFavoritesInput, Prisma.JobUncheckedCreateWithoutFavoritesInput>
+}
+
+export type JobUpsertWithoutFavoritesInput = {
+  update: Prisma.XOR<Prisma.JobUpdateWithoutFavoritesInput, Prisma.JobUncheckedUpdateWithoutFavoritesInput>
+  create: Prisma.XOR<Prisma.JobCreateWithoutFavoritesInput, Prisma.JobUncheckedCreateWithoutFavoritesInput>
+  where?: Prisma.JobWhereInput
+}
+
+export type JobUpdateToOneWithWhereWithoutFavoritesInput = {
+  where?: Prisma.JobWhereInput
+  data: Prisma.XOR<Prisma.JobUpdateWithoutFavoritesInput, Prisma.JobUncheckedUpdateWithoutFavoritesInput>
+}
+
+export type JobUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jobNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requiredWorkers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requiredSkills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationReq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceReq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employer?: Prisma.UserUpdateOneWithoutJobsNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutJobNestedInput
+  contracts?: Prisma.ContractUpdateManyWithoutJobNestedInput
+  referrals?: Prisma.ReferralUpdateManyWithoutJobNestedInput
+  complaints?: Prisma.ComplaintUpdateManyWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jobNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profession?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryMin?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  salaryMax?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requiredWorkers?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requiredSkills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationReq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceReq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutJobNestedInput
+  contracts?: Prisma.ContractUncheckedUpdateManyWithoutJobNestedInput
+  referrals?: Prisma.ReferralUncheckedUpdateManyWithoutJobNestedInput
+  complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateManyEmployerInput = {
@@ -1565,6 +1736,7 @@ export type JobUpdateWithoutEmployerInput = {
   contracts?: Prisma.ContractUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutEmployerInput = {
@@ -1593,6 +1765,7 @@ export type JobUncheckedUpdateWithoutEmployerInput = {
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutJobNestedInput
   referrals?: Prisma.ReferralUncheckedUpdateManyWithoutJobNestedInput
   complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutJobNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutEmployerInput = {
@@ -1629,6 +1802,7 @@ export type JobCountOutputType = {
   contracts: number
   referrals: number
   complaints: number
+  favorites: number
 }
 
 export type JobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1636,6 +1810,7 @@ export type JobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.In
   contracts?: boolean | JobCountOutputTypeCountContractsArgs
   referrals?: boolean | JobCountOutputTypeCountReferralsArgs
   complaints?: boolean | JobCountOutputTypeCountComplaintsArgs
+  favorites?: boolean | JobCountOutputTypeCountFavoritesArgs
 }
 
 /**
@@ -1676,6 +1851,13 @@ export type JobCountOutputTypeCountComplaintsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.ComplaintWhereInput
 }
 
+/**
+ * JobCountOutputType without action
+ */
+export type JobCountOutputTypeCountFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FavoriteJobWhereInput
+}
+
 
 export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1705,6 +1887,7 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   contracts?: boolean | Prisma.Job$contractsArgs<ExtArgs>
   referrals?: boolean | Prisma.Job$referralsArgs<ExtArgs>
   complaints?: boolean | Prisma.Job$complaintsArgs<ExtArgs>
+  favorites?: boolean | Prisma.Job$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["job"]>
 
@@ -1792,6 +1975,7 @@ export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   contracts?: boolean | Prisma.Job$contractsArgs<ExtArgs>
   referrals?: boolean | Prisma.Job$referralsArgs<ExtArgs>
   complaints?: boolean | Prisma.Job$complaintsArgs<ExtArgs>
+  favorites?: boolean | Prisma.Job$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type JobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1809,6 +1993,7 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     contracts: Prisma.$ContractPayload<ExtArgs>[]
     referrals: Prisma.$ReferralPayload<ExtArgs>[]
     complaints: Prisma.$ComplaintPayload<ExtArgs>[]
+    favorites: Prisma.$FavoriteJobPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2232,6 +2417,7 @@ export interface Prisma__JobClient<T, Null = never, ExtArgs extends runtime.Type
   contracts<T extends Prisma.Job$contractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$contractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   referrals<T extends Prisma.Job$referralsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$referralsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReferralPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   complaints<T extends Prisma.Job$complaintsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$complaintsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ComplaintPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  favorites<T extends Prisma.Job$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoriteJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2796,6 +2982,30 @@ export type Job$complaintsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ComplaintScalarFieldEnum | Prisma.ComplaintScalarFieldEnum[]
+}
+
+/**
+ * Job.favorites
+ */
+export type Job$favoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FavoriteJob
+   */
+  select?: Prisma.FavoriteJobSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FavoriteJob
+   */
+  omit?: Prisma.FavoriteJobOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FavoriteJobInclude<ExtArgs> | null
+  where?: Prisma.FavoriteJobWhereInput
+  orderBy?: Prisma.FavoriteJobOrderByWithRelationInput | Prisma.FavoriteJobOrderByWithRelationInput[]
+  cursor?: Prisma.FavoriteJobWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FavoriteJobScalarFieldEnum | Prisma.FavoriteJobScalarFieldEnum[]
 }
 
 /**

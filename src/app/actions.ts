@@ -280,6 +280,26 @@ export async function postJob(
     for (const m of matches) {
       await notify(m.userId, `New ${profession} job posted: ${title} in ${job.location ?? "Axum"}`, "/worker/jobs");
     }
+
+    // Job alerts — notify workers whose saved keywords/location match
+    const alerts = await prisma.jobAlert.findMany({
+      where: { active: true, userId: { not: user.id } },
+      select: { userId: true, keywords: true, location: true },
+    });
+    const hay = `${title} ${profession} ${job.requiredSkills ?? ""} ${job.location ?? ""}`.toLowerCase();
+    for (const a of alerts) {
+      const kws = a.keywords.toLowerCase().split(/[\s,]+/).filter(Boolean);
+      const kwHit = kws.some((k) => hay.includes(k)) || hay.includes(a.keywords.toLowerCase());
+      const loc = (job.location ?? "").toLowerCase();
+      const locOk =
+        !a.location ||
+        !loc ||
+        loc.includes(a.location.toLowerCase()) ||
+        a.location.toLowerCase().includes(loc);
+      if (kwHit && locOk) {
+        await notify(a.userId, `🔔 Job alert match: ${title} in ${job.location ?? "Axum"}`, "/worker/jobs");
+      }
+    }
   }
 
   await audit(user.id, isDraft ? "job.draft_created" : "job.published", "Job", job.id, `${jobNumber} ${title}`);
@@ -1941,4 +1961,109 @@ export async function submitReview(
   revalidatePath("/worker/profile");
   revalidatePath("/employer/profile");
   return { ok: true };
+}
+
+// ---- Favorites, job alerts, bulk verify, call polling ----
+
+export async function toggleFavorite(jobId: string) {
+  const user = await getSessionUser();
+  if (!user) redirect("/login");
+  const existing = await prisma.favoriteJob.findUnique({
+    where: { userId_jobId: { userId: user.id, jobId } },
+  });
+  if (existing) {
+    await prisma.favoriteJob.delete({ where: { id: existing.id } });
+  } else {
+    await prisma.favoriteJob.create({ data: { userId: user.id, jobId } });
+  }
+  revalidatePath("/jobs");
+  revalidatePath("/worker/jobs");
+  revalidatePath("/worker");
+}
+
+export async function saveJobAlert(
+  _prev: ActionResult | null,
+  fd: FormData
+): Promise<ActionResult> {
+  const user = await getSessionUser();
+  if (!user) return { ok: false, error: "Please log in first" };
+  const keywords = str(fd, "keywords");
+  if (!keywords) return { ok: false, error: "Keywords are required" };
+  await prisma.jobAlert.create({
+    data: { userId: user.id, keywords, location: str(fd, "location") || null },
+  });
+  revalidatePath("/worker");
+  revalidatePath("/worker/profile");
+  return { ok: true };
+}
+
+export async function deleteJobAlert(id: string) {
+  const user = await getSessionUser();
+  if (!user) return;
+  await prisma.jobAlert.deleteMany({ where: { id, userId: user.id } });
+  revalidatePath("/worker");
+  revalidatePath("/worker/profile");
+}
+
+export async function bulkReviewVerification(
+  _prev: ActionResult | null,
+  fd: FormData
+): Promise<ActionResult> {
+  const user = await getSessionUser();
+  if (!user || user.role !== "OFFICER") return { ok: false, error: "Not allowed" };
+  const decision = str(fd, "decision");
+  if (!["APPROVED", "REJECTED"].includes(decision)) return { ok: false, error: "Invalid decision" };
+  const ids = fd.getAll("vids").filter((v): v is string => typeof v === "string" && v.length > 0);
+  if (ids.length === 0) return { ok: false, error: "Select at least one record" };
+
+  let done = 0;
+  for (const id of ids) {
+    const v = await prisma.verification.findUnique({ where: { id } });
+    if (!v || !["PENDING", "UNDER_REVIEW"].includes(v.status)) continue;
+    await prisma.verification.update({
+      where: { id },
+      data: { status: decision as "APPROVED" | "REJECTED", reviewedBy: user.id, reviewedAt: new Date() },
+    });
+    if (decision === "APPROVED") {
+      if (v.role === "WORKER") {
+        await prisma.workerProfile.updateMany({ where: { userId: v.userId }, data: { verified: true, status: "VERIFIED" } });
+      } else if (v.role === "EMPLOYER") {
+        await prisma.employerProfile.updateMany({ where: { userId: v.userId }, data: { verified: true } });
+      }
+    }
+    await notify(
+      v.userId,
+      decision === "APPROVED"
+        ? `Your ${v.role.toLowerCase()} verification was approved`
+        : `Your ${v.role.toLowerCase()} verification was rejected`,
+      "/verification"
+    );
+    done++;
+  }
+  await audit(user.id, `verification.bulk_${decision.toLowerCase()}`, "Verification", undefined, `${done} records`);
+  revalidatePath("/verification/pending");
+  revalidatePath("/verification");
+  return { ok: true };
+}
+
+export async function getIncomingCall() {
+  const user = await getSessionUser();
+  if (!user) return null;
+  const since = new Date(Date.now() - 120_000);
+  const msg = await prisma.message.findFirst({
+    where: {
+      recipientId: user.id,
+      read: false,
+      body: { startsWith: "VCALL:" },
+      createdAt: { gt: since },
+    },
+    include: { sender: { select: { fullName: true } } },
+    orderBy: { createdAt: "desc" },
+  });
+  if (!msg) return null;
+  await prisma.message.update({
+    where: { id: msg.id },
+    data: { read: true, deliveredAt: new Date() },
+  });
+  return { room: msg.body.slice(6), from: msg.sender.fullName };
 }

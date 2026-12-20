@@ -2041,3 +2041,84 @@ export async function getSecurityStats() {
   ]);
   return { phoneVerified, locked, failedLogins, pendingOtps: otpEnabled };
 }
+
+export async function getJobAlerts(userId: string) {
+  return prisma.jobAlert.findMany({
+    where: { userId, active: true },
+    orderBy: { createdAt: "desc" },
+  });
+}
+
+export async function getFavoriteJobIds(userId?: string) {
+  if (!userId) return new Set<string>();
+  const favs = await prisma.favoriteJob.findMany({
+    where: { userId },
+    select: { jobId: true },
+  });
+  return new Set(favs.map((f) => f.jobId));
+}
+
+export async function getEmployerRatingMap(ids: (string | null | undefined)[]) {
+  const uniq = [...new Set(ids.filter((x): x is string => Boolean(x)))];
+  const map: Record<string, { avg: number; count: number }> = {};
+  if (uniq.length === 0) return map;
+  const rows = await prisma.review.groupBy({
+    by: ["revieweeId"],
+    where: { revieweeId: { in: uniq } },
+    _avg: { rating: true },
+    _count: { _all: true },
+  });
+  for (const r of rows) {
+    map[r.revieweeId] = {
+      avg: Math.round((r._avg.rating ?? 0) * 10) / 10,
+      count: r._count._all,
+    };
+  }
+  return map;
+}
+
+export async function getEmployerMonthlyApplications(employerId: string) {
+  const apps = await prisma.application.findMany({
+    where: { job: { employerId } },
+    select: { appliedOn: true },
+  });
+  const now = new Date();
+  const months = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - (5 - i), 1);
+    return {
+      label: d.toLocaleString("en", { month: "short" }),
+      key: d.getFullYear() + "-" + d.getMonth(),
+      count: 0,
+    };
+  });
+  for (const a of apps) {
+    const key = a.appliedOn.getFullYear() + "-" + a.appliedOn.getMonth();
+    const m = months.find((x) => x.key === key);
+    if (m) m.count++;
+  }
+  return months.map(({ label, count }) => ({ label, count }));
+}
+
+export async function getBrokerLeaderboard() {
+  const rows = await prisma.referral.groupBy({
+    by: ["brokerId"],
+    _count: { _all: true },
+    _sum: { commission: true },
+  });
+  if (rows.length === 0) return [];
+  const users = await prisma.user.findMany({
+    where: { id: { in: rows.map((r) => r.brokerId) } },
+    select: { id: true, fullName: true, brokerProfile: { select: { brokerCode: true } } },
+  });
+  const map = new Map(users.map((u) => [u.id, u]));
+  return rows
+    .map((r) => ({
+      id: r.brokerId,
+      name: map.get(r.brokerId)?.fullName ?? "-",
+      refCode: map.get(r.brokerId)?.brokerProfile?.brokerCode ?? "-",
+      referrals: r._count._all,
+      commission: r._sum.commission ?? 0,
+    }))
+    .sort((a, b) => b.commission - a.commission || b.referrals - a.referrals)
+    .map((r, i) => ({ ...r, rank: i + 1 }));
+}

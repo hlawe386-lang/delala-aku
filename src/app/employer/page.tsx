@@ -27,8 +27,10 @@ import {
   getEmployerActivity,
   getEmployerApplicants,
   getEmployerStats,
+  getEmployerMonthlyApplications,
   getHiringStages,
 } from "@/lib/queries";
+import ApplicationsChart from "@/components/employer/ApplicationsChart";
 import type { ApplicationStatus } from "@/lib/worker-data";
 
 const statusStyle: Record<ApplicationStatus, string> = {
@@ -60,6 +62,7 @@ export default async function EmployerDashboard() {
   const applicants = user ? await getEmployerApplicants(user.id) : [];
   const hiringStages = user ? await getHiringStages(user.id) : [];
   const activity = user ? await getEmployerActivity(user.id) : [];
+  const monthlyApps = user ? await getEmployerMonthlyApplications(user.id) : [];
 
   const statCards = [
     { icon: Users, value: String(stats.applicants), key: "applicants", trend: null },
@@ -299,6 +302,10 @@ export default async function EmployerDashboard() {
               )}
             </div>
           </section>
+
+          {user && (
+            <ApplicationsChart data={monthlyApps} title={t.ui.applicationsChart} />
+          )}
 
           {/* Quick actions */}
           <section className="rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-700 to-brand-900 p-5 text-white shadow-sm">

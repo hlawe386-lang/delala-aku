@@ -9,7 +9,18 @@ import AppShell from "@/components/app/AppShell";
 import EmptyState from "@/components/app/EmptyState";
 import { getSessionUser } from "@/lib/auth";
 import { getMyApplications } from "@/lib/queries";
+import StatusTimeline from "@/components/app/StatusTimeline";
 import type { ApplicationStatus } from "@/lib/worker-data";
+
+const timelineStatus: Record<ApplicationStatus, string> = {
+  applied: "APPLIED",
+  active: "APPLIED",
+  pending: "APPLIED",
+  shortlisted: "SHORTLISTED",
+  interview: "INTERVIEW",
+  hired: "HIRED",
+  rejected: "REJECTED",
+};
 
 const statusStyle: Record<ApplicationStatus, string> = {
   applied: "bg-stone-100 text-stone-600",
@@ -73,6 +84,7 @@ export default async function WorkerApplicationsPage() {
                       {app.rejectionReason}
                     </p>
                   )}
+                  <StatusTimeline status={timelineStatus[app.status]} />
                 </td>
                 <td className="px-5 py-4 text-right">
                   <Link

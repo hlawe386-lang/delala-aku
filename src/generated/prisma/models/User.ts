@@ -334,6 +334,8 @@ export type UserWhereInput = {
   auditLogs?: Prisma.AuditLogListRelationFilter
   reviewsGiven?: Prisma.ReviewListRelationFilter
   reviewsReceived?: Prisma.ReviewListRelationFilter
+  jobAlerts?: Prisma.JobAlertListRelationFilter
+  favorites?: Prisma.FavoriteJobListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -376,6 +378,8 @@ export type UserOrderByWithRelationInput = {
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   reviewsGiven?: Prisma.ReviewOrderByRelationAggregateInput
   reviewsReceived?: Prisma.ReviewOrderByRelationAggregateInput
+  jobAlerts?: Prisma.JobAlertOrderByRelationAggregateInput
+  favorites?: Prisma.FavoriteJobOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -421,6 +425,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AuditLogListRelationFilter
   reviewsGiven?: Prisma.ReviewListRelationFilter
   reviewsReceived?: Prisma.ReviewListRelationFilter
+  jobAlerts?: Prisma.JobAlertListRelationFilter
+  favorites?: Prisma.FavoriteJobListRelationFilter
 }, "id" | "phone" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -511,6 +517,8 @@ export type UserCreateInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -553,6 +561,8 @@ export type UserUncheckedCreateInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -595,6 +605,8 @@ export type UserUpdateInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -637,6 +649,8 @@ export type UserUncheckedUpdateInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1131,6 +1145,34 @@ export type UserUpdateOneRequiredWithoutReviewsReceivedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewsReceivedInput, Prisma.UserUpdateWithoutReviewsReceivedInput>, Prisma.UserUncheckedUpdateWithoutReviewsReceivedInput>
 }
 
+export type UserCreateNestedOneWithoutJobAlertsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJobAlertsInput, Prisma.UserUncheckedCreateWithoutJobAlertsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJobAlertsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutJobAlertsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJobAlertsInput, Prisma.UserUncheckedCreateWithoutJobAlertsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJobAlertsInput
+  upsert?: Prisma.UserUpsertWithoutJobAlertsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutJobAlertsInput, Prisma.UserUpdateWithoutJobAlertsInput>, Prisma.UserUncheckedUpdateWithoutJobAlertsInput>
+}
+
+export type UserCreateNestedOneWithoutFavoritesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFavoritesInput, Prisma.UserUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFavoritesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFavoritesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFavoritesInput, Prisma.UserUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFavoritesInput
+  upsert?: Prisma.UserUpsertWithoutFavoritesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFavoritesInput, Prisma.UserUpdateWithoutFavoritesInput>, Prisma.UserUncheckedUpdateWithoutFavoritesInput>
+}
+
 export type UserCreateWithoutWorkerProfileInput = {
   id?: string
   phone: string
@@ -1170,6 +1212,8 @@ export type UserCreateWithoutWorkerProfileInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWorkerProfileInput = {
@@ -1211,6 +1255,8 @@ export type UserUncheckedCreateWithoutWorkerProfileInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWorkerProfileInput = {
@@ -1268,6 +1314,8 @@ export type UserUpdateWithoutWorkerProfileInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWorkerProfileInput = {
@@ -1309,6 +1357,8 @@ export type UserUncheckedUpdateWithoutWorkerProfileInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmployerProfileInput = {
@@ -1350,6 +1400,8 @@ export type UserCreateWithoutEmployerProfileInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmployerProfileInput = {
@@ -1391,6 +1443,8 @@ export type UserUncheckedCreateWithoutEmployerProfileInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmployerProfileInput = {
@@ -1448,6 +1502,8 @@ export type UserUpdateWithoutEmployerProfileInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployerProfileInput = {
@@ -1489,6 +1545,8 @@ export type UserUncheckedUpdateWithoutEmployerProfileInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobsInput = {
@@ -1530,6 +1588,8 @@ export type UserCreateWithoutJobsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobsInput = {
@@ -1571,6 +1631,8 @@ export type UserUncheckedCreateWithoutJobsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobsInput = {
@@ -1628,6 +1690,8 @@ export type UserUpdateWithoutJobsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobsInput = {
@@ -1669,6 +1733,8 @@ export type UserUncheckedUpdateWithoutJobsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutApplicationsInput = {
@@ -1710,6 +1776,8 @@ export type UserCreateWithoutApplicationsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutApplicationsInput = {
@@ -1751,6 +1819,8 @@ export type UserUncheckedCreateWithoutApplicationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutApplicationsInput = {
@@ -1808,6 +1878,8 @@ export type UserUpdateWithoutApplicationsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApplicationsInput = {
@@ -1849,6 +1921,8 @@ export type UserUncheckedUpdateWithoutApplicationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBrokerProfileInput = {
@@ -1890,6 +1964,8 @@ export type UserCreateWithoutBrokerProfileInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBrokerProfileInput = {
@@ -1931,6 +2007,8 @@ export type UserUncheckedCreateWithoutBrokerProfileInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBrokerProfileInput = {
@@ -1988,6 +2066,8 @@ export type UserUpdateWithoutBrokerProfileInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBrokerProfileInput = {
@@ -2029,6 +2109,8 @@ export type UserUncheckedUpdateWithoutBrokerProfileInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReferralsInput = {
@@ -2070,6 +2152,8 @@ export type UserCreateWithoutReferralsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferralsInput = {
@@ -2111,6 +2195,8 @@ export type UserUncheckedCreateWithoutReferralsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferralsInput = {
@@ -2157,6 +2243,8 @@ export type UserCreateWithoutReferredInInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferredInInput = {
@@ -2198,6 +2286,8 @@ export type UserUncheckedCreateWithoutReferredInInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferredInInput = {
@@ -2255,6 +2345,8 @@ export type UserUpdateWithoutReferralsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferralsInput = {
@@ -2296,6 +2388,8 @@ export type UserUncheckedUpdateWithoutReferralsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReferredInInput = {
@@ -2348,6 +2442,8 @@ export type UserUpdateWithoutReferredInInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferredInInput = {
@@ -2389,6 +2485,8 @@ export type UserUncheckedUpdateWithoutReferredInInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPaymentsInput = {
@@ -2430,6 +2528,8 @@ export type UserCreateWithoutPaymentsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -2471,6 +2571,8 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -2528,6 +2630,8 @@ export type UserUpdateWithoutPaymentsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -2569,6 +2673,8 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutComplaintsInput = {
@@ -2610,6 +2716,8 @@ export type UserCreateWithoutComplaintsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutComplaintsInput = {
@@ -2651,6 +2759,8 @@ export type UserUncheckedCreateWithoutComplaintsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutComplaintsInput = {
@@ -2697,6 +2807,8 @@ export type UserCreateWithoutAssignedComplaintsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedComplaintsInput = {
@@ -2738,6 +2850,8 @@ export type UserUncheckedCreateWithoutAssignedComplaintsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedComplaintsInput = {
@@ -2795,6 +2909,8 @@ export type UserUpdateWithoutComplaintsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutComplaintsInput = {
@@ -2836,6 +2952,8 @@ export type UserUncheckedUpdateWithoutComplaintsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAssignedComplaintsInput = {
@@ -2888,6 +3006,8 @@ export type UserUpdateWithoutAssignedComplaintsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedComplaintsInput = {
@@ -2929,6 +3049,8 @@ export type UserUncheckedUpdateWithoutAssignedComplaintsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentMessagesInput = {
@@ -2970,6 +3092,8 @@ export type UserCreateWithoutSentMessagesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentMessagesInput = {
@@ -3011,6 +3135,8 @@ export type UserUncheckedCreateWithoutSentMessagesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentMessagesInput = {
@@ -3057,6 +3183,8 @@ export type UserCreateWithoutReceivedMessagesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReceivedMessagesInput = {
@@ -3098,6 +3226,8 @@ export type UserUncheckedCreateWithoutReceivedMessagesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReceivedMessagesInput = {
@@ -3155,6 +3285,8 @@ export type UserUpdateWithoutSentMessagesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentMessagesInput = {
@@ -3196,6 +3328,8 @@ export type UserUncheckedUpdateWithoutSentMessagesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReceivedMessagesInput = {
@@ -3248,6 +3382,8 @@ export type UserUpdateWithoutReceivedMessagesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedMessagesInput = {
@@ -3289,6 +3425,8 @@ export type UserUncheckedUpdateWithoutReceivedMessagesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBlocksMadeInput = {
@@ -3330,6 +3468,8 @@ export type UserCreateWithoutBlocksMadeInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBlocksMadeInput = {
@@ -3371,6 +3511,8 @@ export type UserUncheckedCreateWithoutBlocksMadeInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBlocksMadeInput = {
@@ -3417,6 +3559,8 @@ export type UserCreateWithoutBlocksReceivedInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBlocksReceivedInput = {
@@ -3458,6 +3602,8 @@ export type UserUncheckedCreateWithoutBlocksReceivedInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBlocksReceivedInput = {
@@ -3515,6 +3661,8 @@ export type UserUpdateWithoutBlocksMadeInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBlocksMadeInput = {
@@ -3556,6 +3704,8 @@ export type UserUncheckedUpdateWithoutBlocksMadeInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutBlocksReceivedInput = {
@@ -3608,6 +3758,8 @@ export type UserUpdateWithoutBlocksReceivedInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBlocksReceivedInput = {
@@ -3649,6 +3801,8 @@ export type UserUncheckedUpdateWithoutBlocksReceivedInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTicketsInput = {
@@ -3690,6 +3844,8 @@ export type UserCreateWithoutTicketsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTicketsInput = {
@@ -3731,6 +3887,8 @@ export type UserUncheckedCreateWithoutTicketsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTicketsInput = {
@@ -3777,6 +3935,8 @@ export type UserCreateWithoutAssignedTicketsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedTicketsInput = {
@@ -3818,6 +3978,8 @@ export type UserUncheckedCreateWithoutAssignedTicketsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedTicketsInput = {
@@ -3875,6 +4037,8 @@ export type UserUpdateWithoutTicketsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTicketsInput = {
@@ -3916,6 +4080,8 @@ export type UserUncheckedUpdateWithoutTicketsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAssignedTicketsInput = {
@@ -3968,6 +4134,8 @@ export type UserUpdateWithoutAssignedTicketsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedTicketsInput = {
@@ -4009,6 +4177,8 @@ export type UserUncheckedUpdateWithoutAssignedTicketsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -4050,6 +4220,8 @@ export type UserCreateWithoutNotificationsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -4091,6 +4263,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -4148,6 +4322,8 @@ export type UserUpdateWithoutNotificationsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -4189,6 +4365,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFeedbacksInput = {
@@ -4230,6 +4408,8 @@ export type UserCreateWithoutFeedbacksInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFeedbacksInput = {
@@ -4271,6 +4451,8 @@ export type UserUncheckedCreateWithoutFeedbacksInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFeedbacksInput = {
@@ -4328,6 +4510,8 @@ export type UserUpdateWithoutFeedbacksInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFeedbacksInput = {
@@ -4369,6 +4553,8 @@ export type UserUncheckedUpdateWithoutFeedbacksInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -4410,6 +4596,8 @@ export type UserCreateWithoutAuditLogsInput = {
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -4451,6 +4639,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -4508,6 +4698,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -4549,6 +4741,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutVerificationInput = {
@@ -4590,6 +4784,8 @@ export type UserCreateWithoutVerificationInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVerificationInput = {
@@ -4631,6 +4827,8 @@ export type UserUncheckedCreateWithoutVerificationInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVerificationInput = {
@@ -4688,6 +4886,8 @@ export type UserUpdateWithoutVerificationInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerificationInput = {
@@ -4729,6 +4929,8 @@ export type UserUncheckedUpdateWithoutVerificationInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReviewsGivenInput = {
@@ -4770,6 +4972,8 @@ export type UserCreateWithoutReviewsGivenInput = {
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewsGivenInput = {
@@ -4811,6 +5015,8 @@ export type UserUncheckedCreateWithoutReviewsGivenInput = {
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewsGivenInput = {
@@ -4857,6 +5063,8 @@ export type UserCreateWithoutReviewsReceivedInput = {
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewsReceivedInput = {
@@ -4898,6 +5106,8 @@ export type UserUncheckedCreateWithoutReviewsReceivedInput = {
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewsReceivedInput = {
@@ -4955,6 +5165,8 @@ export type UserUpdateWithoutReviewsGivenInput = {
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsGivenInput = {
@@ -4996,6 +5208,8 @@ export type UserUncheckedUpdateWithoutReviewsGivenInput = {
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReviewsReceivedInput = {
@@ -5048,6 +5262,8 @@ export type UserUpdateWithoutReviewsReceivedInput = {
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsReceivedInput = {
@@ -5089,6 +5305,384 @@ export type UserUncheckedUpdateWithoutReviewsReceivedInput = {
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutJobAlertsInput = {
+  id?: string
+  phone: string
+  email?: string | null
+  passwordHash: string
+  fullName: string
+  role?: $Enums.Role
+  lang?: string
+  isActive?: boolean
+  suspendReason?: string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  phoneVerified?: boolean
+  otpCode?: string | null
+  otpExpires?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  employerProfile?: Prisma.EmployerProfileCreateNestedOneWithoutUserInput
+  brokerProfile?: Prisma.BrokerProfileCreateNestedOneWithoutUserInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutWorkerInput
+  jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
+  referrals?: Prisma.ReferralCreateNestedManyWithoutBrokerInput
+  referredIn?: Prisma.ReferralCreateNestedManyWithoutWorkerInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  complaints?: Prisma.ComplaintCreateNestedManyWithoutUserInput
+  assignedComplaints?: Prisma.ComplaintCreateNestedManyWithoutAssignedToInput
+  assignedTickets?: Prisma.SupportTicketCreateNestedManyWithoutAssignedToInput
+  blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  verification?: Prisma.VerificationCreateNestedOneWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  receivedMessages?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  tickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  favorites?: Prisma.FavoriteJobCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutJobAlertsInput = {
+  id?: string
+  phone: string
+  email?: string | null
+  passwordHash: string
+  fullName: string
+  role?: $Enums.Role
+  lang?: string
+  isActive?: boolean
+  suspendReason?: string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  phoneVerified?: boolean
+  otpCode?: string | null
+  otpExpires?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  employerProfile?: Prisma.EmployerProfileUncheckedCreateNestedOneWithoutUserInput
+  brokerProfile?: Prisma.BrokerProfileUncheckedCreateNestedOneWithoutUserInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutWorkerInput
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
+  referrals?: Prisma.ReferralUncheckedCreateNestedManyWithoutBrokerInput
+  referredIn?: Prisma.ReferralUncheckedCreateNestedManyWithoutWorkerInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutUserInput
+  assignedComplaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssignedToInput
+  blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  verification?: Prisma.VerificationUncheckedCreateNestedOneWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  receivedMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  favorites?: Prisma.FavoriteJobUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutJobAlertsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutJobAlertsInput, Prisma.UserUncheckedCreateWithoutJobAlertsInput>
+}
+
+export type UserUpsertWithoutJobAlertsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutJobAlertsInput, Prisma.UserUncheckedUpdateWithoutJobAlertsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutJobAlertsInput, Prisma.UserUncheckedCreateWithoutJobAlertsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutJobAlertsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutJobAlertsInput, Prisma.UserUncheckedUpdateWithoutJobAlertsInput>
+}
+
+export type UserUpdateWithoutJobAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  lang?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  otpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  employerProfile?: Prisma.EmployerProfileUpdateOneWithoutUserNestedInput
+  brokerProfile?: Prisma.BrokerProfileUpdateOneWithoutUserNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutWorkerNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
+  referrals?: Prisma.ReferralUpdateManyWithoutBrokerNestedInput
+  referredIn?: Prisma.ReferralUpdateManyWithoutWorkerNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  complaints?: Prisma.ComplaintUpdateManyWithoutUserNestedInput
+  assignedComplaints?: Prisma.ComplaintUpdateManyWithoutAssignedToNestedInput
+  assignedTickets?: Prisma.SupportTicketUpdateManyWithoutAssignedToNestedInput
+  blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  verification?: Prisma.VerificationUpdateOneWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  receivedMessages?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  tickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  favorites?: Prisma.FavoriteJobUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutJobAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  lang?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  otpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  employerProfile?: Prisma.EmployerProfileUncheckedUpdateOneWithoutUserNestedInput
+  brokerProfile?: Prisma.BrokerProfileUncheckedUpdateOneWithoutUserNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutWorkerNestedInput
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
+  referrals?: Prisma.ReferralUncheckedUpdateManyWithoutBrokerNestedInput
+  referredIn?: Prisma.ReferralUncheckedUpdateManyWithoutWorkerNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutUserNestedInput
+  assignedComplaints?: Prisma.ComplaintUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  verification?: Prisma.VerificationUncheckedUpdateOneWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  receivedMessages?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  favorites?: Prisma.FavoriteJobUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutFavoritesInput = {
+  id?: string
+  phone: string
+  email?: string | null
+  passwordHash: string
+  fullName: string
+  role?: $Enums.Role
+  lang?: string
+  isActive?: boolean
+  suspendReason?: string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  phoneVerified?: boolean
+  otpCode?: string | null
+  otpExpires?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  employerProfile?: Prisma.EmployerProfileCreateNestedOneWithoutUserInput
+  brokerProfile?: Prisma.BrokerProfileCreateNestedOneWithoutUserInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutWorkerInput
+  jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
+  referrals?: Prisma.ReferralCreateNestedManyWithoutBrokerInput
+  referredIn?: Prisma.ReferralCreateNestedManyWithoutWorkerInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  complaints?: Prisma.ComplaintCreateNestedManyWithoutUserInput
+  assignedComplaints?: Prisma.ComplaintCreateNestedManyWithoutAssignedToInput
+  assignedTickets?: Prisma.SupportTicketCreateNestedManyWithoutAssignedToInput
+  blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  verification?: Prisma.VerificationCreateNestedOneWithoutUserInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  receivedMessages?: Prisma.MessageCreateNestedManyWithoutRecipientInput
+  tickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  reviewsGiven?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutFavoritesInput = {
+  id?: string
+  phone: string
+  email?: string | null
+  passwordHash: string
+  fullName: string
+  role?: $Enums.Role
+  lang?: string
+  isActive?: boolean
+  suspendReason?: string | null
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  phoneVerified?: boolean
+  otpCode?: string | null
+  otpExpires?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  employerProfile?: Prisma.EmployerProfileUncheckedCreateNestedOneWithoutUserInput
+  brokerProfile?: Prisma.BrokerProfileUncheckedCreateNestedOneWithoutUserInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutWorkerInput
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
+  referrals?: Prisma.ReferralUncheckedCreateNestedManyWithoutBrokerInput
+  referredIn?: Prisma.ReferralUncheckedCreateNestedManyWithoutWorkerInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutUserInput
+  assignedComplaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssignedToInput
+  blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  verification?: Prisma.VerificationUncheckedCreateNestedOneWithoutUserInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  receivedMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutRecipientInput
+  tickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  reviewsGiven?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  reviewsReceived?: Prisma.ReviewUncheckedCreateNestedManyWithoutRevieweeInput
+  jobAlerts?: Prisma.JobAlertUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutFavoritesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFavoritesInput, Prisma.UserUncheckedCreateWithoutFavoritesInput>
+}
+
+export type UserUpsertWithoutFavoritesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFavoritesInput, Prisma.UserUncheckedUpdateWithoutFavoritesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFavoritesInput, Prisma.UserUncheckedCreateWithoutFavoritesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFavoritesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFavoritesInput, Prisma.UserUncheckedUpdateWithoutFavoritesInput>
+}
+
+export type UserUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  lang?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  otpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  employerProfile?: Prisma.EmployerProfileUpdateOneWithoutUserNestedInput
+  brokerProfile?: Prisma.BrokerProfileUpdateOneWithoutUserNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutWorkerNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
+  referrals?: Prisma.ReferralUpdateManyWithoutBrokerNestedInput
+  referredIn?: Prisma.ReferralUpdateManyWithoutWorkerNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  complaints?: Prisma.ComplaintUpdateManyWithoutUserNestedInput
+  assignedComplaints?: Prisma.ComplaintUpdateManyWithoutAssignedToNestedInput
+  assignedTickets?: Prisma.SupportTicketUpdateManyWithoutAssignedToNestedInput
+  blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  verification?: Prisma.VerificationUpdateOneWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  receivedMessages?: Prisma.MessageUpdateManyWithoutRecipientNestedInput
+  tickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  reviewsGiven?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  lang?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspendReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  otpCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  otpExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  employerProfile?: Prisma.EmployerProfileUncheckedUpdateOneWithoutUserNestedInput
+  brokerProfile?: Prisma.BrokerProfileUncheckedUpdateOneWithoutUserNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutWorkerNestedInput
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
+  referrals?: Prisma.ReferralUncheckedUpdateManyWithoutBrokerNestedInput
+  referredIn?: Prisma.ReferralUncheckedUpdateManyWithoutWorkerNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutUserNestedInput
+  assignedComplaints?: Prisma.ComplaintUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  verification?: Prisma.VerificationUncheckedUpdateOneWithoutUserNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  receivedMessages?: Prisma.MessageUncheckedUpdateManyWithoutRecipientNestedInput
+  tickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  reviewsGiven?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  reviewsReceived?: Prisma.ReviewUncheckedUpdateManyWithoutRevieweeNestedInput
+  jobAlerts?: Prisma.JobAlertUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -5115,6 +5709,8 @@ export type UserCountOutputType = {
   auditLogs: number
   reviewsGiven: number
   reviewsReceived: number
+  jobAlerts: number
+  favorites: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5136,6 +5732,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   reviewsGiven?: boolean | UserCountOutputTypeCountReviewsGivenArgs
   reviewsReceived?: boolean | UserCountOutputTypeCountReviewsReceivedArgs
+  jobAlerts?: boolean | UserCountOutputTypeCountJobAlertsArgs
+  favorites?: boolean | UserCountOutputTypeCountFavoritesArgs
 }
 
 /**
@@ -5274,6 +5872,20 @@ export type UserCountOutputTypeCountReviewsReceivedArgs<ExtArgs extends runtime.
   where?: Prisma.ReviewWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountJobAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobAlertWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FavoriteJobWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -5315,6 +5927,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   reviewsGiven?: boolean | Prisma.User$reviewsGivenArgs<ExtArgs>
   reviewsReceived?: boolean | Prisma.User$reviewsReceivedArgs<ExtArgs>
+  jobAlerts?: boolean | Prisma.User$jobAlertsArgs<ExtArgs>
+  favorites?: boolean | Prisma.User$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -5402,6 +6016,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   reviewsGiven?: boolean | Prisma.User$reviewsGivenArgs<ExtArgs>
   reviewsReceived?: boolean | Prisma.User$reviewsReceivedArgs<ExtArgs>
+  jobAlerts?: boolean | Prisma.User$jobAlertsArgs<ExtArgs>
+  favorites?: boolean | Prisma.User$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -5432,6 +6048,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     reviewsGiven: Prisma.$ReviewPayload<ExtArgs>[]
     reviewsReceived: Prisma.$ReviewPayload<ExtArgs>[]
+    jobAlerts: Prisma.$JobAlertPayload<ExtArgs>[]
+    favorites: Prisma.$FavoriteJobPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -5867,6 +6485,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewsGiven<T extends Prisma.User$reviewsGivenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsGivenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewsReceived<T extends Prisma.User$reviewsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobAlerts<T extends Prisma.User$jobAlertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$jobAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  favorites<T extends Prisma.User$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoriteJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6811,6 +7431,54 @@ export type User$reviewsReceivedArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
+}
+
+/**
+ * User.jobAlerts
+ */
+export type User$jobAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobAlert
+   */
+  select?: Prisma.JobAlertSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobAlert
+   */
+  omit?: Prisma.JobAlertOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobAlertInclude<ExtArgs> | null
+  where?: Prisma.JobAlertWhereInput
+  orderBy?: Prisma.JobAlertOrderByWithRelationInput | Prisma.JobAlertOrderByWithRelationInput[]
+  cursor?: Prisma.JobAlertWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobAlertScalarFieldEnum | Prisma.JobAlertScalarFieldEnum[]
+}
+
+/**
+ * User.favorites
+ */
+export type User$favoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FavoriteJob
+   */
+  select?: Prisma.FavoriteJobSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FavoriteJob
+   */
+  omit?: Prisma.FavoriteJobOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FavoriteJobInclude<ExtArgs> | null
+  where?: Prisma.FavoriteJobWhereInput
+  orderBy?: Prisma.FavoriteJobOrderByWithRelationInput | Prisma.FavoriteJobOrderByWithRelationInput[]
+  cursor?: Prisma.FavoriteJobWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FavoriteJobScalarFieldEnum | Prisma.FavoriteJobScalarFieldEnum[]
 }
 
 /**

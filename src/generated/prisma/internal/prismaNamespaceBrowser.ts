@@ -72,7 +72,9 @@ export const ModelName = {
   SystemBackup: 'SystemBackup',
   Setting: 'Setting',
   Upload: 'Upload',
-  Review: 'Review'
+  Review: 'Review',
+  JobAlert: 'JobAlert',
+  FavoriteJob: 'FavoriteJob'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -467,6 +469,28 @@ export const ReviewScalarFieldEnum = {
 } as const
 
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const JobAlertScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  keywords: 'keywords',
+  location: 'location',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type JobAlertScalarFieldEnum = (typeof JobAlertScalarFieldEnum)[keyof typeof JobAlertScalarFieldEnum]
+
+
+export const FavoriteJobScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  jobId: 'jobId',
+  createdAt: 'createdAt'
+} as const
+
+export type FavoriteJobScalarFieldEnum = (typeof FavoriteJobScalarFieldEnum)[keyof typeof FavoriteJobScalarFieldEnum]
 
 
 export const SortOrder = {

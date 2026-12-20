@@ -6,6 +6,7 @@ import { verificationShell } from "@/lib/verification-shell";
 import AppShell from "@/components/app/AppShell";
 import EmptyState from "@/components/app/EmptyState";
 import ReviewButtons from "@/components/verification/ReviewButtons";
+import BulkVerifyForm from "@/components/verification/BulkVerifyForm";
 import { getPendingVerifications } from "@/lib/queries";
 
 export default async function Page() {
@@ -28,10 +29,18 @@ export default async function Page() {
       {pending.length === 0 ? (
         <EmptyState title={v.pendingReviews} message="All caught up — no pending reviews." />
       ) : (
+        <BulkVerifyForm
+          labels={{
+            selectAll: t.ui.selectRecords,
+            approve: t.ui.approveSelected,
+            reject: t.ui.rejectSelected,
+          }}
+        >
         <div className="overflow-x-auto rounded-2xl border border-brand-100 bg-white shadow-sm">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead>
               <tr className="border-b border-brand-100 bg-brand-50/60 text-xs font-bold uppercase tracking-wide text-brand-800">
+                <th className="w-8 px-3 py-3.5" />
                 <th className="px-5 py-3.5">#</th>
                 <th className="px-5 py-3.5">Ref</th>
                 <th className="px-5 py-3.5">{v.name}</th>
@@ -45,6 +54,9 @@ export default async function Page() {
             <tbody className="divide-y divide-stone-100">
               {pending.map((item, i) => (
                 <tr key={item.id} className="transition hover:bg-brand-50/40">
+                  <td className="px-3 py-4">
+                    <input type="checkbox" name="vids" value={item.id} className="h-3.5 w-3.5 accent-brand-700" />
+                  </td>
                   <td className="px-5 py-4 text-stone-400">{i + 1}</td>
                   <td className="px-5 py-4">
                     <span className="font-mono text-xs font-bold text-brand-800">
@@ -115,6 +127,7 @@ export default async function Page() {
             </tbody>
           </table>
         </div>
+        </BulkVerifyForm>
       )}
     </AppShell>
   );

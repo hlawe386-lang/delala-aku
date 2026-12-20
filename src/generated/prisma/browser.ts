@@ -127,3 +127,13 @@ export type Upload = Prisma.UploadModel
  * 
  */
 export type Review = Prisma.ReviewModel
+/**
+ * Model JobAlert
+ * 
+ */
+export type JobAlert = Prisma.JobAlertModel
+/**
+ * Model FavoriteJob
+ * 
+ */
+export type FavoriteJob = Prisma.FavoriteJobModel

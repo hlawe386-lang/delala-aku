@@ -7,9 +7,11 @@ import { workerShell } from "@/lib/worker-shell";
 import AppShell from "@/components/app/AppShell";
 import EmptyState from "@/components/app/EmptyState";
 import WorkerProfileForm from "@/components/worker/WorkerProfileForm";
+import ProfileMeter from "@/components/worker/ProfileMeter";
+import JobAlertForm from "@/components/worker/JobAlertForm";
 import ReviewList, { Stars } from "@/components/reviews/ReviewList";
 import { getSessionUser } from "@/lib/auth";
-import { getUserRating } from "@/lib/queries";
+import { getUserRating, getJobAlerts } from "@/lib/queries";
 
 export default async function WorkerProfilePage() {
   const store = await cookies();
@@ -19,6 +21,20 @@ export default async function WorkerProfilePage() {
   const user = await getSessionUser();
   const p = user?.workerProfile;
   const rating = user ? await getUserRating(user.id) : null;
+  const alerts = user ? await getJobAlerts(user.id) : [];
+  const completenessFields = p
+    ? [
+        p.occupation, p.skills, p.location, p.experience, p.education,
+        p.expectedSalary, p.jobType, p.availability, p.workHistory,
+        p.photoUrl, p.cvUrl, p.idNumber,
+      ]
+    : [];
+  const completeness = p
+    ? Math.round(
+        (completenessFields.filter((f) => (typeof f === "number" ? f > 0 : Boolean(f?.trim?.() ?? f))).length /
+          completenessFields.length) * 100
+      )
+    : 0;
 
   return (
     <AppShell
@@ -59,6 +75,7 @@ export default async function WorkerProfilePage() {
               )}
             </div>
           </div>
+          <ProfileMeter percent={completeness} label={t.ui.profileStrength} />
           <WorkerProfileForm
             f={t.register}
             profile={{
@@ -93,6 +110,11 @@ export default async function WorkerProfilePage() {
               <ReviewList labels={t.reviews} reviews={rating.reviews} />
             </div>
           )}
+        </div>
+      )}
+      {user && p && (
+        <div className="mt-6 max-w-2xl">
+          <JobAlertForm labels={t.ui} alerts={alerts} />
         </div>
       )}
     </AppShell>
