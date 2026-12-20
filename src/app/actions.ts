@@ -2289,3 +2289,62 @@ export async function getIncomingCall() {
   });
   return { room: msg.body.slice(6), from: msg.sender.fullName };
 }
+
+// ---- Password reset via OTP (forgot password) ----
+
+export async function requestPasswordReset(phone: string): Promise<ActionResult & { devCode?: string }> {
+  const p = phone.trim();
+  if (!p) return { ok: false, error: 'Enter your phone number' };
+  const user = await prisma.user.findUnique({ where: { phone: p } });
+  // Same response whether or not the account exists — avoids leaking registered numbers.
+  if (!user) {
+    await audit(undefined, 'password.reset_requested_unknown', 'User', undefined, p);
+    return { ok: true };
+  }
+  if (!user.isActive) return { ok: false, error: 'This account is suspended. Contact the administrator.' };
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { otpCode: code, otpExpires: new Date(Date.now() + 10 * 60 * 1000) },
+  });
+  await audit(user.id, 'password.reset_requested', 'User', user.id);
+  const sms = await sendSms(
+    user.phone,
+    `Your DELALA password reset code is ${code}. It expires in 10 minutes. If you did not request this, ignore this message.`
+  );
+  await audit(user.id, sms.ok ? 'password.reset_code_sent' : 'password.reset_code_send_failed', 'User', user.id, sms.error);
+  return { ok: true, devCode: sms.ok || process.env.NODE_ENV === 'production' ? undefined : code };
+}
+
+export async function resetPasswordWithOtp(
+  _prev: ActionResult | null,
+  fd: FormData
+): Promise<ActionResult> {
+  const phone = str(fd, 'phone').trim();
+  const code = str(fd, 'otp');
+  const password = str(fd, 'password');
+  const confirm = str(fd, 'confirm');
+  if (!phone || !code || !password) return { ok: false, error: 'Phone, code and new password are required' };
+  if (password.length < 6) return { ok: false, error: 'Password must be at least 6 characters' };
+  if (password !== confirm) return { ok: false, error: 'Passwords do not match' };
+  const user = await prisma.user.findUnique({ where: { phone } });
+  if (!user) return { ok: false, error: 'Invalid code or phone number' };
+  if (!user.otpCode || user.otpCode !== code) {
+    return { ok: false, error: 'Invalid verification code' };
+  }
+  if (!user.otpExpires || user.otpExpires < new Date()) {
+    return { ok: false, error: 'Code expired — request a new one' };
+  }
+  await prisma.user.update({
+    where: { id: user.id },
+    data: {
+      passwordHash: await bcrypt.hash(password, 10),
+      otpCode: null,
+      otpExpires: null,
+      failedLoginAttempts: 0,
+      lockedUntil: null,
+    },
+  });
+  await audit(user.id, 'password.reset_completed', 'User', user.id);
+  return { ok: true };
+}
