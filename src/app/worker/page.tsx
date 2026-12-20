@@ -70,11 +70,14 @@ export default async function WorkerDashboard({
   const appliedIds = user ? await getAppliedJobIds(user.id) : new Set<string>();
   const myApps = user ? await getMyApplications(user.id) : [];
 
+  const successPct =
+    platform.applications > 0 ? Math.round((platform.placements / platform.applications) * 100) : 0;
+
   const statCards = [
     { icon: Users, value: platform.workers.toLocaleString("en-US"), key: "registered" },
     { icon: Briefcase, value: platform.jobs.toLocaleString("en-US"), key: "openJobs" },
     { icon: Building2, value: platform.employers.toLocaleString("en-US"), key: "employers" },
-    { icon: Zap, value: "98%", key: "success" },
+    { icon: Zap, value: `${successPct}%`, key: "success" },
   ] as const;
 
   const categories = [

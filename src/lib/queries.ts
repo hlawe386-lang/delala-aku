@@ -562,13 +562,15 @@ export async function getWeeklyCommission(brokerId?: string) {
 }
 
 export async function getPlatformStats() {
-  const [workers, employers, seekers, jobs] = await Promise.all([
+  const [workers, employers, applications, jobs, placements, seekers] = await Promise.all([
     prisma.user.count({ where: { role: "WORKER" } }),
     prisma.user.count({ where: { role: "EMPLOYER" } }),
     prisma.application.count(),
     prisma.job.count({ where: { status: "OPEN" } }),
+    prisma.application.count({ where: { status: "HIRED" } }),
+    prisma.user.count({ where: { role: "WORKER", applications: { some: {} } } }),
   ]);
-  return { workers, employers, seekers, jobs };
+  return { workers, employers, applications, jobs, placements, seekers };
 }
 
 export async function getHiringStages(employerId: string) {

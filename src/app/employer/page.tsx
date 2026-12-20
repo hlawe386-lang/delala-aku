@@ -64,11 +64,15 @@ export default async function EmployerDashboard() {
   const activity = user ? await getEmployerActivity(user.id) : [];
   const monthlyApps = user ? await getEmployerMonthlyApplications(user.id) : [];
 
+  const hireRate =
+    stats.applicants > 0 ? Math.round((stats.hired / stats.applicants) * 100) : 0;
+  const hiringProgress = hiringStages[hiringStages.length - 1]?.pct ?? 0;
+
   const statCards = [
     { icon: Users, value: String(stats.applicants), key: "applicants", trend: null },
     { icon: Briefcase, value: String(stats.openJobs), key: "openJobs", trend: null },
     { icon: UserPlus, value: String(stats.hired), key: "hired", trend: null },
-    { icon: HeartHandshake, value: "98%", key: "satisfaction", trend: null },
+    { icon: HeartHandshake, value: `${hireRate}%`, key: "satisfaction", trend: null },
   ] as const;
 
   return (
@@ -237,7 +241,7 @@ export default async function EmployerDashboard() {
                   {e.hiringProgress}
                 </h3>
                 <span className="text-[10px] font-semibold text-brand-600">
-                  75%
+                  {hiringProgress}%
                 </span>
               </div>
               <div className="mt-3 space-y-2.5">

@@ -52,14 +52,16 @@ export default async function BrokerDashboard() {
   const referrals = user ? (await getBrokerReferrals(user.id)).slice(0, 5) : [];
   const earnings = user
     ? await getBrokerEarnings(user.id)
-    : { total: 0, pending: 0, thisMonth: 0 };
+    : { total: 0, pending: 0, thisMonth: 0, received: 0, paidOut: 0, balance: 0 };
   const activity = user ? await getBrokerActivity(user.id) : [];
+  const successPct =
+    platform.applications > 0 ? Math.round((platform.placements / platform.applications) * 100) : 0;
 
   const statCards = [
     { icon: Users, value: String(platform.workers), key: "registered" },
     { icon: Building2, value: String(platform.employers), key: "employers" },
     { icon: UserSearch, value: String(platform.seekers), key: "seekers" },
-    { icon: Zap, value: "96%", key: "success" },
+    { icon: Zap, value: `${successPct}%`, key: "success" },
   ] as const;
 
   const etb = (n: number) => `ETB ${n.toLocaleString("en-US")}`;

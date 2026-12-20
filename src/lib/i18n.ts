@@ -120,7 +120,7 @@ const en = {
   cta: {
     heading: "Ready to Get Started?",
     subheading:
-      "Join hundreds of workers and employers already thriving on Delala.",
+      "Join workers and employers building the future of work in Axum on Delala.",
     findWork: "Find Work",
     hireTalent: "Hire Talent",
   },
@@ -262,7 +262,7 @@ const en = {
       applicants: "Applicants",
       openJobs: "Open Jobs",
       hired: "Hired",
-      satisfaction: "Satisfaction",
+      satisfaction: "Hire Rate",
     },
     postJobForm: {
       heading: "Post a New Job",
@@ -1271,7 +1271,7 @@ const ti: typeof en = {
   cta: {
     heading: "ለመጀመር ዝግጁ ነዎት?",
     subheading:
-      "በደላላ የሚያድጉ በርካታ ሰራተኞችንና ተቀጣሪዎችን ይቀላቀሉ።",
+      "ብዛዕባ ኣክሱም ንዓቕማል የስራ መዓልቲ ንምሕነት ሰራተኞችንና ተቀጣሪዎችን ብድላላ ይቀላቀሉ።",
     findWork: "ስራ ፈልግ",
     hireTalent: "ሰራተኛ ቅጥር",
   },
@@ -1413,7 +1413,7 @@ const ti: typeof en = {
       applicants: "አመልካቾች",
       openJobs: "ክፍት ስራዎች",
       hired: "የተቀጠሩ",
-      satisfaction: "እርካታ",
+      satisfaction: "ናይ ቅጥር መጠን",
     },
     postJobForm: {
       heading: "አዲስ ስራ ለጥፍ",
@@ -2431,7 +2431,7 @@ const am: typeof en = {
   cta: {
     ...en.cta,
     heading: "ለመጀመር ዝግጁ ነዎት?",
-    subheading: "በደላላ እየተሳካ ላሉት መቶዎች የሰራተኛዎችና ተቀጣሪዎች ይቀላቀሉ።",
+    subheading: "አክሱም የስራ ዕድሜ ለመገንባት በደላላ ላይ ሰራተኞችንና ተቀጣሪዎችን ይቀላቀሉ።",
     findWork: "ስራ ፈልግ",
     hireTalent: "ችሎታ ቅጥር",
   },
@@ -2640,7 +2640,7 @@ const am: typeof en = {
       applicants: "አመልካቾች",
       openJobs: "ክፍት ስራዎች",
       hired: "የተቀጠሩ",
-      satisfaction: "እርካታ",
+      satisfaction: "የቅጥር መጠን",
     },
     postJobForm: {
       ...en.employerDash.postJobForm,
