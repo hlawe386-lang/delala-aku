@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
+import { prisma } from "@/lib/db";
 
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -37,6 +38,14 @@ export async function saveUpload(
     await writeFile(path.join(UPLOAD_DIR, filename), buffer);
     return `/uploads/${filename}`;
   } catch {
-    return null;
+    // Serverless (Vercel): persist the file in Postgres instead.
+    try {
+      const up = await prisma.upload.create({
+        data: { data: buffer, contentType: file.type },
+      });
+      return `/api/file/${up.id}`;
+    } catch {
+      return null;
+    }
   }
 }

@@ -131,3 +131,18 @@ export type AuditLog = Prisma.AuditLogModel
  * 
  */
 export type Verification = Prisma.VerificationModel
+/**
+ * Model SystemBackup
+ * 
+ */
+export type SystemBackup = Prisma.SystemBackupModel
+/**
+ * Model Setting
+ * 
+ */
+export type Setting = Prisma.SettingModel
+/**
+ * Model Upload
+ * 
+ */
+export type Upload = Prisma.UploadModel

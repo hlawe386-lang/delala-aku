@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "node:fs";
-import path from "node:path";
 import { getSessionUser } from "@/lib/auth";
+import { prisma } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
   const user = await getSessionUser();
@@ -9,15 +8,14 @@ export async function GET(req: NextRequest) {
     return new NextResponse("Unauthorized", { status: 401 });
   }
   const file = req.nextUrl.searchParams.get("file") ?? "";
-  if (!/^dev-.*\.json$/.test(file)) {
+  if (!/^(dev|pre-restore)-.*\.json$/.test(file)) {
     return new NextResponse("Invalid file", { status: 400 });
   }
-  const p = path.join(process.cwd(), "backups", file);
-  if (!fs.existsSync(p)) return new NextResponse("Not found", { status: 404 });
-  const data = fs.readFileSync(p);
-  return new NextResponse(new Uint8Array(data), {
+  const backup = await prisma.systemBackup.findUnique({ where: { name: file } });
+  if (!backup) return new NextResponse("Not found", { status: 404 });
+  return new NextResponse(JSON.stringify(backup.data), {
     headers: {
-      "Content-Type": "application/octet-stream",
+      "Content-Type": "application/json",
       "Content-Disposition": `attachment; filename="${file}"`,
     },
   });

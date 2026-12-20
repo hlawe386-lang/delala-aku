@@ -1972,30 +1972,25 @@ export async function getEmployerJobForEdit(jobId: string, employerId: string) {
 
 // ---- System management extras (interface 14) ----
 
-import fs from "node:fs";
-import path from "node:path";
-
 export async function getBackups() {
-  const dir = path.join(process.cwd(), "backups");
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => {
-      const st = fs.statSync(path.join(dir, f));
-      return { name: f, sizeKb: Math.round(st.size / 1024), date: st.mtime.toLocaleString() };
-    })
-    .sort((a, b) => b.name.localeCompare(a.name))
-    .slice(0, 30);
+  const rows = await prisma.systemBackup.findMany({
+    orderBy: { name: "desc" },
+    take: 30,
+  });
+  return rows.map((b) => ({
+    name: b.name,
+    sizeKb: Math.round(b.sizeBytes / 1024),
+    date: b.createdAt.toLocaleString(),
+  }));
 }
 
 export async function getBranding() {
-  const p = path.join(process.cwd(), "data", "brand.json");
-  try {
-    return JSON.parse(fs.readFileSync(p, "utf8")) as { platformName: string; tagline: string };
-  } catch {
-    return { platformName: "DELALA–Axum", tagline: "" };
-  }
+  const row = await prisma.setting.findUnique({ where: { key: "branding" } });
+  const v = row?.value as { platformName?: string; tagline?: string } | undefined;
+  return {
+    platformName: v?.platformName ?? "DELALA–Axum",
+    tagline: v?.tagline ?? "",
+  };
 }
 
 export async function getSecurityStats() {

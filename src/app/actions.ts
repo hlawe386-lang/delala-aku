@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import type { Lang } from "@/lib/i18n";
 import { prisma } from "@/lib/db";
+import { Prisma } from "@/generated/prisma/client";
 import { saveUpload } from "@/lib/uploads";
 import { sendSms } from "@/lib/sms";
 import { chapaInitialize } from "@/lib/chapa";
@@ -1772,12 +1773,6 @@ export async function nominateCandidate(jobId: string, workerId: string) {
 
 // ---- System management (interface 14) ----
 
-import fs from "node:fs";
-import path from "node:path";
-
-const BACKUP_DIR = path.join(process.cwd(), "backups");
-const BRAND_PATH = path.join(process.cwd(), "data", "brand.json");
-
 const BACKUP_MODELS = [
   "user", "workerProfile", "employerProfile", "brokerProfile", "job",
   "application", "contract", "contractAmendment", "referral", "payment",
@@ -1804,37 +1799,61 @@ const CREATE_ORDER = [
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = prisma as any;
 
-export async function runBackup() {
-  const officer = await getSessionUser();
-  if (!officer || officer.role !== "OFFICER") return { ok: false as const, error: "Not allowed" };
-  fs.mkdirSync(BACKUP_DIR, { recursive: true });
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const dest = path.join(BACKUP_DIR, `dev-${stamp}.json`);
+async function snapshotData(): Promise<Prisma.InputJsonValue> {
   const data: Record<string, unknown[]> = {};
   for (const key of BACKUP_MODELS) {
     data[key] = await db[key].findMany();
   }
-  fs.writeFileSync(dest, JSON.stringify({ exportedAt: new Date().toISOString(), data }));
-  const files = fs.readdirSync(BACKUP_DIR).filter((f) => f.startsWith("dev-")).sort();
-  for (const old of files.slice(0, Math.max(0, files.length - 30))) {
-    fs.unlinkSync(path.join(BACKUP_DIR, old));
+  return { exportedAt: new Date().toISOString(), data } as unknown as Prisma.InputJsonValue;
+}
+
+export async function runBackup() {
+  const officer = await getSessionUser();
+  if (!officer || officer.role !== "OFFICER") return { ok: false as const, error: "Not allowed" };
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const name = `dev-${stamp}.json`;
+  const payload = await snapshotData();
+  const json = JSON.stringify(payload);
+  await prisma.systemBackup.upsert({
+    where: { name },
+    create: { name, data: payload, sizeBytes: Buffer.byteLength(json) },
+    update: { data: payload, sizeBytes: Buffer.byteLength(json) },
+  });
+  const all = await prisma.systemBackup.findMany({
+    orderBy: { createdAt: "asc" },
+    select: { id: true },
+  });
+  const excess = all.slice(0, Math.max(0, all.length - 30));
+  if (excess.length) {
+    await prisma.systemBackup.deleteMany({
+      where: { id: { in: excess.map((b) => b.id) } },
+    });
   }
-  await audit(officer.id, "system.backup", "Database", undefined, path.basename(dest));
+  await audit(officer.id, "system.backup", "Database", undefined, name);
   revalidatePath("/system");
-  return { ok: true as const, name: path.basename(dest) };
+  return { ok: true as const, name };
 }
 
 export async function restoreBackup(fd: FormData) {
   const officer = await getSessionUser();
   if (!officer || officer.role !== "OFFICER") return { ok: false as const, error: "Not allowed" };
   const name = str(fd, "backup");
-  if (!/^dev-.*\.json$/.test(name)) return { ok: false as const, error: "Invalid backup file" };
-  const src = path.join(BACKUP_DIR, name);
-  if (!fs.existsSync(src)) return { ok: false as const, error: "Backup not found" };
-  const parsed = JSON.parse(fs.readFileSync(src, "utf8")) as {
+  if (!/^(dev|pre-restore)-.*\.json$/.test(name)) return { ok: false as const, error: "Invalid backup file" };
+  const backup = await prisma.systemBackup.findUnique({ where: { name } });
+  if (!backup) return { ok: false as const, error: "Backup not found" };
+  const parsed = backup.data as {
     data: Record<string, Record<string, unknown>[]>;
   };
-  fs.copyFileSync(src, path.join(BACKUP_DIR, `pre-restore-${Date.now()}.json`));
+  // safety snapshot of current state before wiping
+  const preName = `pre-restore-${Date.now()}.json`;
+  const prePayload = await snapshotData();
+  await prisma.systemBackup.create({
+    data: {
+      name: preName,
+      data: prePayload,
+      sizeBytes: Buffer.byteLength(JSON.stringify(prePayload)),
+    },
+  });
   await prisma.$transaction(async (tx) => {
     const t = tx as unknown as Record<string, { deleteMany: () => Promise<unknown>; createMany: (a: { data: unknown[] }) => Promise<unknown> }>;
     for (const key of DELETE_ORDER) {
@@ -1858,8 +1877,16 @@ export async function updateBranding(
   if (!officer || officer.role !== "OFFICER") return { ok: false, error: "Not allowed" };
   const platformName = str(fd, "platformName") || "DELALA–Axum";
   const tagline = str(fd, "tagline") || "";
-  fs.mkdirSync(path.dirname(BRAND_PATH), { recursive: true });
-  fs.writeFileSync(BRAND_PATH, JSON.stringify({ platformName, tagline, updatedAt: new Date().toISOString() }, null, 2));
+  const value = {
+    platformName,
+    tagline,
+    updatedAt: new Date().toISOString(),
+  } as Prisma.InputJsonValue;
+  await prisma.setting.upsert({
+    where: { key: "branding" },
+    create: { key: "branding", value },
+    update: { value },
+  });
   await audit(officer.id, "system.branding_updated", "System", undefined, platformName);
   revalidatePath("/");
   revalidatePath("/system");

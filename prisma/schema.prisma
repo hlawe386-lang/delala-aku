@@ -375,3 +375,24 @@ model Verification {
   reviewedAt  DateTime?
   createdAt   DateTime           @default(now())
 }
+
+model SystemBackup {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  data      Json
+  sizeBytes Int
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model Upload {
+  id          String   @id @default(cuid())
+  data        Bytes
+  contentType String
+  createdAt   DateTime @default(now())
+}
