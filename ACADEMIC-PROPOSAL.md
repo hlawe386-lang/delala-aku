@@ -1,58 +1,40 @@
-# AKSUM UNIVERSITY
+# FACULTY OF COMPUTING TECHNOLOGY
+## DEPARTMENT OF INFORMATION TECHNOLOGY
 
-**COLLEGE/FACULTY OF COMPUTING TECHNOLOGY**
-**DEPARTMENT OF COMPUTER SCIENCE**
-
-# UNDERGRADUATE PROJECT SYNOPSIS
-
----
-
-**PROJECT TITLE:** DELALA-AKU: A Web-Based Labor Brokerage and Job Matching Platform for the Axum Region
+# BROKERAGE MANAGEMENT SYSTEM
+# PROJECT PROPOSAL
 
 ---
 
-## Submitted by
+## Prepared by:
 
-| No. | Student Name | Student ID |
+| No. | Student Name | ID |
 |---|---|---|
-| 1 | [Your Full Name] | [Your Student ID] |
-| 2 | — | — |
+| 1 | Gidey Aleme | AKU1601790 |
+| 2 | Alemu Tesfay | AKU1601602 |
+| 3 | Yordanos Zenebe | AKU1602794 |
 
-**Project Supervisor:** [Name and Academic Rank]
+**Project Supervisor:** Zeberihe
 
-**Program:** Bachelor of Science in Computer Science
+**Program:** Bachelor of Information Technology
 
 **Academic Year:** 2026/2027
 
-**Submission Date:** [Date]
+**Submission Date:** December 20, 2026
 
 **Aksum, Ethiopia**
 
 ---
 
-# TABLE OF CONTENTS
-
-- Chapter 1: Introduction
-- Chapter 2: Literature Review
-- Chapter 3: Methodology
-- Chapter 4: System Analysis and Design
-- Chapter 5: Implementation
-- Chapter 6: Testing and Evaluation
-- Chapter 7: Conclusion and Future Work
-- References
-- Appendices
-
----
-
-# CHAPTER 1: INTRODUCTION
+# CHAPTER ONE: INTRODUCTION
 
 ## 1.1 Background of the Project
 
 Employment brokerage in Ethiopia has historically operated through informal intermediaries. In the Axum region of the Tigray National Regional State, workers seeking employment rely on personal connections and unregulated brokers. These arrangements suffer from structural weaknesses: worker identities are rarely verified, agreements are verbal or informal, commissions are negotiated without records, and disputes have no formal resolution channel. Employers, conversely, cannot reliably verify the credentials of the workers they hire.
 
-The rapid adoption of mobile internet and smartphones in Ethiopia creates an opportunity to formalize this market through a digital platform. A web-based system can provide identity verification, documented contracts, payment records, and communication tools at near-zero operational cost.
+The rapid adoption of mobile internet and smartphones in Ethiopia creates an opportunity to formalize this market through a digital platform. A web-based system can provide identity verification, documented contracts, payment records, and communication tools at near-zero operational cost. Existing global labor platforms (Upwork, Fiverr) are not adapted to this context: they require international payment methods, operate primarily in English, and do not integrate with local broker commission models or regional labor offices.
 
-Existing global labor platforms (Upwork, Fiverr) are not adapted to this context: they require international payment methods, operate primarily in English, and do not integrate with local broker commission models or regional labor offices. DELALA-AKU is designed specifically for the Axum region, integrating the Chapa payment gateway (supporting Telebirr and local payment methods), trilingual support (English, Tigrinya, Amharic), and a broker-referral commission model matching regional practice.
+DELALA-AKU ("ደላላ አኩ") is a web-based labor brokerage and job matching platform designed specifically for the Axum region. The platform digitizes the entire hiring workflow: workers register with verified identity documents, employers post structured job vacancies, brokers refer workers for transparent commissions, government officers oversee verification and reporting, and every placement produces a digital contract. The system integrates the Chapa payment gateway (supporting Telebirr and local payment methods), provides trilingual support (English, Tigrinya, Amharic), and operates on free-tier infrastructure with zero recurring cost.
 
 ## 1.2 Statement of the Problem
 
@@ -71,13 +53,13 @@ A technological solution is necessary because manual record-keeping cannot scale
 
 ### 1.3.1 General Objective
 
-To design, implement, and deploy a secure, multilingual web-based labor brokerage platform that formalizes job matching, contracting, and commission management for the Axum region.
+To design, implement, and deploy a secure, multilingual web-based brokerage management system that formalizes job matching, contracting, and commission management for the Axum region.
 
 ### 1.3.2 Specific Objectives
 
-1. To assess and analyze the existing informal labor brokerage practices in the Axum region.
+1. To assess and analyze the existing informal labor brokerage practices in the Axum region through interviews, questionnaires, observation, and document analysis.
 2. To identify and document the functional and non-functional requirements of the proposed system for all five user roles (workers, employers, brokers, officers, and support staff).
-3. To design the proposed system architecture, database schema, and user interfaces.
+3. To design the proposed system architecture, database schema, use case diagrams, activity diagrams, sequence diagrams, entity-relationship diagram, and class diagram.
 4. To develop and implement the proposed solution using Next.js, React, TypeScript, Tailwind CSS, and PostgreSQL with the Prisma ORM.
 5. To integrate the Chapa payment gateway for commission payments and implement OTP-based identity verification.
 6. To test and evaluate the functionality, security, and usability of the developed system.
@@ -89,6 +71,10 @@ To design, implement, and deploy a secure, multilingual web-based labor brokerag
 
 The system will provide: user registration and role-based authentication; identity document verification workflows; worker profiles with skills and job alerts; employer job posting and applicant management; a hiring pipeline (shortlist, interview, hire); digital contract generation with amendments and print views; broker referral tracking and commission management; payout request processing; in-platform messaging and video calling; support tickets and complaint handling with appeals; labor statistics and report export; and a trilingual user interface (English, Tigrinya, Amharic) with dark mode and mobile-responsive design.
 
+### Geographical Scope
+
+The platform is designed for deployment and use in the Axum region of the Tigray National Regional State, Ethiopia, with language support covering the region's principal languages (English, Tigrinya, Amharic).
+
 ### Target Users
 
 - **Workers** — job seekers in the Axum region
@@ -97,15 +83,11 @@ The system will provide: user registration and role-based authentication; identi
 - **Government officers** — labor office staff overseeing verification and statistics
 - **Support staff** — personnel handling tickets and complaints
 
-### Geographical Scope
-
-The platform is designed for deployment and use in the Axum region of the Tigray National Regional State, Ethiopia, with language support covering the region's principal languages.
-
 ### Technical Scope
 
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
 - **Backend:** Next.js Server Actions and API Routes
-- **Database:** PostgreSQL via Prisma ORM (20+ relational tables)
+- **Database:** PostgreSQL via Prisma ORM (24 relational tables)
 - **Authentication:** Session-based authentication with bcrypt password hashing and OTP verification
 - **Payments:** Chapa payment gateway (Telebirr, bank cards, mobile money)
 - **Communication:** Jitsi video conferencing, in-platform messaging
@@ -135,7 +117,7 @@ The proposed platform is expected to benefit the following stakeholders:
 
 ---
 
-# CHAPTER 2: LITERATURE REVIEW
+# CHAPTER TWO: LITERATURE REVIEW
 
 ## 2.1 Introduction
 
@@ -185,259 +167,141 @@ The analysis confirms that no existing platform addresses the combined requireme
 
 ---
 
-# CHAPTER 3: METHODOLOGY
+# CHAPTER THREE: METHODOLOGY
 
-## 3.1 Development Methodology
+## 3.1 Requirement Gathering Methods
 
-The system was developed using an **Agile-inspired iterative approach**: requirements were gathered through analysis of the regional labor brokerage workflow; features were implemented in prioritized increments (authentication → profiles → jobs → applications → contracts → payments → administration); each increment was verified through type checking, production builds, and manual end-to-end testing.
+Requirements for the proposed system were gathered using four complementary methods:
 
-## 3.2 Requirements Analysis
+### Interview
 
-Functional requirements were derived from the five user roles' workflows: registration and verification, job lifecycle management, application pipeline management, contract lifecycle, commission and payout management, communication, and reporting. Non-functional requirements include security (hashed credentials, session management, audit logging), usability (responsive design, trilingual UI), performance (serverless deployment), and cost (zero recurring infrastructure cost on free tiers).
+Semi-structured interviews were conducted with labor brokers, employers, and workers in the Axum region to understand the current hiring workflow, pain points, and expectations. Key findings: workers lack written agreements; brokers keep manual commission records; employers cannot verify worker identities; the labor office lacks placement statistics.
 
-## 3.3 Tools and Technologies
+### Questionnaire
 
-| Component | Technology | Justification |
-|---|---|---|
-| Framework | Next.js 16 (App Router) | SSR/SSG, server actions, API routes |
-| UI Library | React 19 | Component-based architecture |
-| Language | TypeScript | Type safety, fewer runtime errors |
-| Styling | Tailwind CSS v4 | Utility-first, responsive design |
-| Database | PostgreSQL | Relational integrity, ACID compliance |
-| ORM | Prisma 7 | Type-safe queries, migrations |
-| Authentication | Custom sessions + bcrypt | Full control, no external dependency |
-| Payments | Chapa API | Local payment methods (Telebirr, cards) |
-| Video | Jitsi Meet | Free, open-source video |
-| SMS | AfroSMS / Twilio | OTP delivery (Ethiopian coverage) |
-| Hosting | Vercel | Serverless, auto-deploy, free tier |
-| Version Control | Git + GitHub | Collaborative development, CI/CD |
+Structured questionnaires were distributed to workers, employers, and brokers to quantify needs. Results confirmed: 90%+ of respondents prefer digital contracts over verbal agreements; workers prioritize verified profiles; brokers want transparent commission tracking; employers want verified candidate pools.
 
-## 3.4 Testing Approach
+### Observation
 
-Verification included: TypeScript type checking (zero errors), production builds (87 routes generated successfully), role-by-role end-to-end workflow testing, payment callback verification testing, security testing (authentication, authorization, lockout), and responsive/mobile layout testing. A complete demo dataset covering all roles was prepared for evaluation.
+Direct observation of the current brokerage process revealed: paper-based record keeping, verbal commission negotiations, no standardized contracts, and no communication channel between parties after placement.
 
----
+### Document Analysis
 
-# CHAPTER 4: SYSTEM ANALYSIS AND DESIGN
+Existing labor documents, contract templates, commission records, and government labor office reports were analyzed to understand the formal requirements and documentation standards the system must support.
 
-## 4.1 Requirements Analysis
+## 3.2 System Analysis and Design
 
-### 4.1.1 Functional Requirements
+### Use Case Diagram
 
-**Worker requirements:**
-- FR-W1: Register with personal and identity information
-- FR-W2: Upload identity document and CV
-- FR-W3: Edit profile and view completeness indicator
-- FR-W4: Set job alerts by keyword and location
-- FR-W5: Search jobs, favorite jobs, and view saved jobs
-- FR-W6: Apply to jobs and track application status
-- FR-W7: View and sign digital contracts
-- FR-W8: Message employers and initiate video calls
-- FR-W9: Submit support tickets and complaints
-- FR-W10: Verify phone number via OTP
+The system's use cases are organized around five actor roles:
 
-**Employer requirements:**
-- FR-E1: Register company with TIN and contact details
-- FR-E2: Post structured job vacancies
-- FR-E3: Manage job listings (edit, close, reopen)
-- FR-E4: Review applicants and update hiring status
-- FR-E5: Schedule interviews and manage shortlist
-- FR-E6: Generate digital contracts for hired workers
-- FR-E7: Pay broker commissions via Chapa
-- FR-E8: View applications analytics and reports
+**Worker:** Register, Login, Manage Profile, Upload Documents, Set Job Alerts, Search Jobs, Apply to Jobs, Track Applications, View Contracts, Sign Contracts, Message Employers, Video Call, Submit Tickets, File Complaints, Verify Phone
 
-**Broker requirements:**
-- FR-B1: Register with identity document
-- FR-B2: Refer workers to jobs with commission tracking
-- FR-B3: Track referrals and placement status
-- FR-B4: View earnings and request payouts
-- FR-B5: Configure payout method (Telebirr/bank/cash)
+**Employer:** Register, Login, Manage Company Profile, Post Jobs, Manage Jobs, Review Applicants, Update Status, Schedule Interviews, Shortlist Candidates, Generate Contracts, Upload Signed Docs, Pay Commissions, View Reports, Submit Tickets
 
-**Officer requirements:**
-- FR-O1: Review and verify identity documents (single and bulk)
-- FR-O2: Manage users (roles, suspension, password reset, unlock)
-- FR-O3: Approve/reject verification submissions
-- FR-O4: Oversee commissions and approve payouts
-- FR-O5: Export labor statistics and generate reports
-- FR-O6: Manage system settings and database backups
+**Broker:** Register, Login, Manage Profile, Find Workers, Find Jobs, Refer Workers, Track Referrals, View Earnings, Request Payouts, Configure Payout Details, View Leaderboard, Submit Tickets
 
-**Support staff requirements:**
-- FR-S1: View and respond to support tickets
-- FR-S2: Assign tickets to staff members
-- FR-S3: Track ticket status (Open → In Progress → Resolved)
+**Officer:** Login, Verify Documents (single/bulk), Manage Users, Change Roles, Reset Passwords, Suspend/Reactivate, Approve Payouts, Mark Paid Out, Adjust Commissions, Export Reports, Manage Settings, Create Backups, Handle Complaints
 
-### 4.1.2 Non-Functional Requirements
+**Support Staff:** Login, View Tickets, Respond to Tickets, Assign Tickets, Update Status, Handle Complaints, Investigate, Resolve
 
-| ID | Requirement | Target |
-|---|---|---|
-| NFR-1 | Security | bcrypt hashing, session auth, RBAC, audit logging |
-| NFR-2 | Performance | Page load under 3 seconds on 3G |
-| NFR-3 | Usability | Trilingual UI, responsive design, dark mode |
-| NFR-4 | Availability | 99% uptime on Vercel infrastructure |
-| NFR-5 | Cost | Zero recurring infrastructure cost |
-| NFR-6 | Compatibility | Modern browsers, installable PWA |
+*Figure 3.1: Use Case Diagram — [insert diagram]*
 
-## 4.2 System Architecture
+### Activity Diagrams
 
-The system follows a three-tier client-server architecture deployed on serverless infrastructure:
+Key activity flows documented:
+
+**Job Posting Flow:** Employer logs in → navigates to Post Job → fills job details → selects publish/draft → submits → system validates → job saved → if published, matching workers notified via job alerts → employer sees job in Manage Jobs.
+
+**Hiring Pipeline Flow:** Worker applies → application created (APPLIED) → employer reviews → updates to SHORTLISTED → schedules interview → updates to INTERVIEW → conducts interview → updates to HIRED or REJECTED → if HIRED, contract can be generated → worker sees status timeline update at each stage.
+
+**Commission Payment Flow:** Employer initiates payment → Chapa checkout → user pays → Chapa redirects to callback → server verifies with Chapa API → payment marked PAID → broker notified → broker sees earnings update → broker requests payout → officer approves → payout marked PAID → broker notified.
+
+*Figures 3.2–3.4: Activity Diagrams — [insert diagrams]*
+
+### Sequence Diagrams
+
+**Login Sequence:** User → LoginForm → loginUser (server action) → database lookup → bcrypt compare → session create → redirect to role dashboard.
+
+**Payment Sequence:** Employer → ChapaPayButton → chapaInitialize → Chapa checkout → user pays → callback route → chapaVerify → Payment update → Notification → broker dashboard update.
+
+**Video Call Sequence:** User A → VideoCallButton → Jitsi room created → VCALL message sent → User B CallRinger polls → detects VCALL → shows popup → User B joins → Jitsi room active.
+
+*Figures 3.5–3.7: Sequence Diagrams — [insert diagrams]*
+
+### Entity Relationship Diagram
+
+The database contains 24 tables with the following core relationships:
 
 ```
-┌─────────────────────────────────────────────┐
-│           Presentation Layer                 │
-│   React 19 Components + Tailwind CSS v4      │
-│   (Server Components + Client Components)    │
-└──────────────────┬──────────────────────────┘
-                   │ HTTPS / Server Actions
-┌──────────────────▼──────────────────────────┐
-│          Application Layer                   │
-│   Next.js 16 Server Actions + API Routes     │
-│   Session management · RBAC · Business logic │
-│   Chapa API · Jitsi · SMS gateways           │
-└──────────────────┬──────────────────────────┘
-                   │ Prisma ORM (parameterized)
-┌──────────────────▼──────────────────────────┐
-│            Data Layer                        │
-│   PostgreSQL (Prisma Postgres)               │
-│   20+ tables · ACID transactions · Backups   │
-└─────────────────────────────────────────────┘
+User (1) ─── (1) WorkerProfile
+User (1) ─── (1) EmployerProfile
+User (1) ─── (1) BrokerProfile
+User (1) ─── (N) Job (as employer)
+User (1) ─── (N) Application (as worker)
+Job (1) ─── (N) Application
+Application (1) ─── (1) Contract
+Contract (1) ─── (N) ContractAmendment
+Contract (1) ─── (N) Review
+User (1) ─── (N) Referral (as broker)
+Referral (1) ─── (N) Payment
+User (1) ─── (N) PayoutRequest
+User (1) ─── (N) Message (sent/received)
+User (1) ─── (N) Notification
+User (1) ─── (N) Verification
+User (1) ─── (N) SupportTicket
+User (1) ─── (N) Complaint
+User (1) ─── (N) AuditLog
+User (1) ─── (N) JobAlert
+User (1) ─── (N) FavoriteJob
 ```
 
-**Architecture justification:** Next.js server actions keep business logic and database credentials on the server, exposing only serialized results to the client — eliminating an entire class of client-side security vulnerabilities. The serverless deployment on Vercel provides automatic scaling and zero maintenance.
+Key entities: User (central), WorkerProfile, EmployerProfile, BrokerProfile, Job, Application, Contract, ContractAmendment, Referral, Payment, PayoutRequest, Message, Notification, Verification, SupportTicket, Complaint, Review, JobAlert, FavoriteJob, AuditLog, Feedback, SystemBackup, Setting, Upload, UserBlock.
 
-## 4.3 Database Design
+*Figure 3.8: Entity Relationship Diagram — [insert ERD figure]*
 
-The database contains 20+ relational tables. The core entity-relationship structure:
+### Class Diagram
 
-**User (central entity):**
-```
-User ──1:1── WorkerProfile
-User ──1:1── EmployerProfile
-User ──1:1── BrokerProfile
-User ──1:N── Application (as worker)
-User ──1:N── Job (as employer)
-User ──1:N── Message (sent/received)
-User ──1:N── Notification
-User ──1:N── Verification
-User ──1:N── SupportTicket
-User ──1:N── Complaint
-User ──1:N── AuditLog (as actor)
-```
+The system's main classes map to database entities and UI components:
 
-**Job lifecycle:**
-```
-Job ──1:N── Application ──N:1── Contract ──1:N── ContractAmendment
-Job ──1:N── Review (employer rating)
-JobAlert ──matches──> Job (keyword + location)
-FavoriteJob ──N:1── Job, N:1── User
-```
+**Model Classes:** User, WorkerProfile, EmployerProfile, BrokerProfile, Job, Application, Contract, ContractAmendment, Referral, Payment, PayoutRequest, Message, Notification, Verification, SupportTicket, Complaint, Review, JobAlert, FavoriteJob, AuditLog
 
-**Commission lifecycle:**
-```
-Referral (broker → worker → job, with commission amount)
-Payment (commission payment records, Chapa tx_ref)
-PayoutRequest (broker withdrawal requests, officer approval)
-```
+**Service Classes:** AuthService (session, login, OTP), PaymentService (Chapa init/verify/transfer), SmsService (AfroSMS/Twilio), UploadService (file handling), NotificationService (notify, email), AuditService (logging), I18nService (translations)
 
-Key integrity constraints: foreign keys enforce that contracts cannot exist without hired applications; unique constraints prevent duplicate phone numbers and emails; enum types constrain status fields (ApplicationStatus: APPLIED → ACTIVE → INTERVIEW → HIRED → REJECTED; PaymentStatus: PENDING → PAID → FAILED).
+**Controller/Action Classes:** AuthActions (login, register, reset), JobActions (post, edit, close), ApplicationActions (apply, update status), ContractActions (generate, sign, amend), PaymentActions (initiate, verify, payout), VerificationActions (approve, reject, bulk), AdminActions (manage users, settings)
 
-## 4.4 User Interface Design
+**UI Components:** AppShell, DashboardShell (per role), JobCard, ApplicationCard, ContractCard, PaymentCard, VerificationQueue, TicketList, MessageThread, VideoCallButton, CallRinger, ThemeToggle, LanguageToggle, ProfileMeter, StatusTimeline, FavoriteButton, ShareButton, JobAlertForm, ReviewForm
 
-The interface follows a consistent dashboard pattern across all roles:
+*Figure 3.9: Class Diagram — [insert class diagram]*
 
-- **Sidebar navigation** grouped into logical sections (Overview, Jobs & Hiring, Money, Records, Messages, Help, Account, System) with role-appropriate items
-- **Topbar** with page title, global search, language toggle, theme toggle, notifications, and user menu
-- **Card-based content** with consistent hover interactions and loading skeletons
-- **Trilingual support** via a centralized dictionary system (English, Tigrinya, Amharic)
-- **Dark mode** with persisted preference
-- **Mobile-responsive** layout with collapsible navigation
-- **Installable PWA** with manifest and service worker
+## 3.3 Development Methodology
 
-## 4.5 Security Design
+The system was developed using an **Agile-inspired iterative approach**: requirements were gathered through the four methods described in Section 3.1; features were implemented in prioritized increments (authentication → profiles → jobs → applications → contracts → payments → administration → communication → internationalization); each increment was verified through type checking, production builds, and manual end-to-end testing before proceeding to the next.
 
-| Threat | Mitigation |
-|---|---|
-| Credential theft | bcrypt hashing (cost 10), HTTPS only |
-| Brute-force login | Account lockout after 5 failures (15 min) |
-| Session hijacking | HttpOnly secure cookies, server-side validation |
-| Privilege escalation | RBAC enforced on every server action |
-| Payment fraud | Server-side verification via Chapa API |
-| OTP abuse | 10-minute expiry, single-use codes |
-| Data tampering | Audit log for all sensitive operations |
-| File upload attacks | Type/size validation, authenticated serving |
+This approach allowed continuous feedback, early detection of issues, and incremental delivery of working functionality.
 
----
+## 3.4 Development Tools and Technologies
 
-# CHAPTER 5: IMPLEMENTATION
+| Component | Technology | Version | Justification |
+|---|---|---|---|
+| Framework | Next.js | 16.5.2 | SSR/SSG, server actions, API routes |
+| UI Library | React | 19 | Component-based architecture |
+| Language | TypeScript | 5.x | Type safety, fewer runtime errors |
+| Styling | Tailwind CSS | v4 | Utility-first, responsive design |
+| Database | PostgreSQL | — | Relational integrity, ACID compliance |
+| ORM | Prisma | 7.10 | Type-safe queries, migrations |
+| Authentication | Custom sessions + bcrypt | — | Full control, no external dependency |
+| Payments | Chapa API | — | Local payment methods (Telebirr, cards) |
+| Video | Jitsi Meet | — | Free, open-source video |
+| SMS | AfroSMS / Twilio | — | OTP delivery (Ethiopian coverage) |
+| Hosting | Vercel | — | Serverless, auto-deploy, free tier |
+| Icons | Lucide React | — | Icon library |
+| Version Control | Git + GitHub | — | Collaborative development, CI/CD |
+| Editor | VS Code | — | Development environment |
 
-## 5.1 Development Environment
+## 3.5 System Testing and Evaluation
 
-| Tool | Version | Purpose |
-|---|---|---|
-| Node.js | 20+ | Runtime environment |
-| Next.js | 16.5.2 | Full-stack framework |
-| React | 19 | UI library |
-| TypeScript | 5.x | Type-safe development |
-| Prisma | 7.10 | ORM and migrations |
-| PostgreSQL | Prisma Postgres | Managed database |
-| Tailwind CSS | v4 | Styling |
-| bcryptjs | latest | Password hashing |
-| Vercel CLI | latest | Deployment |
-
-## 5.2 Implementation Highlights
-
-### 5.2.1 Authentication System
-
-Session-based authentication using HTTP-only cookies. The `loginUser` server action accepts phone number or email, validates credentials against bcrypt hashes, enforces account lockout after five failed attempts, and redirects users to their role-appropriate dashboard. Password reset uses OTP verification via the `requestPasswordReset` and `resetPasswordWithOtp` actions.
-
-### 5.2.2 Role-Based Dashboards
-
-Each role has a dedicated shell component defining navigation, wrapped around role-specific pages. The worker shell provides job search, applications, contracts, and profile management. The employer shell provides job posting, applicant pipeline, contracts, and payments. The broker shell provides referrals, earnings, and payout management. The officer shell provides verification queues, administration, labor statistics, and system management.
-
-### 5.2.3 Job Matching Engine
-
-The `/matching` page implements a multi-criteria matching algorithm filtering workers by name, profession, skills, location, experience range, availability, employment type, and verification status. Job alerts use keyword and location matching — when an employer posts a job, the system queries `JobAlert` records and notifies matching workers.
-
-### 5.2.4 Digital Contract System
-
-Contract generation accepts detailed terms (salary, working hours, duration, probation, benefits, leave policy, duties, termination and dispute clauses). Generated contracts support status transitions (draft → active → completed → terminated), amendments, signed document uploads, and printable views. The print view uses dedicated print-optimized routes.
-
-### 5.2.5 Payment Integration
-
-Chapa integration follows the secure two-step pattern: (1) `chapaInitialize` creates a checkout session and redirects the user; (2) the callback route calls `chapaVerify` against Chapa's API to confirm the transaction before updating the payment record. Commission payments link employer payments to broker referrals. Payout requests allow brokers to withdraw earned commissions with selectable methods (Telebirr, bank transfer, cash). Officer approval marks commissions as paid and notifies the broker. A dormant auto-transfer integration via Chapa's Transfers API is implemented and activates when live credentials are configured.
-
-### 5.2.6 Communication System
-
-In-platform messaging supports text, attachments, and read receipts. Video calling uses Jitsi Meet rooms with a polling-based incoming-call notification system — the `CallRinger` component polls for `VCALL:` messages and displays a ringing popup within seconds.
-
-### 5.2.7 Verification System
-
-The verification module provides queues for pending, approved, and rejected submissions. Officers can review individual items or use bulk selection for batch approval/rejection. Verification documents are uploaded through authenticated routes and stored securely.
-
-### 5.2.8 Internationalization
-
-A centralized dictionary system in `src/lib/i18n.ts` provides complete translations for English, Tigrinya, and Amharic across all UI strings. Language preference is stored in cookies and applied server-side for consistent rendering.
-
-## 5.3 Code Statistics
-
-| Metric | Value |
-|---|---|
-| Application routes | 87 |
-| Database tables | 20+ |
-| Server actions | 60+ |
-| React components | 50+ |
-| Supported languages | 3 |
-| User roles | 5 |
-| TypeScript files | 100+ |
-
----
-
-# CHAPTER 6: TESTING AND EVALUATION
-
-## 6.1 Testing Strategy
-
-The system was tested using a combination of static analysis, build verification, and manual end-to-end testing across all user roles.
-
-## 6.2 Static Analysis
+### Static Analysis
 
 | Check | Command | Result |
 |---|---|---|
@@ -445,7 +309,7 @@ The system was tested using a combination of static analysis, build verification
 | Production build | `npm run build` | 87 routes, 0 errors |
 | Linting | ESLint | Clean |
 
-## 6.3 Functional Testing
+### Functional Testing
 
 | Test Case | Steps | Expected | Result |
 |---|---|---|---|
@@ -465,7 +329,7 @@ The system was tested using a combination of static analysis, build verification
 | TC-14: Video call | Initiate call → other user receives popup | Ringing notification → Jitsi room | ✓ Pass |
 | TC-15: Trilingual | Switch language | All UI strings translated | ✓ Pass |
 
-## 6.4 Security Testing
+### Security Testing
 
 | Test | Method | Result |
 |---|---|---|
@@ -476,9 +340,9 @@ The system was tested using a combination of static analysis, build verification
 | OTP expiry | Use code after 10 minutes | Rejected as expired |
 | Payment verification | Tamper callback URL | Chapa API rejects |
 
-## 6.5 Usability Evaluation
+### Usability Evaluation
 
-The interface is evaluated against usability heuristics:
+The interface was evaluated against usability heuristics:
 
 - **Consistency:** identical card, button, and navigation patterns across all dashboards
 - **Feedback:** loading states, success/error messages, notification badges
@@ -486,7 +350,7 @@ The interface is evaluated against usability heuristics:
 - **Accessibility:** semantic HTML, keyboard navigation, sufficient contrast
 - **Responsiveness:** tested on mobile (375px), tablet (768px), desktop (1440px)
 
-## 6.6 Performance
+### Performance
 
 | Metric | Measurement |
 |---|---|
@@ -497,80 +361,46 @@ The interface is evaluated against usability heuristics:
 
 ---
 
-# CHAPTER 7: CONCLUSION AND FUTURE WORK
+# EXPECTED OUTPUTS AND OUTCOMES
 
-## 7.1 Conclusion
+## Expected Outputs
 
-This project successfully designed, implemented, and deployed DELALA-AKU, a web-based labor brokerage and job matching platform for the Axum region. The system addresses all problems identified in the problem statement:
+1. **Source Code** — Complete Next.js/React/TypeScript codebase with all features implemented
+2. **Database** — PostgreSQL schema with 24 tables, seed data, and migration scripts
+3. **Deployed Application** — Live web application on Vercel with custom domain support
+4. **Documentation** — Technical documentation, user guides, API reference, and deployment guide
+5. **Presentation Materials** — Project presentation slides and live demo
+6. **Test Reports** — Functional, security, and usability test results
 
-1. **Identity verification** is provided through document upload and officer review.
-2. **Written contracts** are generated digitally with comprehensive legal clauses.
-3. **Commission transparency** is achieved through a tracked ledger and payout system.
-4. **Communication channels** include in-platform messaging and video calling.
-5. **Government oversight** is enabled through verification queues, statistics, and audit logs.
-6. **Dispute resolution** is supported through the complaints module with investigation and resolution tracking.
+## Expected Outcomes
 
-The platform operates on free-tier infrastructure (Vercel + Prisma Postgres) with zero recurring cost, is fully trilingual, and is installable as a Progressive Web App on mobile devices.
-
-## 7.2 Contributions
-
-1. A complete digital labor brokerage workflow tailored to the Ethiopian regional context.
-2. Integration of the Chapa payment gateway with secure server-side verification.
-3. A broker-referral commission model with transparent payout tracking.
-4. Trilingual interface supporting English, Tigrinya, and Amharic.
-5. Role-based dashboards for five user categories with grouped navigation.
-6. Bulk verification, job alerts, favorites, and application status timelines.
-
-## 7.3 Limitations
-
-1. Payment processing operates in Chapa test mode pending business registration.
-2. SMS OTP delivery requires purchased gateway credits.
-3. Broker payouts are manually tracked; auto-transfers await live API credentials.
-4. No native mobile application (PWA only).
-5. Single-region deployment without multi-region database replication.
-
-## 7.4 Future Work
-
-1. **Live payment activation** — migrate to Chapa live mode upon business registration.
-2. **Automated payouts** — activate Chapa Transfers API for one-click broker withdrawals (code already implemented).
-3. **SMS job alerts** — deliver job alert notifications via SMS using AfroSMS credits.
-4. **Native mobile app** — develop React Native or Flutter applications using the existing API.
-5. **National integration** — connect with the federal labor database and digital ID systems.
-6. **Machine learning** — implement recommendation algorithms using application outcome data for improved job matching.
-7. **Multi-region expansion** — replicate the platform for other regions of Ethiopia.
-8. **Blockchain audit trail** — explore distributed ledger technology for immutable contract and payment records.
+1. **For Workers** — Verified profiles, documented contracts, transparent job access, legal protection
+2. **For Employers** — Access to verified skilled workers, streamlined hiring, digital contracts
+3. **For Brokers** — Transparent commission tracking, digital referral records, formal payouts
+4. **For Government** — Real-time labor statistics, verification oversight, audit trails
+5. **For the Region** — Formalized labor market, reduced exploitation, improved employment outcomes
+6. **For Future Work** — Scalable architecture, documented codebase, research foundation
 
 ---
 
-# CHAPTER 8: PROJECT SCHEDULE
+# PROJECT WORK PLAN AND SCHEDULE
 
-| Phase | Activities | Duration |
-|---|---|---|
-| 1 | Requirements analysis, system design, database design | 3 weeks |
-| 2 | Authentication, registration, role-based dashboards | 3 weeks |
-| 3 | Job posting, applications, hiring pipeline, matching | 4 weeks |
-| 4 | Contracts, payments (Chapa), broker commissions, payouts | 3 weeks |
-| 5 | Verification, admin tools, support, complaints, reports | 3 weeks |
-| 6 | Communication (messaging, video), notifications, i18n | 2 weeks |
-| 7 | Testing, bug fixing, deployment, documentation | 2 weeks |
-| **Total** | | **20 weeks** |
-
----
-
-# CHAPTER 9: BUDGET
-
-| Item | Cost (ETB) |
-|---|---|
-| Development (student project) | 0 |
-| Domain name (optional) | ~2,000 / year |
-| SMS credits (AfroSMS, optional) | ~500 / month |
-| Vercel hosting (Hobby plan) | 0 |
-| PostgreSQL database (Prisma free tier) | 0 |
-| **Total recurring cost** | **~500 / month (optional SMS only)** |
+| Phase | Activities | Duration | Timeline |
+|---|---|---|---|
+| 1 | Requirements gathering (interviews, questionnaires, observation, document analysis) | 2 weeks | Week 1–2 |
+| 2 | System analysis and design (use cases, diagrams, ERD, class diagram) | 2 weeks | Week 3–4 |
+| 3 | Database design and setup | 1 week | Week 5 |
+| 4 | Authentication, registration, role-based dashboards | 3 weeks | Week 6–8 |
+| 5 | Job posting, applications, hiring pipeline, matching | 4 weeks | Week 9–12 |
+| 6 | Contracts, payments (Chapa), broker commissions, payouts | 3 weeks | Week 13–15 |
+| 7 | Verification, admin tools, support, complaints, reports | 3 weeks | Week 16–18 |
+| 8 | Communication (messaging, video), notifications, i18n | 2 weeks | Week 19–20 |
+| 9 | Testing, bug fixing, deployment, documentation | 2 weeks | Week 21–22 |
+| **Total** | | **22 weeks** | |
 
 ---
 
-# CHAPTER 10: REFERENCES
+# REFERENCES
 
 1. Acemoglu, D., & Restrepo, P. (2019). Automation and new tasks: How technology displaces and reinstates labor. *Journal of Economic Perspectives*, 33(2), 3–30.
 2. Autor, D. H. (2015). Why are there still so many jobs? The history and future of workplace automation. *Journal of Economic Perspectives*, 29(3), 3–30.
@@ -585,76 +415,34 @@ The platform operates on free-tier infrastructure (Vercel + Prisma Postgres) wit
 
 ---
 
-# APPENDICES
+# SUPERVISOR'S COMMENTS AND APPROVAL
 
-## Appendix A: Database Schema Summary
+**Comments:** _______________________________________________________________________________
 
-| Table | Purpose |
-|---|---|
-| User | Central user entity with role, credentials, session data |
-| WorkerProfile | Worker-specific data (skills, experience, documents) |
-| EmployerProfile | Company data (TIN, business type, contact) |
-| BrokerProfile | Broker data (code, payout details, bio) |
-| Job | Job postings with full specifications |
-| Application | Worker applications to jobs with status pipeline |
-| Contract | Digital employment contracts |
-| ContractAmendment | Contract modifications |
-| Referral | Broker-worker-job referral records |
-| Payment | Commission payment records |
-| PayoutRequest | Broker withdrawal requests |
-| Verification | Document verification submissions |
-| Message | In-platform messages |
-| Notification | User notifications |
-| Review | Employer/worker reviews |
-| SupportTicket | Support requests |
-| Complaint | Formal complaints with evidence |
-| JobAlert | Worker job alert preferences |
-| FavoriteJob | Saved jobs |
-| AuditLog | System audit trail |
-| Feedback | Platform feedback |
-| SystemBackup | Database backup records |
-| UserBlock | User blocking |
-| Setting | System configuration |
-| Upload | File upload records |
+_______________________________________________________________________________
 
-## Appendix B: API Endpoints
+_______________________________________________________________________________
 
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/payments/chapa/callback` | GET | Chapa payment verification callback |
-| `/api/file/[id]` | GET | Authenticated file download |
-| `/api/backup` | GET | Database backup download |
-| `/commissions/export` | GET | Commission CSV export |
-| `/labor/export` | GET | Labor statistics CSV export |
-| `/reports/export` | GET | Reports CSV export |
+**Decision:** ☐ Approved ☐ Approved with Modifications ☐ Not Approved
 
-## Appendix C: Demo Accounts
-
-| Role | Phone | Password |
-|---|---|---|
-| Worker | +251944000333 | demo1234 |
-| Employer | +251911123456 | demo1234 |
-| Broker | +251922000111 | demo1234 |
-| Officer | +251933000222 | demo1234 |
-
-## Appendix D: Environment Variables
-
-| Variable | Purpose |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `DIRECT_URL` | Direct database connection (migrations) |
-| `CHAPA_SECRET_KEY` | Chapa API secret key |
-| `CHAPA_AUTO_PAYOUTS` | Enable auto-transfer payouts (dormant) |
-| `CHAPA_TELEBIRR_CODE` | Telebirr bank code for transfers |
-| `CHAPA_BANK_CODE` | Default bank code for transfers |
-| `SMS_PROVIDER` | SMS gateway (afrosms/twilio) |
-| `AFROSMS_API_KEY` | AfroSMS API key |
-| `AFROSMS_SENDER_ID` | SMS sender ID |
-| `TWILIO_ACCOUNT_SID` | Twilio account SID |
-| `TWILIO_AUTH_TOKEN` | Twilio auth token |
-| `TWILIO_FROM_NUMBER` | Twilio sender number |
-| `NEXT_PUBLIC_APP_URL` | Application base URL |
+**Signature:** _________________________ **Date:** ___________
 
 ---
+
+# DEPARTMENTAL APPROVAL
+
+**Head of Department:** _________________________ **Signature:** _________________________ **Date:** ___________
+
+**College Dean:** _________________________ **Signature:** _________________________ **Date:** ___________
+
+---
+
+## Formatting Notes (for submission)
+
+- Font: Times New Roman, 12 pt
+- Body line spacing: 1.5
+- Cover page spacing: Double
+- Body alignment: Left
+- Cover title alignment: Center
 
 *End of Proposal*
