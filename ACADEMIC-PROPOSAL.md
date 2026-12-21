@@ -3,7 +3,7 @@
 **COLLEGE/FACULTY OF COMPUTING TECHNOLOGY**
 **DEPARTMENT OF COMPUTER SCIENCE**
 
-# PROJECT PROPOSAL
+# UNDERGRADUATE PROJECT PROPOSAL
 
 ---
 
@@ -11,61 +11,36 @@
 
 ---
 
-| | |
-|---|---|
-| **Submitted by** | |
-| Student Name | [Your Full Name] |
-| Student ID | [Your Student ID] |
-| **Project Supervisor** | [Name and Academic Rank] |
-| **Program** | Bachelor of Science in Computer Science |
-| **Academic Year** | 2026/2027 |
-| **Submission Date** | [Date] |
+## Submitted by
+
+| No. | Student Name | Student ID |
+|---|---|---|
+| 1 | [Your Full Name] | [Your Student ID] |
+| 2 | — | — |
+
+**Project Supervisor:** [Name and Academic Rank]
+
+**Program:** Bachelor of Science in Computer Science
+
+**Academic Year:** 2026/2027
+
+**Submission Date:** [Date]
 
 **Aksum, Ethiopia**
 
 ---
 
-# DECLARATION
-
-I, the undersigned, declare that this project proposal is my own original work and has not been submitted in whole or in part for any other degree or diploma at this or any other institution.
-
-**Student Name:** _________________________ **Signature:** _________________________ **Date:** ___________
-
-**Project Supervisor:** _________________________ **Signature:** _________________________ **Date:** ___________
-
----
-
-# ABSTRACT
-
-The informal labor market in the Axum region of Tigray, Ethiopia, operates without verified records, standard employment contracts, or transparent commission systems. Job seekers depend on informal brokers who provide no written agreement or recourse in case of disputes, while employers lack verified channels to assess worker identity, skills, and reliability. This project proposes and develops **DELALA-AKU**, a web-based labor brokerage and job matching platform that digitizes the entire hiring workflow. The system provides role-based dashboards for five user categories — workers, employers, brokers, government officers, and support staff — enabling identity-verified registration, official job posting, automated job-alert matching, digital contract generation, in-platform video communication, commission tracking, and payment processing through the Chapa payment gateway. The platform is built with Next.js, React, TypeScript, Tailwind CSS, and PostgreSQL with the Prisma ORM, and is fully trilingual (English, Tigrinya, Amharic). The result is a production-ready platform that introduces transparency, accountability, and legal protection into regional labor brokerage at zero infrastructure cost.
-
-**Keywords:** labor brokerage, job matching, digital contracts, payment gateway, web platform, Axum, Tigray, Ethiopia
-
----
-
 # TABLE OF CONTENTS
 
-1. Introduction
-   - 1.1 Background of the Project
-   - 1.2 Statement of the Problem
-   - 1.3 Objectives of the Project
-   - 1.4 Scope of the Project
-   - 1.5 Significance of the Project
-2. Literature Review
-3. Methodology
-4. System Analysis and Design
-   - 4.1 Requirements Analysis
-   - 4.2 System Architecture
-   - 4.3 Database Design
-   - 4.4 User Interface Design
-   - 4.5 Security Design
-5. Implementation Plan
-6. Testing and Evaluation Plan
-7. Project Schedule
-8. Budget
-9. Conclusion
-10. References
-11. Appendices
+- Chapter 1: Introduction
+- Chapter 2: Literature Review
+- Chapter 3: Methodology
+- Chapter 4: System Analysis and Design
+- Chapter 5: Implementation
+- Chapter 6: Testing and Evaluation
+- Chapter 7: Conclusion and Future Work
+- References
+- Appendices
 
 ---
 
@@ -392,31 +367,39 @@ The interface follows a consistent dashboard pattern across all roles:
 
 ---
 
-# CHAPTER 5: IMPLEMENTATION PLAN
+# CHAPTER 5: IMPLEMENTATION
 
-## 5.1 Implementation Strategy
+## 5.1 Development Environment
 
-The system is implemented incrementally following the prioritized feature order: (1) authentication and role-based shells, (2) profiles and verification, (3) job posting and applications, (4) contracts and payments, (5) broker commissions and payouts, (6) communication and notifications, (7) administration and reporting, (8) internationalization and polish.
+| Tool | Version | Purpose |
+|---|---|---|
+| Node.js | 20+ | Runtime environment |
+| Next.js | 16.5.2 | Full-stack framework |
+| React | 19 | UI library |
+| TypeScript | 5.x | Type-safe development |
+| Prisma | 7.10 | ORM and migrations |
+| PostgreSQL | Prisma Postgres | Managed database |
+| Tailwind CSS | v4 | Styling |
+| bcryptjs | latest | Password hashing |
+| Vercel CLI | latest | Deployment |
 
-## 5.2 Implementation Status
+## 5.2 Implementation Highlights
 
-The system is **fully implemented and deployed**. The production build generates 87 routes with zero errors. All five roles have been exercised end-to-end: registration, verification, job posting, application, hiring, contract generation, commission accrual, payout request, and officer approval.
+### 5.2.1 Authentication System
 
-### 5.2.1 Authentication and Onboarding
-
-Session-based authentication using HTTP-only cookies. The `loginUser` server action accepts phone number or email, validates credentials against bcrypt hashes, enforces account lockout after five failed attempts, and redirects users to their role-appropriate dashboard. Password reset uses OTP verification via `requestPasswordReset` and `resetPasswordWithOtp` actions. Registration supports three public roles (worker, employer, broker) with document upload.
+Session-based authentication using HTTP-only cookies. The `loginUser` server action accepts phone number or email, validates credentials against bcrypt hashes, enforces account lockout after five failed attempts, and redirects users to their role-appropriate dashboard. Password reset uses OTP verification via the `requestPasswordReset` and `resetPasswordWithOtp` actions.
 
 ### 5.2.2 Role-Based Dashboards
 
-Each role has a dedicated shell component defining grouped navigation, wrapped around role-specific pages. The worker shell provides job search, applications, contracts, and profile management. The employer shell provides job posting, applicant pipeline, contracts, and payments. The broker shell provides referrals, earnings, and payout management. The officer shell provides verification queues, administration, labor statistics, and system management.
+Each role has a dedicated shell component defining navigation, wrapped around role-specific pages. The worker shell provides job search, applications, contracts, and profile management. The employer shell provides job posting, applicant pipeline, contracts, and payments. The broker shell provides referrals, earnings, and payout management. The officer shell provides verification queues, administration, labor statistics, and system management.
 
 ### 5.2.3 Job Matching Engine
 
-The `/matching` page implements multi-criteria filtering by name, profession, skills, location, experience range, availability, employment type, and verification status. Job alerts use keyword and location matching — when an employer posts a job, the system queries `JobAlert` records and notifies matching workers automatically.
+The `/matching` page implements a multi-criteria matching algorithm filtering workers by name, profession, skills, location, experience range, availability, employment type, and verification status. Job alerts use keyword and location matching — when an employer posts a job, the system queries `JobAlert` records and notifies matching workers.
 
 ### 5.2.4 Digital Contract System
 
-Contract generation accepts detailed terms (salary, working hours, duration, probation, benefits, leave policy, duties, termination and dispute clauses). Generated contracts support status transitions (draft → active → completed → terminated), amendments, signed document uploads, and printable views.
+Contract generation accepts detailed terms (salary, working hours, duration, probation, benefits, leave policy, duties, termination and dispute clauses). Generated contracts support status transitions (draft → active → completed → terminated), amendments, signed document uploads, and printable views. The print view uses dedicated print-optimized routes.
 
 ### 5.2.5 Payment Integration
 
@@ -448,11 +431,11 @@ A centralized dictionary system in `src/lib/i18n.ts` provides complete translati
 
 ---
 
-# CHAPTER 6: TESTING AND EVALUATION PLAN
+# CHAPTER 6: TESTING AND EVALUATION
 
 ## 6.1 Testing Strategy
 
-The system is tested using a combination of static analysis, build verification, and manual end-to-end testing across all user roles.
+The system was tested using a combination of static analysis, build verification, and manual end-to-end testing across all user roles.
 
 ## 6.2 Static Analysis
 
@@ -514,7 +497,52 @@ The interface is evaluated against usability heuristics:
 
 ---
 
-# CHAPTER 7: PROJECT SCHEDULE
+# CHAPTER 7: CONCLUSION AND FUTURE WORK
+
+## 7.1 Conclusion
+
+This project successfully designed, implemented, and deployed DELALA-AKU, a web-based labor brokerage and job matching platform for the Axum region. The system addresses all problems identified in the problem statement:
+
+1. **Identity verification** is provided through document upload and officer review.
+2. **Written contracts** are generated digitally with comprehensive legal clauses.
+3. **Commission transparency** is achieved through a tracked ledger and payout system.
+4. **Communication channels** include in-platform messaging and video calling.
+5. **Government oversight** is enabled through verification queues, statistics, and audit logs.
+6. **Dispute resolution** is supported through the complaints module with investigation and resolution tracking.
+
+The platform operates on free-tier infrastructure (Vercel + Prisma Postgres) with zero recurring cost, is fully trilingual, and is installable as a Progressive Web App on mobile devices.
+
+## 7.2 Contributions
+
+1. A complete digital labor brokerage workflow tailored to the Ethiopian regional context.
+2. Integration of the Chapa payment gateway with secure server-side verification.
+3. A broker-referral commission model with transparent payout tracking.
+4. Trilingual interface supporting English, Tigrinya, and Amharic.
+5. Role-based dashboards for five user categories with grouped navigation.
+6. Bulk verification, job alerts, favorites, and application status timelines.
+
+## 7.3 Limitations
+
+1. Payment processing operates in Chapa test mode pending business registration.
+2. SMS OTP delivery requires purchased gateway credits.
+3. Broker payouts are manually tracked; auto-transfers await live API credentials.
+4. No native mobile application (PWA only).
+5. Single-region deployment without multi-region database replication.
+
+## 7.4 Future Work
+
+1. **Live payment activation** — migrate to Chapa live mode upon business registration.
+2. **Automated payouts** — activate Chapa Transfers API for one-click broker withdrawals (code already implemented).
+3. **SMS job alerts** — deliver job alert notifications via SMS using AfroSMS credits.
+4. **Native mobile app** — develop React Native or Flutter applications using the existing API.
+5. **National integration** — connect with the federal labor database and digital ID systems.
+6. **Machine learning** — implement recommendation algorithms using application outcome data for improved job matching.
+7. **Multi-region expansion** — replicate the platform for other regions of Ethiopia.
+8. **Blockchain audit trail** — explore distributed ledger technology for immutable contract and payment records.
+
+---
+
+# CHAPTER 8: PROJECT SCHEDULE
 
 | Phase | Activities | Duration |
 |---|---|---|
@@ -529,7 +557,7 @@ The interface is evaluated against usability heuristics:
 
 ---
 
-# CHAPTER 8: BUDGET
+# CHAPTER 9: BUDGET
 
 | Item | Cost (ETB) |
 |---|---|
@@ -539,51 +567,6 @@ The interface is evaluated against usability heuristics:
 | Vercel hosting (Hobby plan) | 0 |
 | PostgreSQL database (Prisma free tier) | 0 |
 | **Total recurring cost** | **~500 / month (optional SMS only)** |
-
----
-
-# CHAPTER 9: CONCLUSION
-
-## 9.1 Conclusion
-
-This project successfully designed, implemented, and deployed DELALA-AKU, a web-based labor brokerage and job matching platform for the Axum region. The system addresses all problems identified in the problem statement:
-
-1. **Identity verification** is provided through document upload and officer review.
-2. **Written contracts** are generated digitally with comprehensive legal clauses.
-3. **Commission transparency** is achieved through a tracked ledger and payout system.
-4. **Communication channels** include in-platform messaging and video calling.
-5. **Government oversight** is enabled through verification queues, statistics, and audit logs.
-6. **Dispute resolution** is supported through the complaints module with investigation and resolution tracking.
-
-The platform operates on free-tier infrastructure (Vercel + Prisma Postgres) with zero recurring cost, is fully trilingual, and is installable as a Progressive Web App on mobile devices.
-
-## 9.2 Contributions
-
-1. A complete digital labor brokerage workflow tailored to the Ethiopian regional context.
-2. Integration of the Chapa payment gateway with secure server-side verification.
-3. A broker-referral commission model with transparent payout tracking.
-4. Trilingual interface supporting English, Tigrinya, and Amharic.
-5. Role-based dashboards for five user categories with grouped navigation.
-6. Bulk verification, job alerts, favorites, and application status timelines.
-
-## 9.3 Limitations
-
-1. Payment processing operates in Chapa test mode pending business registration.
-2. SMS OTP delivery requires purchased gateway credits.
-3. Broker payouts are manually tracked; auto-transfers await live API credentials.
-4. No native mobile application (PWA only).
-5. Single-region deployment without multi-region database replication.
-
-## 9.4 Future Work
-
-1. **Live payment activation** — migrate to Chapa live mode upon business registration.
-2. **Automated payouts** — activate Chapa Transfers API for one-click broker withdrawals (code already implemented).
-3. **SMS job alerts** — deliver job alert notifications via SMS using AfroSMS credits.
-4. **Native mobile app** — develop React Native or Flutter applications using the existing API.
-5. **National integration** — connect with the federal labor database and digital ID systems.
-6. **Machine learning** — implement recommendation algorithms using application outcome data for improved job matching.
-7. **Multi-region expansion** — replicate the platform for other regions of Ethiopia.
-8. **Blockchain audit trail** — explore distributed ledger technology for immutable contract and payment records.
 
 ---
 
