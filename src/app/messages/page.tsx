@@ -2,7 +2,7 @@ export const instant = false;
 
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { MessageSquare, Video } from "lucide-react";
+import { MessageSquare, Phone, Video } from "lucide-react";
 import { type Lang, dictionaries } from "@/lib/i18n";
 import { workerShell } from "@/lib/worker-shell";
 import { employerShell } from "@/lib/employer-shell";
@@ -218,6 +218,7 @@ export default async function MessagesPage({
                   const mine = msg.senderId === user?.id;
                   if (msg.body.startsWith("VCALL:")) {
                     const room = msg.body.slice(6);
+                    const isVoice = room.includes("audio=1");
                     return (
                       <div key={msg.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                         <div
@@ -226,8 +227,8 @@ export default async function MessagesPage({
                           }`}
                         >
                           <p className="flex items-center gap-2 font-bold">
-                            <Video className="h-4 w-4 text-gold-400" />
-                            {m.videoCall}
+                            {isVoice ? <Phone className="h-4 w-4 text-gold-400" /> : <Video className="h-4 w-4 text-gold-400" />}
+                            {isVoice ? m.voiceCall : m.videoCall}
                           </p>
                           <Link
                             href={`/video/${room}`}
@@ -256,17 +257,20 @@ export default async function MessagesPage({
                             : "bg-stone-100 text-stone-800"
                         }`}
                       >
-                        <p className="whitespace-pre-wrap">{msg.body}</p>
-                        {msg.attachmentUrl && (
-                          <a
-                            href={msg.attachmentUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={`mt-1 inline-block text-[11px] font-bold underline ${mine ? "text-brand-200" : "text-brand-700"}`}
-                          >
-                            📎 {msg.attachmentUrl.split("/").pop()}
-                          </a>
-                        )}
+                        {msg.body && <p className="whitespace-pre-wrap">{msg.body}</p>}
+                        {msg.attachmentUrl &&
+                          (/\.(webm|ogg|oga|mp3|m4a|wav|aac|opus|mp4)(\?.*)?$/i.test(msg.attachmentUrl) ? (
+                            <audio controls preload="none" src={msg.attachmentUrl} className="mt-1 w-56 max-w-full" />
+                          ) : (
+                            <a
+                              href={msg.attachmentUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`mt-1 inline-block text-[11px] font-bold underline ${mine ? "text-brand-200" : "text-brand-700"}`}
+                            >
+                              📎 {msg.attachmentUrl.split("/").pop()}
+                            </a>
+                          ))}
                         <div className={`mt-1 flex items-center justify-between gap-2 text-[10px] ${mine ? "text-brand-200" : "text-stone-400"}`}>
                           <span>{msg.createdAt.toLocaleString()}</span>
                           <span className="flex items-center gap-1.5">

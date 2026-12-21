@@ -30,7 +30,7 @@ export default function VideoCallButton({
       "_blank"
     );
     try {
-      const res = await startVideoCall(otherUserId);
+      const res = await startVideoCall(otherUserId, audioOnly);
       if (!res.ok) {
         win?.close();
         setError(true);

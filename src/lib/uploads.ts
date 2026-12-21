@@ -10,6 +10,15 @@ const ALLOWED_TYPES = new Set([
   "image/jpeg",
   "image/webp",
   "application/pdf",
+  "audio/webm",
+  "audio/ogg",
+  "audio/mp4",
+  "audio/mpeg",
+  "audio/wav",
+  "audio/x-wav",
+  "audio/aac",
+  "audio/x-m4a",
+  "audio/opus",
 ]);
 
 export async function saveUpload(

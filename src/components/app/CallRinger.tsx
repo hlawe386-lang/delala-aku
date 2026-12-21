@@ -19,7 +19,7 @@ export default function CallRinger({ labels }: { labels: { incoming: string; joi
       }
     };
     tick();
-    const id = setInterval(tick, 12000);
+    const id = setInterval(tick, 8000);
     return () => {
       alive = false;
       clearInterval(id);

@@ -1356,7 +1356,9 @@ export async function sendMessage(
   if (!user) return { ok: false, error: "Please log in first" };
   const recipientId = str(fd, "recipientId");
   const body = str(fd, "body");
-  if (!recipientId || !body) return { ok: false, error: "Recipient and message required" };
+  const attachment = fd.get("attachment");
+  const hasAttachment = attachment instanceof File && attachment.size > 0;
+  if (!recipientId || (!body && !hasAttachment)) return { ok: false, error: "Recipient and message required" };
   if (recipientId === user.id) return { ok: false, error: "Cannot message yourself" };
 
   const recipient = await prisma.user.findUnique({ where: { id: recipientId } });
@@ -1378,7 +1380,7 @@ export async function sendMessage(
       senderId: user.id,
       recipientId,
       body,
-      attachmentUrl: await saveUpload(fd.get("attachment")),
+      attachmentUrl: await saveUpload(attachment),
       deliveredAt: new Date(),
     },
   });
@@ -1392,7 +1394,7 @@ export async function sendMessage(
   return { ok: true };
 }
 
-export async function startVideoCall(otherUserId: string) {
+export async function startVideoCall(otherUserId: string, audioOnly = false) {
   const user = await getSessionUser();
   if (!user || otherUserId === user.id) return { ok: false as const };
 
@@ -1414,7 +1416,7 @@ export async function startVideoCall(otherUserId: string) {
     data: {
       senderId: user.id,
       recipientId: otherUserId,
-      body: `VCALL:${room}`,
+      body: `VCALL:${room}${audioOnly ? "?audio=1" : ""}`,
       deliveredAt: new Date(),
     },
   });
