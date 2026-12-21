@@ -27,6 +27,7 @@ export default async function VideoPage({
   const opts: Record<string, string> = {
     "config.prejoinPageEnabled": "true",
     "config.startWithAudioMuted": "false",
+    "config.lobby.autoKnock": "true",
     "userInfo.displayName": user.fullName || user.phone,
   };
   if (audio === "1") {
@@ -57,9 +58,16 @@ export default async function VideoPage({
           Open full screen ↗
         </a>
       </div>
-      <p className="bg-gold-400/10 px-4 py-1.5 text-center text-[11px] font-semibold text-gold-300">
-        Tip: allow camera & microphone when asked. If the other person waits in the lobby, click “Let in”.
-      </p>
+      <div className="border-b border-gold-400/30 bg-gold-400/15 px-4 py-2 text-center">
+        <p className="text-[11px] font-bold text-gold-300">
+          🎧 Allow mic & camera when asked.
+        </p>
+        <p className="mt-0.5 text-[11px] font-semibold text-brand-200">
+          👤 If you started the call: when the other person joins they wait in the lobby — click the{" "}
+          <span className="text-gold-300">lobby icon (bottom toolbar)</span> then{" "}
+          <span className="text-gold-300">“Let in”</span>. If audio fails, use “Open full screen ↗”.
+        </p>
+      </div>
       <iframe
         src={src}
         allow="camera *; microphone *; autoplay *; fullscreen *; display-capture *; speaker-selection *"
