@@ -48,11 +48,23 @@ export default async function VideoPage({
           <Video className="h-3.5 w-3.5 text-gold-400" />
           Delala Video Call
         </span>
-        <span className="w-16" />
+        <a
+          href={src}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-brand-100 transition hover:bg-white/20"
+        >
+          Open full screen ↗
+        </a>
       </div>
+      <p className="bg-gold-400/10 px-4 py-1.5 text-center text-[11px] font-semibold text-gold-300">
+        Tip: allow camera & microphone when asked. If the other person waits in the lobby, click “Let in”.
+      </p>
       <iframe
         src={src}
-        allow="camera; microphone; fullscreen; display-capture; autoplay"
+        allow="camera *; microphone *; autoplay *; fullscreen *; display-capture *; speaker-selection *"
+        allowFullScreen
+        loading="eager"
         className="min-h-0 w-full flex-1 border-0"
         title="Delala video call"
       />
